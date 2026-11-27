@@ -2,7 +2,7 @@
 /* =====================================================================
    AI721_ASTRA_LUZ_2.0 — noyau : constantes, utilitaires, stockage, état
    ===================================================================== */
-const APP = { name: 'AI721_ASTRA_LUZ_2.0', short: 'ASTRA LUZ', version: '2.0.0', build: '2026-11' };
+const APP = { name: 'AI721_ASTRA_LUZ_2.0', short: 'ASTRA LUZ', version: '2.1.0', build: '2026-11', site: 'https://andje30.github.io/ai721-exam-management/' };
 
 const LEVELS = [
   { id: '2nde', code: 1, nom: 'Seconde', pref: 'Préfecture de Seconde', roman: '2nde' },
@@ -73,14 +73,14 @@ const DEFAULT_SETTINGS = {
   tutelle: 'Secrétariat à l’Éducation de l’Archidiocèse de Yaoundé',
   ville: 'Yaoundé',
   annee: '2026-2027',
-  coordo: 'M. ANDJE IBOT Georges',
-  coordoTitre: 'Coordonnateur d’informatique du second cycle',
+  coordo: 'ABBÉ NKODO MANGA',
+  coordoTitre: 'Coordonnateur du second cycle',
   prefets: { '2nde': '', '1ere': '', 'tle': '' },
   enteteFR: 'RÉPUBLIQUE DU CAMEROUN\nPaix – Travail – Patrie\nMINISTÈRE DES ENSEIGNEMENTS SECONDAIRES\nSECRÉTARIAT À L’ÉDUCATION DE L’ARCHIDIOCÈSE DE YAOUNDÉ\nCOLLÈGE FRANÇOIS-XAVIER VOGT',
   enteteEN: 'REPUBLIC OF CAMEROON\nPeace – Work – Fatherland\nMINISTRY OF SECONDARY EDUCATION\nEDUCATION SECRETARIAT OF THE ARCHDIOCESE OF YAOUNDÉ\nFRANÇOIS-XAVIER VOGT COLLEGE',
   logo: '', pdfStyle: 'etablissement', departement: 'Secrétariat des évaluations',
   trimCourant: 1, sitCourante: 1,
-  seuilReussite: 10, delaiSaisie: 7, tailleLot: 25, ecartDouble: 3,
+  seuilReussite: 10, seuilProbleme: 50, delaiSaisie: 7, tailleLot: 25, ecartDouble: 3,
   sitDates: {}
 };
 
@@ -113,6 +113,14 @@ function deepMerge(a, b) {
     else out[k] = v;
   }
   return out;
+}
+/* Mise à jour 2.1 : nouveau coordonnateur du second cycle */
+const OLD_COORDO = ['M. ANDJE IBOT Georges'];
+function migrateSettings(st) {
+  let ch = false;
+  if (!st.coordo || OLD_COORDO.includes(st.coordo)) { if (st.coordo !== DEFAULT_SETTINGS.coordo) ch = true; st.coordo = DEFAULT_SETTINGS.coordo; if (!st.coordoTitre || /^Coordonnateur d.informatique du second cycle$/.test(st.coordoTitre)) st.coordoTitre = DEFAULT_SETTINGS.coordoTitre; }
+  if (st.seuilProbleme === undefined) st.seuilProbleme = 50;
+  return ch;
 }
 async function sha256(txt) {
   try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join(''); }
@@ -204,8 +212,10 @@ const trimOfSit = s => Math.ceil(s / 2);
 async function audit(action, detail = '', level = '') {
   const day = todayISO().replace(/-/g, '');
   const key = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  const who = S.mode === 'cloud' ? (S.caps.userName || 'Utilisateur') : (S.ui.role === 'coordination' ? 'Coordination' : 'Secrétariat');
-  try { await S.store.update('logs/' + day, { day: todayISO(), entries: { [key]: { at: Date.now(), who, uid: S.caps.userId || null, role: S.ui.role, action, detail: String(detail).slice(0, 400), level: level || S.ui.level || '' } } }); } catch (e) { }
+  const acct = (typeof AUTH !== 'undefined' && AUTH.acct) || null;
+  const who = acct ? (acct.name || acct.login) : (S.caps.userName || 'Utilisateur');
+  if (!S.store) return;
+  try { await S.store.update('logs/' + day, { day: todayISO(), entries: { [key]: { at: Date.now(), who, uid: S.caps.userId || acct?.id || null, login: acct?.login || '', role: acct?.role || S.ui.role, action, detail: String(detail).slice(0, 400), level: level || S.ui.level || '' } } }); } catch (e) { }
 }
 
 /* ---------------- Chargement / initialisation ---------------- */
@@ -217,6 +227,7 @@ async function loadAll() {
   S.initialized = !!settings;
   S.settings = deepMerge(clone(DEFAULT_SETTINGS), settings || {});
   if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO;
+  if (migrateSettings(S.settings) && settings) S.migrated = true;
   S.subjects = (subjects && subjects.list) || (settings ? [] : clone(DEFAULT_SUBJECTS));
   S.teachers = (teachers && teachers.list) || [];
   S.rooms = (rooms && rooms.list) || [];
@@ -583,7 +594,7 @@ function pdfHeaderEtab(doc, title, sub) {
   doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.text('Date d’édition :', x0 + b1 + b2 + 2, r2 + 4.2);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(new Date().toLocaleDateString('fr-FR'), x0 + b1 + b2 + 2, r2 + 9.2);
   const r3 = r2 + h2; doc.setFillColor(242, 242, 242); doc.rect(x0, r3, w, h3, 'F');
-  const resp = lvId && st.prefets?.[lvId] ? `Préfet des études : ${st.prefets[lvId]}` : `Coordonnateur : ${st.coordo}`;
+  const resp = lvId && st.prefets?.[lvId] ? `Préfet adjoint : ${st.prefets[lvId]}` : `Coordonnateur du second cycle : ${st.coordo}`;
   doc.setFont('helvetica', 'bolditalic'); doc.setFontSize(8); doc.text(pt(resp), x0 + w - 2, r3 + 3.8, { align: 'right' });
   doc.setDrawColor(0, 0, 0); doc.setLineWidth(.2);
   doc.line(x0, r2, x0 + w, r2); doc.line(x0, r3, x0 + w, r3);
@@ -689,14 +700,14 @@ function addListesClasse(doc, evs) {
       const rows = e.placement.list.filter(x => x[1] === cid).map(x => { const fs = findStudent(x[0]); return { st: fs?.st, name: fs ? fullName(fs.st) : x[3], table: x[2], code: codeOf(e, cid, x[2]), room: roomOfTable(e, x[2])?.nom || '' }; }).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       newSection(doc, 'p');
       doc.__ctx.level = (typeof e !== 'undefined' && e && e.level) ? levelById(e.level).pref : ((typeof lv !== 'undefined' && levelById(lv)) ? levelById(lv).pref : ''); let y = pdfHeader(doc, 'LISTE DE CLASSE · ÉPREUVE ANONYME', `${cls.nom} · ${subjByCode(e.subj).nom} · Trimestre ${e.trim}, situation ${e.sit}`);
-      y = metaGrid(doc, y, [...evalMeta(e, cls), ['Enseignant', teacherOf(cid, e.subj)], ['Effectif', String(rows.length)], ['Préfet des études', S.settings.prefets?.[e.level] || '']]);
+      y = metaGrid(doc, y, [...evalMeta(e, cls), ['Enseignant', teacherOf(cid, e.subj)], ['Effectif', String(rows.length)], ['Préfet adjoint', S.settings.prefets?.[e.level] || '']]);
       autoT(doc, {
         startY: y, head: [['N°', 'Matricule', 'Noms et prénoms', 'S', 'Salle', 'Table', 'Code-barres', 'Émargement']],
         body: rows.map((r, i) => [i + 1, r.st?.mat || '', r.name, r.st?.sexe || '', r.room, pad(r.table, 3), '', '']),
         columnStyles: { 0: { halign: 'center', cellWidth: 8 }, 1: { cellWidth: 19, fontSize: 7.5 }, 2: { cellWidth: 52 }, 3: { halign: 'center', cellWidth: 6 }, 4: { cellWidth: 16, fontSize: 7.5 }, 5: { halign: 'center', cellWidth: 11, font: 'courier', fontStyle: 'bold' }, 6: { cellWidth: 44, minCellHeight: 14.5 }, 7: { cellWidth: 30 } },
         didDrawCell: d => { if (d.section === 'body' && d.column.index === 6) { const r = rows[d.row.index]; if (!r) return; drawBarcode(doc, r.code, d.cell.x + d.cell.width / 2, d.cell.y + 1.6, { center: true, h: 8.4, module: 0.31, fs: 6.8 }); } }
       }, `${cls.nom} · ${subjByCode(e.subj).abbr} · T${e.trim}S${e.sit}`);
-      signatures(doc, doc.lastAutoTable.finalY + 6, ['Le Secrétariat des évaluations', 'Le Préfet des études']);
+      signatures(doc, doc.lastAutoTable.finalY + 6, ['Le Secrétariat des évaluations', 'Le Préfet adjoint']);
     }
   }
 }
@@ -821,7 +832,7 @@ function addReleves(doc, evs) {
       const abs = rows.filter(r => r.st === 'ABS').length;
       autoT(doc, { startY: y2, head: [['Présents', 'Absents', 'Moyenne', 'Note mini', 'Note maxi', 'Écart-type', `Notes >= ${S.settings.seuilReussite}`, 'Taux de réussite']], body: [[st.n, abs, fmtNote(st.mean), fmtNote(st.min), fmtNote(st.max), fmtNote(st.sd), st.pass, st.rate === null ? '—' : fmtNote(st.rate) + ' %']], bodyStyles: { halign: 'center', fontStyle: 'bold' }, headStyles: { fillColor: C_GOLD, textColor: 255, fontSize: 7.5, halign: 'center' } }, 'Statistiques');
       autoT(doc, { startY: doc.lastAutoTable.finalY + 2, head: [BIN_LABELS], body: [st.bins.map(String)], bodyStyles: { halign: 'center' }, headStyles: { fillColor: [70, 80, 106], textColor: 255, fontSize: 7.5, halign: 'center' } }, 'Répartition');
-      signatures(doc, doc.lastAutoTable.finalY + 6, ['L’Enseignant', 'Le Préfet des études', 'Le Coordonnateur']);
+      signatures(doc, doc.lastAutoTable.finalY + 6, ['L’Enseignant', 'Le Préfet adjoint', 'Le Coordonnateur']);
     }
   }
 }
@@ -833,7 +844,7 @@ function addPlanning(doc, levelIds, filt = {}) {
     doc.__ctx.level = (typeof e !== 'undefined' && e && e.level) ? levelById(e.level).pref : ((typeof lv !== 'undefined' && levelById(lv)) ? levelById(lv).pref : ''); let y = pdfHeader(doc, `PLANNING DES ÉVALUATIONS · ${levelById(lv).pref.toUpperCase()}`, [filt.trim ? `Trimestre ${filt.trim}` : '', filt.sit ? `Situation ${filt.sit}` : '', filt.from ? `du ${fmtDate(filt.from, 'short')}` : '', filt.to ? `au ${fmtDate(filt.to, 'short')}` : ''].filter(Boolean).join(' · ') || 'Toutes les évaluations enregistrées');
     if (!evs.length) { doc.setFontSize(10); doc.text('Aucune évaluation planifiée pour ces critères.', 12, y + 6); continue; }
     autoT(doc, { startY: y, head: [['Date', 'Créneau', 'Durée', 'T / S', 'Matière', 'Classes', 'Effectif', 'Salles', 'Statut']], body: evs.map(e => [fmtDate(e.date, 'dm'), `${fmtTime(e.start)} – ${fmtTime(e.end)}`, duree(e.start, e.end), `T${e.trim} S${e.sit}`, subjByCode(e.subj).nom, evalClassNames(e), String(candidatesOf(e).length), (e.placement?.rooms || []).map(r => r.nom).join(', ') || '—', STATUS[e.status]?.l || '']), columnStyles: { 0: { cellWidth: 26 }, 1: { cellWidth: 28 }, 2: { cellWidth: 15 }, 3: { cellWidth: 14, halign: 'center' }, 4: { cellWidth: 40 }, 6: { cellWidth: 16, halign: 'center' }, 8: { cellWidth: 26 } } }, `Planning ${levelById(lv).nom}`);
-    signatures(doc, doc.lastAutoTable.finalY + 6, ['Le Préfet des études', 'Le Coordonnateur', 'Visa du Censeur']);
+    signatures(doc, doc.lastAutoTable.finalY + 6, ['Le Préfet adjoint', 'Le Coordonnateur', 'Visa du Censeur']);
   }
 }
 /* 8. Rapport statistique */
@@ -872,7 +883,7 @@ function addPV(doc, e) {
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
   const txt = `Le ${fmtDate(new Date(e.anon?.at || Date.now()).toISOString().slice(0, 10))}, l’anonymat des copies de l’épreuve de ${subjByCode(e.subj).nom} (${levelById(e.level).nom}, trimestre ${e.trim}, situation ${e.sit}) composée le ${fmtDate(e.date)} a été levé par ${e.anon?.by || '…'} au moyen de l’application ${APP.name}. ${pr.total} copies étaient attendues ; ${pr.done - pr.abs} ont été notées et ${pr.abs} élève(s) ont été déclaré(s) absent(s). Les notes saisies sous code ont été rattachées aux élèves à partir de la table de correspondance générée le ${fmtDT(e.placement?.at)}. Aucune note n’a été modifiée après la levée d’anonymat sans mention au journal d’audit.`;
   doc.splitTextToSize(pt(txt), pw(doc) - 24).forEach(l => { doc.text(l, 12, y); y += 5; });
-  signatures(doc, y + 8, ['Le Secrétariat des évaluations', 'Le Préfet des études', 'Le Coordonnateur']);
+  signatures(doc, y + 8, ['Le Secrétariat des évaluations', 'Le Préfet adjoint', 'Le Coordonnateur']);
 }
 /* 10. Fiche de suivi d'un élève */
 function addFicheEleve(doc, sid) {
@@ -956,7 +967,9 @@ const ICONS = {
   file: '<path d="M14 3H6.5C5.7 3 5 3.7 5 4.5v15c0 .8.7 1.5 1.5 1.5h11c.8 0 1.5-.7 1.5-1.5V8z"/><path d="M14 3v5h5"/>',
   shuffle: '<path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c1.6 0 2.8-1.6 3.8-3.6M14 7h7M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>',
-  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/>',
+  shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'
 };
 const ic = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 
@@ -998,15 +1011,14 @@ function confirmBox(title, msg, okLabel = 'Confirmer', danger = false) {
     const obs = new MutationObserver(() => { if (!document.body.contains(md.el)) { fin(false); obs.disconnect(); } }); obs.observe(document.body, { childList: true });
   });
 }
-async function requireCoord(reason) {
-  if (S.mode === 'cloud') { if (CLOUD.profile?.role === 'coordination') return true; toast('Action réservée au compte de coordination.', 'bad'); return false; }
-  if (S.ui.role === 'coordination' && S.ui.unlocked) return true;
-  if (!S.security.pinHash) { S.ui.role = 'coordination'; S.ui.unlocked = true; toast('Aucun code PIN défini : action autorisée. Définissez un PIN dans les paramètres.', ''); renderTop(); return true; }
-  return new Promise(res => { let ok = false;
-    openModal({ title: 'Code PIN de la coordination', body: `<p class="muted">${esc(reason || 'Cette action est réservée à la coordination.')}</p><label class="f">Code PIN<input class="in mono" id="pin-in" type="password" inputmode="numeric" autocomplete="off"></label><p class="small" id="pin-err" style="color:var(--bad)"></p>`,
-      actions: [{ label: 'Annuler', onClick: c => { c(); res(false); } }, { label: 'Valider', cls: 'primary', onClick: async (c, m) => { const v = $('#pin-in', m).value; if (await sha256('astraluz:' + v) === S.security.pinHash) { S.ui.role = 'coordination'; S.ui.unlocked = true; ok = true; c(); renderTop(); audit('Accès coordination', 'Déverrouillage par PIN'); res(true); } else { $('#pin-err', m).textContent = 'Code incorrect.'; return false; } } }],
-      onOpen: m => $('#pin-in', m).addEventListener('keydown', ev => { if (ev.key === 'Enter') $('footer .primary', m).click(); }) });
-  });
+/* Droits sur les actions sensibles. kind : 'lift' (levée d'anonymat, corrections après levée, clôture, correspondance),
+   'manage' (suppressions dans la préfecture), 'admin' (super administrateur). strong : mot de passe redemandé. */
+async function requireCoord(reason, kind = 'lift', lv, strong = false) {
+  lv = lv || (S.ui.level && S.ui.level !== 'all' ? S.ui.level : '');
+  const ok = kind === 'admin' ? isAdmin() : kind === 'manage' ? canManageLevel(lv) : canLiftLevel(lv);
+  if (!ok) { toast(kind === 'admin' ? 'Action réservée au super administrateur.' : kind === 'manage' ? 'Action réservée au préfet adjoint de la préfecture et au super administrateur.' : 'Votre compte n’est pas habilité à lever l’anonymat ni à corriger une note après levée. Adressez-vous au super administrateur.', 'bad'); return false; }
+  if (strong) return confirmIdentity(reason);
+  return true;
 }
 
 /* Codes-barres à l'écran */
@@ -1069,8 +1081,8 @@ const NAV = [
   { grp: 'Pilotage', items: [['tableau', 'Tableau de bord', 'dash'], ['planning', 'Planning des évaluations', 'cal']] },
   { grp: 'Référentiels', items: [['eleves', 'Élèves et classes', 'users'], ['matieres', 'Matières et enseignants', 'book'], ['salles', 'Salles de composition', 'door']] },
   { grp: 'Épreuves', items: [['epreuves', 'Préparation et codes-barres', 'barcode'], ['saisie', 'Saisie anonyme des notes', 'scan'], ['resultats', 'Désanonymat et résultats', 'unlock']] },
-  { grp: 'Analyse et éditions', items: [['statistiques', 'Statistiques', 'chart'], ['editions', 'Centre d’impression', 'print']] },
-  { grp: 'Système', items: [['journal', 'Journal d’audit', 'log'], ['utilisateurs', 'Utilisateurs et rôles', 'user'], ['parametres', 'Paramètres et sauvegarde', 'gear']] }
+  { grp: 'Analyse et éditions', items: [['statistiques', 'Statistiques', 'chart'], ['synthese', 'Synthèse des notes par classe', 'table'], ['editions', 'Centre d’impression', 'print']] },
+  { grp: 'Système', items: [['journal', 'Journal d’audit', 'log'], ['utilisateurs', 'Comptes et accès', 'shield'], ['parametres', 'Paramètres et sauvegarde', 'gear']] }
 ];
 const VIEW_IDS = NAV.flatMap(g => g.items.map(i => i[0]));
 const V = {}; // fonctions de rendu des vues
@@ -1080,13 +1092,18 @@ function curSit() { return +(S.ui.sit || S.settings.sitCourante || 1); }
 function curTrim() { return trimOfSit(curSit()); }
 function levelsInScope() { return S.ui.level && S.ui.level !== 'all' ? [S.ui.level] : LEVELS.map(l => l.id); }
 const scopeLabel = () => S.ui.level === 'all' ? 'Coordination du second cycle' : (levelById(S.ui.level)?.pref || '');
-const modeLabel = () => ({ shared: 'Base partagée', cloud: 'Base en ligne', local: 'Base locale (ce navigateur)', demo: 'Démonstration' })[S.mode];
+const modeLabel = () => ({ shared: 'Base partagée', cloud: 'Base en ligne', local: 'Base locale (ce navigateur)', demo: 'Démonstration' })[S.mode] || 'Base locale';
 
 function go(view) { if (location.hash !== '#' + view) location.hash = view; else render(); }
 function route() {
+  if (!AUTH.acct && !isDemo()) return;
   const h = (location.hash || '').replace('#', '');
+  const lv = allowedLevels();
+  if (S.ui.level === 'all' && !isAdmin()) S.ui.level = null;
+  if (S.ui.level && S.ui.level !== 'all' && !lv.includes(S.ui.level)) S.ui.level = null;
+  if (!isAdmin() && !S.ui.level) S.ui.level = lv[0] || null;
   if (h === 'accueil' || !h || !S.ui.level) { S.ui.view = 'accueil'; }
-  else if (VIEW_IDS.includes(h)) S.ui.view = h;
+  else if (VIEW_IDS.includes(h)) S.ui.view = viewAllowed(h) ? h : 'tableau';
   else S.ui.view = 'tableau';
   render();
 }
@@ -1112,17 +1129,17 @@ function homeCounts(lv) {
 }
 function renderHome() {
   const st = S.settings;
-  const cards = LEVELS.map(l => { const c = homeCounts(l.id); return `
+  const cards = LEVELS.filter(l => canSeeLevel(l.id)).map(l => { const c = homeCounts(l.id); return `
     <button class="pref" data-level="${l.id}">
-      <div class="row between"><span class="num-l">${l.roman}</span><span class="eyebrow">${esc(st.prefets?.[l.id] || 'Préfet à renseigner')}</span></div>
+      <div class="row between"><span class="num-l">${l.roman}</span><span class="eyebrow">${esc(st.prefets?.[l.id] || 'Préfet adjoint à désigner')}</span></div>
       <h2>${l.pref}</h2>
       <div class="cls">${c.cls.map(x => `<span>${esc(x.nom)}</span>`).join('') || '<span>aucune classe</span>'}</div>
       <div class="stats"><div><b>${c.cls.length}</b><span>classes</span></div><div><b>${c.st}</b><span>élèves</span></div><div><b>${c.up}</b><span>épreuves à venir</span></div></div>
       <div class="go">Ouvrir le tableau de bord ${ic('dash')}</div>
     </button>`; }).join('');
   const all = LEVELS.map(l => homeCounts(l.id));
-  const coord = `<button class="pref coord" data-level="all"><div class="row between"><span class="num-l">2<sup style="font-size:.45em">nd</sup></span><span class="eyebrow">${esc(st.coordo)}</span></div><h2>Coordination du second cycle</h2><p class="muted small">Vue consolidée des trois préfectures : planning croisé, conflits de salles, avancement de la saisie et désanonymats en attente.</p><div class="stats"><div><b>${all.reduce((a, c) => a + c.cls.length, 0)}</b><span>classes</span></div><div><b>${all.reduce((a, c) => a + c.st, 0)}</b><span>élèves</span></div><div><b>${Object.keys(S.evals).length}</b><span>épreuves</span></div></div><div class="go">Vue de coordination ${ic('dash')}</div></button>`;
-  const upcoming = Object.values(S.evals).filter(e => e.date >= todayISO() && e.date <= addDays(todayISO(), 10)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).slice(0, 7);
+  const coord = !isAdmin() ? '' : `<button class="pref coord" data-level="all"><div class="row between"><span class="num-l">2<sup style="font-size:.45em">nd</sup></span><span class="eyebrow">${esc(st.coordo)}</span></div><h2>Coordination du second cycle</h2><p class="muted small">Vue consolidée des trois préfectures : planning croisé, conflits de salles, avancement de la saisie et désanonymats en attente.</p><div class="stats"><div><b>${all.reduce((a, c) => a + c.cls.length, 0)}</b><span>classes</span></div><div><b>${all.reduce((a, c) => a + c.st, 0)}</b><span>élèves</span></div><div><b>${Object.keys(S.evals).length}</b><span>épreuves</span></div></div><div class="go">Vue de coordination ${ic('dash')}</div></button>`;
+  const upcoming = Object.values(S.evals).filter(e => canSeeLevel(e.level) && e.date >= todayISO() && e.date <= addDays(todayISO(), 10)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).slice(0, 7);
   const init = !S.initialized ? `<div class="callout warn"><b>Base vide.</b> Initialisez la structure 2026-2027 (29 classes réparties en trois préfectures, catalogue de ${DEFAULT_SUBJECTS.length} matières) pour commencer, ou explorez l’application avec des données fictives.</div><div class="row"><button class="btn primary" data-act="init">${ic('check')}Initialiser la structure 2026-2027</button></div>` : '';
   return `<div class="home">
     ${S.mode === 'demo' ? '<div class="demo-band">MODE DÉMONSTRATION : toutes les données affichées sont fictives et restent dans ce navigateur</div>' : ''}
@@ -1136,12 +1153,12 @@ function renderHome() {
     <div class="prefs">${cards}${coord}</div>
     <div class="home-foot">
       <div class="panel"><header><h3>Circuit d’une épreuve</h3></header><div class="flow">
-        <div><b>1. Planifier</b><span>Date, créneau, classes</span></div><div><b>2. Répartir</b><span>Salles et numéros de table</span></div><div><b>3. Imprimer</b><span>Listes, étiquettes, bordereaux</span></div><div><b>4. Saisir</b><span>Notes lues au code-barres</span></div><div><b>5. Lever l’anonymat</b><span>PIN de la coordination</span></div><div><b>6. Publier</b><span>Relevés, statistiques</span></div></div></div>
+        <div><b>1. Planifier</b><span>Date, créneau, classes</span></div><div><b>2. Répartir</b><span>Salles et numéros de table</span></div><div><b>3. Imprimer</b><span>Listes, étiquettes, bordereaux</span></div><div><b>4. Saisir</b><span>Notes lues au code-barres</span></div><div><b>5. Lever l’anonymat</b><span>Compte habilité, mot de passe confirmé</span></div><div><b>6. Publier</b><span>Relevés, statistiques</span></div></div></div>
       <div class="panel"><header><h3>Dans les dix prochains jours</h3></header>${upcoming.length ? `<div class="timeline">${upcoming.map(e => `<div class="it"><span class="d">${fmtDate(e.date, 'dm')}<br>${e.start}</span><span><b>${esc(subjByCode(e.subj).nom)}</b> · ${levelById(e.level).nom}<br><span class="small muted">${esc(evalClassNames(e))}</span></span></div>`).join('')}</div>` : '<p class="muted">Aucune épreuve planifiée sur cette période.</p>'}</div>
       <div class="panel"><header><h3>Base de données</h3><span class="pill ${['shared', 'cloud'].includes(S.mode) ? 'ok' : S.mode === 'demo' ? 'gold' : 'info'}">${esc(modeLabel())}</span></header><div class="stack">
         <p class="small muted">${S.mode === 'cloud' ? 'Les données sont enregistrées dans la base en ligne Firebase du collège, partagées en temps réel et protégées par des comptes nominatifs.' : S.mode === 'shared' ? 'Les données sont enregistrées sur claude.ai et partagées avec les membres du secrétariat qui ont accès à cette application.' : S.mode === 'demo' ? 'Jeu fictif de 29 classes et environ 1 400 élèves pour la formation. Rien n’est écrit dans la base réelle.' : 'Les données restent dans ce navigateur. Faites une sauvegarde régulière depuis Paramètres.'}</p>
         ${init}
-        <div class="row">${S.mode === 'demo' ? `<button class="btn" data-act="leave-demo">${ic('x')}Quitter la démonstration</button>` : `<button class="btn" data-act="demo">${ic('star')}Explorer avec des données fictives</button>`}</div>
+        <div class="row">${S.mode === 'demo' ? `<button class="btn" data-act="leave-demo">${ic('x')}Quitter la démonstration</button>` : `<button class="btn" data-act="demo">${ic('star')}Explorer avec des données fictives</button><button class="btn ghost" data-act="logout">${ic('lock')}Se déconnecter</button>`}</div>
       </div></div>
     </div></div>`;
 }
@@ -1149,6 +1166,8 @@ function bindHome() {
   $$('.pref').forEach(b => b.onclick = () => { S.ui.level = b.dataset.level; lsSet('level', S.ui.level); go('tableau'); if (location.hash === '#tableau') route(); });
   $$('[data-act]').forEach(b => b.onclick = async () => {
     const a = b.dataset.act;
+    if (a === 'logout') return logout();
+    if (a === 'init' && !isAdmin()) return toast('Initialisation réservée au super administrateur.', 'bad');
     if (a === 'init') await withBusy('Création de la structure…', async () => { await initStructure(); toast('Structure 2026-2027 créée.', 'ok'); render(); });
     if (a === 'demo') await switchMode('demo');
     if (a === 'leave-demo') await switchMode('real');
@@ -1185,24 +1204,26 @@ function renderSide() {
   const lv = S.ui.level; const evs = Object.values(S.evals).filter(e => lv === 'all' || e.level === lv);
   const cnt = { saisie: evs.filter(e => ['composee', 'saisie'].includes(e.status)).length, resultats: evs.filter(e => ['composee', 'saisie'].includes(e.status) && progressOf(e).missing === 0 && !e.anon?.lifted).length, epreuves: evs.filter(e => e.status === 'planifiee' && e.date >= todayISO()).length };
   side.innerHTML = `<div class="brand" data-home title="Retour à l’accueil">${logoHTML()}<div><b>ASTRA LUZ 2.0</b><span>${esc(scopeLabel())}</span></div></div>
-    <nav aria-label="Navigation principale">${NAV.map(g => `<div class="grp">${g.grp}</div>${g.items.filter(([id]) => id !== 'utilisateurs' || (S.mode === 'cloud' && CLOUD.profile?.role === 'coordination')).map(([id, l, i]) => `<a href="#${id}" class="${S.ui.view === id ? 'on' : ''}">${ic(i)}<span>${l}</span>${cnt[id] ? `<span class="cnt">${cnt[id]}</span>` : ''}</a>`).join('')}`).join('')}</nav>
+    <nav aria-label="Navigation principale">${NAV.filter(g => g.items.some(([id]) => viewAllowed(id))).map(g => `<div class="grp">${g.grp}</div>${g.items.filter(([id]) => viewAllowed(id)).map(([id, l, i]) => `<a href="#${id}" class="${S.ui.view === id ? 'on' : ''}">${ic(i)}<span>${l}</span>${cnt[id] ? `<span class="cnt">${cnt[id]}</span>` : ''}</a>`).join('')}`).join('')}</nav>
     <div class="foot">${esc(S.settings.sigle)} · ${esc(S.settings.annee)}<br>${APP.name} · v${APP.version}</div>`;
   $('[data-home]', side).onclick = () => go('accueil');
 }
 function renderTop() {
   const top = $('#top'); if (!top) return;
+  const lvs = LEVELS.filter(l => canSeeLevel(l.id));
+  const a = AUTH.acct || {};
+  const who = isDemo() ? 'Démonstration' : (a.name || a.login || 'Mon compte').split(' ').slice(0, 3).join(' ');
   top.innerHTML = `<button class="btn ghost menu-btn" data-menu aria-label="Menu">${ic('menu')}</button>
-    <div class="lvl" role="tablist" aria-label="Préfecture">${LEVELS.map(l => `<button role="tab" data-lv="${l.id}" class="${S.ui.level === l.id ? 'on' : ''}" title="${l.pref}">${l.roman}</button>`).join('')}<button role="tab" data-lv="all" class="${S.ui.level === 'all' ? 'on' : ''}" title="Coordination du second cycle">Coord.</button></div>
+    ${lvs.length > 1 || isAdmin() ? `<div class="lvl" role="tablist" aria-label="Préfecture">${lvs.map(l => `<button role="tab" data-lv="${l.id}" class="${S.ui.level === l.id ? 'on' : ''}" title="${l.pref}">${l.roman}</button>`).join('')}${isAdmin() ? `<button role="tab" data-lv="all" class="${S.ui.level === 'all' ? 'on' : ''}" title="Coordination du second cycle">Coord.</button>` : ''}</div>` : `<span class="pill accent plain" title="Votre préfecture">${esc(levelById(S.ui.level)?.pref || '')}</span>`}
     <select class="in" id="sit-sel" style="width:auto" aria-label="Situation courante">${sitOpts(curSit())}</select>
     <div class="search">${ic('search')}<input class="in" id="q" placeholder="Élève, matricule ou code-barres" autocomplete="off"><div id="q-res" class="panel" hidden style="position:absolute;top:110%;left:0;right:0;z-index:20;padding:6px;max-height:60vh;overflow:auto"></div></div>
     <span class="spacer"></span>
     <span class="pill ${['shared', 'cloud'].includes(S.mode) ? 'ok' : S.mode === 'demo' ? 'gold' : 'info'}" title="Stockage des données">${esc(modeLabel())}</span>
-    ${S.mode === 'cloud' ? `<button class="btn sm ${S.ui.role === 'coordination' ? 'gold' : ''}" data-user title="Mon compte">${ic('user')}${esc((CLOUD.profile?.name || '').split(' ').slice(0, 3).join(' ') || 'Mon compte')} · ${esc((ROLES[CLOUD.profile?.role] || '').split(' ')[0])}</button>` : `<button class="btn sm ${S.ui.role === 'coordination' ? 'gold' : ''}" data-role title="Profil de session">${ic(S.ui.role === 'coordination' ? 'unlock' : 'lock')}${S.ui.role === 'coordination' ? 'Coordination' : 'Secrétariat'}</button>`}`;
+    <button class="btn sm ${isAdmin() ? 'gold' : ''}" data-user title="Mon compte : ${esc(a.name || '')} · ${esc(ROLES[a.role] || '')}">${ic(isDemo() ? 'star' : 'user')}${esc(who)}${isDemo() || (ROLES[a.role] || '') === who ? '' : ' · ' + esc((ROLES[a.role] || '').replace('Secrétariat des évaluations', 'Secrétariat'))}</button>`;
   $$('[data-lv]', top).forEach(b => b.onclick = () => { S.ui.level = b.dataset.lv; lsSet('level', S.ui.level); render(); });
   $('#sit-sel', top).onchange = ev => { S.ui.sit = +ev.target.value; lsSet('sit', S.ui.sit); render(); };
   $('[data-menu]', top).onclick = () => { const sd = $('#side'); sd.classList.add('open'); const sc = document.createElement('div'); sc.className = 'scrim'; sc.onclick = () => { sd.classList.remove('open'); sc.remove(); }; document.body.appendChild(sc); };
-  if ($('[data-user]', top)) $('[data-user]', top).onclick = userMenu;
-  if ($('[data-role]', top)) $('[data-role]', top).onclick = async () => { if (S.ui.role === 'coordination') { S.ui.role = 'secretariat'; S.ui.unlocked = false; toast('Profil Secrétariat : les actions sensibles sont verrouillées.'); render(); } else { if (await requireCoord('Passer en profil Coordination (levée d’anonymat, corrections, suppressions).')) render(); } };
+  $('[data-user]', top).onclick = accountMenu;
   bindSearch($('#q', top), $('#q-res', top));
 }
 function bindSearch(inp, res) {
@@ -1212,7 +1233,7 @@ function bindSearch(inp, res) {
     let html = '';
     if (digits.length >= 10 && (/^[\d\s]+$/.test(q) || !/\d/.test(q))) html += `<button class="btn ghost" style="width:100%;justify-content:flex-start" data-code="${digits}">${ic('barcode')}Décoder le code ${esc(fmtCode(digits) || digits)}</button>`;
     const nq = norm(q); const out = [];
-    for (const c of Object.values(S.classes)) for (const s of c.students || []) { if (norm(fullName(s)).includes(nq) || norm(s.mat).includes(nq)) out.push({ s, c }); if (out.length > 14) break; }
+    for (const c of Object.values(S.classes).filter(c => canSeeLevel(c.level))) for (const s of c.students || []) { if (norm(fullName(s)).includes(nq) || norm(s.mat).includes(nq)) out.push({ s, c }); if (out.length > 14) break; }
     html += out.map(({ s, c }) => `<button class="btn ghost" style="width:100%;justify-content:flex-start" data-sid="${s.id}">${ic('user')}<span><b>${esc(fullName(s))}</b> <span class="muted small">${esc(c.nom)} · ${esc(s.mat || '')}</span></span></button>`).join('');
     res.innerHTML = html || '<p class="muted small" style="padding:6px">Aucun résultat.</p>'; res.hidden = false;
     $$('[data-sid]', res).forEach(b => b.onclick = () => { res.hidden = true; inp.value = ''; showStudent(b.dataset.sid); });
@@ -1224,7 +1245,8 @@ function bindSearch(inp, res) {
 }
 function showDecoder(code) {
   const L = locateCode(code); const p = L.p;
-  const showName = L.e && (L.e.anon?.lifted || S.ui.role === 'coordination');
+  if (L.e && !canSeeLevel(L.e.level)) { L.e = null; L.err = 'Ce code appartient à une autre préfecture.'; }
+  const showName = L.e && (L.e.anon?.lifted || canLiftLevel(L.e.level));
   const m = L.e ? L.e.marks?.[markKey(p.TTT)] : null;
   openModal({ title: 'Décodage d’un code-barres', body: `
     <div class="bc" style="align-self:center">${p.digits.length === 12 ? bcSvg(p.digits) : ''}</div>
@@ -1234,10 +1256,10 @@ function showDecoder(code) {
     actions: [{ label: 'Fermer' }] });
 }
 function showStudent(sid) {
-  const fs = findStudent(sid); if (!fs) return;
+  const fs = findStudent(sid); if (!fs || !canSeeLevel(fs.cls.level)) return;
   const evs = sortEvals(Object.values(S.evals).filter(e => e.placement?.list.some(x => x[0] === sid)));
   const rows = evs.map(e => { const x = e.placement.list.find(z => z[0] === sid); const m = e.marks?.[markKey(x[2])]; const lifted = e.anon?.lifted; const f = finalMark(m, e);
-    return `<tr><td>${fmtDate(e.date, 'short')}</td><td>T${e.trim} S${e.sit}</td><td>${esc(subjByCode(e.subj).nom)}</td><td class="mono">${S.ui.role === 'coordination' || lifted ? esc(fmtCode(codeOf(e, x[1], x[2]))) : '•••'}</td><td class="r"><b>${lifted ? (f === null ? esc(m?.st || '—') : fmtNote(f)) : '<span class="muted">anonyme</span>'}</b></td></tr>`; }).join('');
+    return `<tr><td>${fmtDate(e.date, 'short')}</td><td>T${e.trim} S${e.sit}</td><td>${esc(subjByCode(e.subj).nom)}</td><td class="mono">${canLiftLevel(e.level) || lifted ? esc(fmtCode(codeOf(e, x[1], x[2]))) : '•••'}</td><td class="r"><b>${lifted ? (f === null ? esc(m?.st || '—') : fmtNote(f)) : '<span class="muted">anonyme</span>'}</b></td></tr>`; }).join('');
   openModal({ title: fullName(fs.st), wide: true, body: `
     <div class="copy-card"><div><span>Classe</span><b>${esc(fs.cls.nom)}</b></div><div><span>Matricule</span><b>${esc(fs.st.mat || '—')}</b></div><div><span>Sexe</span><b>${esc(fs.st.sexe || '—')}</b></div><div><span>Naissance</span><b>${fs.st.dn ? fmtDate(fs.st.dn, 'short') : '—'}</b></div><div><span>Statut</span><b>${esc(fs.st.statut || '—')}</b></div></div>
     <div class="tw"><table class="t"><thead><tr><th>Date</th><th>T / S</th><th>Matière</th><th>Code</th><th class="r">Note / 20</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="muted">Aucune épreuve pour cet élève.</td></tr>'}</tbody></table></div>`,
@@ -1248,11 +1270,8 @@ function levelPicker(id = 'lv-pick') { return S.ui.level === 'all' ? `<label cla
 const pickedLevel = (root, id = 'lv-pick') => S.ui.level === 'all' ? ($('#' + id, root)?.value || LEVELS[0].id) : S.ui.level;
 
 async function switchMode(target) {
-  await withBusy(target === 'demo' ? 'Préparation des données fictives…' : 'Retour à la base réelle…', async () => {
-    if (target === 'demo') { S.realStore = S.realStore || S.store; S.realMode = S.realMode || S.mode; const st = await new LocalStore('demo').open(); S.store = st; S.mode = 'demo'; await loadAll(); if (!S.initialized || !Object.keys(S.evals).length) { await buildDemo(); await loadAll(); } lsSet('demo', true); }
-    else { lsSet('demo', false); if (S.cloudDemo || !S.realStore) { location.hash = ''; location.reload(); return; } S.store = S.realStore || S.store; S.mode = S.realMode || 'local'; S.realStore = null; await loadAll(); }
-    S.ui.view = 'accueil'; location.hash = 'accueil'; render();
-  });
+  if (target === 'demo') { await withBusy('Préparation des données fictives…', () => enterDemo()); return; }
+  lsSet('demo', false); location.hash = ''; location.reload();
 }
 
 /* =====================================================================
@@ -1367,12 +1386,12 @@ V.eleves = el => {
     if (a === 'import') importStudents(c);
     if (a === 'tpl') xlsxSave('modele-import-eleves.xlsx', [{ name: 'Élèves', rows: [['Matricule', 'Nom', 'Prénoms', 'Sexe', 'Date de naissance', 'Classe', 'Statut'], ['26V0001', 'NOM', 'Prénom', 'F', '2010-03-14', c.nom, 'nouveau']], cols: [12, 22, 26, 6, 16, 10, 12] }]);
     if (a === 'export') xlsxSave(`liste-${fileSafe(c.nom)}.xlsx`, [{ name: c.nom, rows: [['N°', 'Matricule', 'Nom', 'Prénoms', 'Sexe', 'Date de naissance', 'Statut'], ...list.map((s, i) => [i + 1, s.mat, upperName(s.nom), capName(s.prenom), s.sexe, s.dn, s.statut])], cols: [5, 12, 22, 26, 6, 14, 12] }]);
-    if (a === 'clear') { if (!(await requireCoord('Vider la liste d’une classe.'))) return; if (await confirmBox('Vider la classe', `Supprimer les ${list.length} élèves de ${esc(c.nom)} ? Les épreuves déjà réparties gardent leur table de correspondance.`, 'Vider la classe', true)) { c.students = []; await saveClass(c); audit('Élèves', `Classe ${c.nom} vidée`); render(); } }
+    if (a === 'clear') { if (!(await requireCoord('Vider la liste d’une classe.', 'manage', c.level))) return; if (await confirmBox('Vider la classe', `Supprimer les ${list.length} élèves de ${esc(c.nom)} ? Les épreuves déjà réparties gardent leur table de correspondance.`, 'Vider la classe', true)) { c.students = []; await saveClass(c); audit('Élèves', `Classe ${c.nom} vidée`); render(); } }
   });
 };
 function studentForm(c, s) {
   const isNew = !s; s = s || { id: uid('s'), mat: '', nom: '', prenom: '', sexe: 'F', dn: '', statut: 'nouveau' };
-  const lvCls = Object.values(S.classes).sort((a, b) => (a.level + pad(a.rang, 2)).localeCompare(b.level + pad(b.rang, 2)));
+  const lvCls = Object.values(S.classes).filter(x => canSeeLevel(x.level)).sort((a, b) => (a.level + pad(a.rang, 2)).localeCompare(b.level + pad(b.rang, 2)));
   openModal({ title: isNew ? `Nouvel élève · ${c.nom}` : fullName(s), body: `<div class="fgrid">
     <label class="f">Matricule<input class="in mono" id="f-mat" value="${esc(s.mat)}"></label>
     <label class="f">Nom<input class="in" id="f-nom" value="${esc(s.nom)}"></label>
@@ -1381,7 +1400,7 @@ function studentForm(c, s) {
     <label class="f">Date de naissance<input class="in" type="date" id="f-dn" value="${esc(s.dn)}"></label>
     <label class="f">Statut<select class="in" id="f-st">${optList([['nouveau', 'Nouveau'], ['redoublant', 'Redoublant'], ['parti', 'Sorti de la classe']], s.statut)}</select></label>
     <label class="f">Classe<select class="in" id="f-cl">${optList(lvCls.map(x => [x.id, `${levelById(x.level).roman} · ${x.nom}`]), c.id)}</select></label></div>`,
-    actions: [...(isNew ? [] : [{ label: `${ic('trash')}Supprimer`, cls: 'danger', onClick: async close => { if (!(await requireCoord('Supprimer un élève.'))) return false; c.students = c.students.filter(x => x.id !== s.id); await saveClass(c); audit('Élèves', `Suppression de ${fullName(s)} (${c.nom})`); close(); render(); } }]),
+    actions: [...(isNew ? [] : [{ label: `${ic('trash')}Supprimer`, cls: 'danger', onClick: async close => { if (!(await requireCoord('Supprimer un élève.', 'manage', c.level))) return false; c.students = c.students.filter(x => x.id !== s.id); await saveClass(c); audit('Élèves', `Suppression de ${fullName(s)} (${c.nom})`); close(); render(); } }]),
       { label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => {
         const v = id => $(id, m).value.trim();
         if (!v('#f-nom')) { toast('Le nom est obligatoire.', 'bad'); return false; }
@@ -1602,7 +1621,7 @@ function openEvalDetail(eid) {
     ${e.placement ? `<div><b>Salles :</b> ${e.placement.rooms.map(r => `${esc(r.nom)} (tables ${pad(r.from, 3)}–${pad(r.to, 3)})`).join(' · ')}</div>` : '<div class="callout warn">Répartition en salles et codes-barres pas encore générés.</div>'}
     ${e.consignes ? `<div class="callout">${esc(e.consignes)}</div>` : ''}`,
     actions: [
-      { label: `${ic('trash')}Supprimer`, cls: 'danger', onClick: async close => { if (Object.keys(e.marks || {}).length && !(await requireCoord('Supprimer une épreuve qui contient des notes.'))) return false; if (!(await confirmBox('Supprimer l’évaluation', `Supprimer définitivement ${esc(evalLabel(e))} (${levelById(e.level).nom}) ?`, 'Supprimer', true))) return false; await S.store.delete('evals/' + e.id); delete S.evals[e.id]; audit('Planning', `Suppression ${evalShort(e)} ${levelById(e.level).roman}`, e.level); close(); render(); } },
+      { label: `${ic('trash')}Supprimer`, cls: 'danger', onClick: async close => { if (Object.keys(e.marks || {}).length && !(await requireCoord('Supprimer une épreuve qui contient des notes.', 'manage', e.level))) return false; if (!(await confirmBox('Supprimer l’évaluation', `Supprimer définitivement ${esc(evalLabel(e))} (${levelById(e.level).nom}) ?`, 'Supprimer', true))) return false; await S.store.delete('evals/' + e.id); delete S.evals[e.id]; audit('Planning', `Suppression ${evalShort(e)} ${levelById(e.level).roman}`, e.level); close(); render(); } },
       { label: `${ic('edit')}Modifier`, onClick: close => { close(); openEvalForm(e); } },
       { label: `${ic('barcode')}Préparer`, onClick: close => { close(); S.ui.sel.eval = e.id; if (S.ui.level !== 'all' && S.ui.level !== e.level) S.ui.level = e.level; go('epreuves'); } },
       { label: `${ic('scan')}Saisir`, onClick: close => { close(); S.ui.sel.seval = e.id; go('saisie'); } },
@@ -1713,7 +1732,7 @@ V.epreuves = el => {
     if (k === 'listes') runPdf(`listes-classe-${base}.pdf`, 'Listes de classe', doc => addListesClasse(doc, [e]));
     if (k === 'emarg') runPdf(`emargement-${base}.pdf`, 'Émargement', doc => addEmargement(doc, [e]));
     if (k === 'bord') runPdf(`bordereaux-${base}.pdf`, 'Bordereaux de notation', doc => addBordereaux(doc, [e]));
-    if (k === 'corr') { if (await requireCoord('La table de correspondance relie chaque code à un élève.')) runPdf(`correspondance-${base}.pdf`, 'Table de correspondance', doc => addCorrespondance(doc, [e])); }
+    if (k === 'corr') { if (await requireCoord('La table de correspondance relie chaque code à un élève.', 'lift', e.level)) runPdf(`correspondance-${base}.pdf`, 'Table de correspondance', doc => addCorrespondance(doc, [e])); }
     if (k === 'etiq') labelDialog([e], base);
     if (k === 'dossier') runPdf(`dossier-${base}.pdf`, 'Dossier de l’épreuve', doc => addDossierJournee(doc, [e], { emarg: true, listes: true, bord: true }));
   });
@@ -1734,7 +1753,7 @@ function labelDialog(evs, base) {
 
 /* ---------- Saisie anonyme ---------- */
 V.saisie = el => {
-  const list = scopeEvals(e => e.placement && (!e.anon?.lifted || S.ui.role === 'coordination') && e.status !== 'cloturee');
+  const list = scopeEvals(e => e.placement && (!e.anon?.lifted || canLiftLevel(e.level)) && e.status !== 'cloturee');
   if (!list.length) { el.innerHTML = pageHead('Saisie anonyme des notes') + `<div class="panel empty"><h3>Aucune épreuve prête pour la saisie</h3><p>Une épreuve devient saisissable dès que ses codes-barres sont générés.</p></div>`; return; }
   let e = S.evals[S.ui.sel.seval]; if (!e || !list.includes(e)) e = list.find(x => ['composee', 'saisie'].includes(x.status)) || list[list.length - 1]; S.ui.sel.seval = e.id;
   const mode = S.ui.sel.smode || 'scan'; const p = progressOf(e);
@@ -1748,8 +1767,8 @@ V.saisie = el => {
   (mode === 'scan' ? saisieScan : saisieGrille)($('#sv-body', el), e);
 };
 async function storeMark(e, table, mark, reason) {
-  const k = markKey(table); mark.at = Date.now(); mark.by = S.caps.userName || (S.ui.role === 'coordination' ? 'Coordination' : 'Secrétariat');
-  if (e.anon?.lifted) { if (!(await requireCoord('Modifier une note après la levée d’anonymat.'))) return false; mark.corr = reason || 'correction'; }
+  const k = markKey(table); mark.at = Date.now(); mark.by = S.caps.userName || AUTH.acct?.name || 'Secrétariat';
+  if (e.anon?.lifted) { if (!(await requireCoord('Modifier une note après la levée d’anonymat.', 'lift', e.level))) return false; mark.corr = reason || 'correction'; }
   e.marks = e.marks || {}; const prev = e.marks[k]; e.marks[k] = mark;
   const patch = { marks: { [k]: mark }, updatedAt: Date.now() };
   if (['preparee', 'composee', 'planifiee'].includes(e.status)) { e.status = 'saisie'; patch.status = 'saisie'; }
@@ -1827,7 +1846,7 @@ function saisieGrille(box, e) {
     for (const tr of $$('tr[data-t]', box)) { const t = +tr.dataset.t; const a = parseMarkInput($('.g1', tr).value, bar); if (!a) continue; if (a.err) { errs++; $('.g1', tr).style.borderColor = 'var(--bad)'; continue; } const mk = { ...a }; if (e.double && a.st === 'P') { const b = parseMarkInput($('.g2', tr).value, bar); const c = parseMarkInput($('.g3', tr).value, bar); if ((b && b.err) || (c && c.err)) { errs++; continue; } mk.n2 = b && b.st === 'P' ? b.n : null; mk.n3 = c && c.st === 'P' ? c.n : null; } const old = e.marks?.[markKey(t)]; if (old && old.st === mk.st && old.n === mk.n && (old.n2 ?? null) === (mk.n2 ?? null) && (old.n3 ?? null) === (mk.n3 ?? null)) continue; mk.at = Date.now(); mk.by = S.caps.userName || 'Secrétariat'; patch[markKey(t)] = mk; }
     if (errs) { toast(`${errs} note(s) invalide(s) : corrigez les cases en rouge.`, 'bad'); return; }
     const n = Object.keys(patch).length; if (!n) { toast('Aucun changement à enregistrer.'); return; }
-    if (e.anon?.lifted) { if (!(await requireCoord('Modifier des notes après la levée d’anonymat.'))) return; reason = await askReason(); if (!reason) return; Object.values(patch).forEach(m => m.corr = reason); }
+    if (e.anon?.lifted) { if (!(await requireCoord('Modifier des notes après la levée d’anonymat.', 'lift', e.level))) return; reason = await askReason(); if (!reason) return; Object.values(patch).forEach(m => m.corr = reason); }
     e.marks = { ...(e.marks || {}), ...patch }; const up = { marks: patch, updatedAt: Date.now() }; if (['preparee', 'composee', 'planifiee'].includes(e.status)) { e.status = 'saisie'; up.status = 'saisie'; }
     await withBusy('Enregistrement…', () => S.store.update('evals/' + e.id, up)); audit('Saisie par bordereau', `${evalShort(e)} ${levelById(e.level).roman} lot ${li + 1} : ${n} note(s)${reason ? ' · motif : ' + reason : ''}`, e.level);
     toast(`${n} note(s) enregistrée(s).`, 'ok'); if (li < nl - 1) S.ui.sel.lot = li + 1; render();
@@ -1840,21 +1859,21 @@ V.resultats = el => {
   if (!list.length) { el.innerHTML = pageHead('Désanonymat et résultats') + '<div class="panel empty"><h3>Aucune épreuve avec codes</h3></div>'; return; }
   let e = S.evals[S.ui.sel.reval]; if (!e || !list.includes(e)) e = list.find(x => !x.anon?.lifted && progressOf(x).missing === 0) || list.filter(x => x.anon?.lifted).pop() || list[0]; S.ui.sel.reval = e.id;
   const p = progressOf(e); const lifted = !!e.anon?.lifted;
-  el.innerHTML = pageHead('Désanonymat et résultats', 'La levée d’anonymat rattache chaque note à son élève grâce à la table de correspondance. Elle est réservée à la coordination et inscrite au journal.') + `
+  el.innerHTML = pageHead('Désanonymat et résultats', 'La levée d’anonymat rattache chaque note à son élève grâce à la table de correspondance. Elle est réservée au super administrateur et aux préfets adjoints habilités, et inscrite au journal.') + `
     <div class="panel"><div class="row"><label class="f" style="flex:1;min-width:260px">Épreuve${evalPicker(list, e.id, 'rs-sel')}</label></div></div>
     ${lifted ? '' : `<div class="panel"><header><h3>Contrôles avant levée</h3></header><div class="stack small">
       <div class="row">${p.missing === 0 ? '<span class="pill ok">conforme</span>' : '<span class="pill bad">incomplet</span>'} Copies traitées : <b>${p.done} / ${p.total}</b>${p.missing ? ` · ${p.missing} sans note` : ''}</div>
       <div class="row">${p.arb === 0 ? '<span class="pill ok">conforme</span>' : '<span class="pill warn">à arbitrer</span>'} Double correction : ${e.double ? `${p.arb} copie(s) en attente de troisième note` : 'non requise'}</div>
-      <div class="row"><span class="pill ${S.ui.role === 'coordination' ? 'ok' : 'neutral'}">${S.ui.role === 'coordination' ? 'déverrouillé' : 'PIN requis'}</span> Profil coordination</div>
+      <div class="row"><span class="pill ${canLiftLevel(e.level) ? 'ok' : 'bad'}">${canLiftLevel(e.level) ? 'habilité' : 'non habilité'}</span> Compte ${esc(AUTH.acct?.name || '')} · mot de passe redemandé avant la levée</div>
       <div class="row" style="margin-top:6px"><button class="btn gold" data-act="lift">${ic('unlock')}Lever l’anonymat</button></div></div></div>`}
     <div id="res-body" class="stack"></div>`;
   $('#rs-sel', el).onchange = ev => { S.ui.sel.reval = ev.target.value; render(); };
   const lift = $('[data-act=lift]', el);
   if (lift) lift.onclick = async () => {
-    if (!(await requireCoord('Lever l’anonymat d’une épreuve.'))) return;
+    if (!(await requireCoord(`Lever l’anonymat : ${evalLabel(e)} · ${levelById(e.level).nom}.`, 'lift', e.level, true))) return;
     const force = p.missing > 0 || p.arb > 0;
     if (!(await confirmBox('Lever l’anonymat', `${esc(evalLabel(e))} · ${levelById(e.level).nom}<br><br>${p.done} copie(s) traitée(s) sur ${p.total}.${force ? `<br><b style="color:var(--bad)">${p.missing} copie(s) sans note finale : elles apparaîtront comme non rendues.</b>` : ''}<br><br>Les noms deviendront visibles pour tous les utilisateurs de la base.`, force ? 'Lever malgré tout' : 'Lever l’anonymat', force))) return;
-    e.anon = { lifted: true, at: Date.now(), by: S.caps.userName || 'Coordination', forced: force, missing: p.missing };
+    e.anon = { lifted: true, at: Date.now(), by: S.caps.userName || AUTH.acct?.name || 'Coordination', forced: force, missing: p.missing };
     e.status = 'desanonymisee'; await saveEval(e); audit('Levée d’anonymat', `${evalShort(e)} ${levelById(e.level).roman} : ${p.done}/${p.total} copies${force ? ' (forcée)' : ''}`, e.level);
     toast('Anonymat levé.', 'ok'); render();
   };
@@ -1881,7 +1900,7 @@ V.resultats = el => {
     if (k === 'pv') runPdf(`pv-levee-anonymat-${base}.pdf`, 'PV de levée d’anonymat', doc => addPV(doc, e));
     if (k === 'stats') runPdf(`statistiques-${base}.pdf`, 'Rapport statistique', doc => addStats(doc, [e]));
     if (k === 'xlsx') xlsxSave(`notes-${base}.xlsx`, cids.map(c => ({ name: S.classes[c].nom, rows: [[`${subjByCode(e.subj).nom} · T${e.trim} S${e.sit} · ${fmtDate(e.date, 'short')}`], ['N°', 'Matricule', 'Noms et prénoms', 'Sexe', 'Note /20', 'Rang', 'Appréciation'], ...withRanks(res[c] || []).map((r, i) => [i + 1, r.mat, r.name, r.sexe, r.note === null ? r.st : Math.round(r.note * 100) / 100, r.rang || '', appreciation(r.note)])], cols: [5, 12, 34, 6, 9, 6, 16] })));
-    if (k === 'close') { if (!(await requireCoord('Clôturer l’épreuve : plus aucune note ne pourra être modifiée.'))) return; if (await confirmBox('Clôturer l’épreuve', 'Après clôture, les notes sont figées.', 'Clôturer')) { e.status = 'cloturee'; await saveEval(e); audit('Clôture', `${evalShort(e)} ${levelById(e.level).roman}`, e.level); render(); } }
+    if (k === 'close') { if (!(await requireCoord('Clôturer l’épreuve : plus aucune note ne pourra être modifiée.', 'lift', e.level))) return; if (await confirmBox('Clôturer l’épreuve', 'Après clôture, les notes sont figées.', 'Clôturer')) { e.status = 'cloturee'; await saveEval(e); audit('Clôture', `${evalShort(e)} ${levelById(e.level).roman}`, e.level); render(); } }
   });
 };
 
@@ -1892,9 +1911,10 @@ V.statistiques = el => {
   const lvIds = levelsInScope(); const sit = +(S.ui.sel.ssit ?? curSit());
   const evs = Object.values(S.evals).filter(e => lvIds.includes(e.level) && e.anon?.lifted && (!sit || e.sit === sit));
   el.innerHTML = pageHead('Statistiques', 'Calculées sur les épreuves dont l’anonymat est levé. Moyennes brutes sur 20, sans coefficient.',
-    `<label class="f" style="flex-direction:row;align-items:center;gap:6px">Situation<select class="in" id="ss" style="width:auto"><option value="0" ${!sit ? 'selected' : ''}>Toutes</option>${sitOpts(sit)}</select></label><button class="btn" data-act="xlsx">${ic('download')}Excel</button><button class="btn primary" data-act="pdf">${ic('print')}Rapport PDF</button>`) +
+    `<label class="f" style="flex-direction:row;align-items:center;gap:6px">Situation<select class="in" id="ss" style="width:auto"><option value="0" ${!sit ? 'selected' : ''}>Toutes</option>${sitOpts(sit)}</select></label><button class="btn" data-act="synth">${ic('table')}Synthèse par classe</button><button class="btn" data-act="xlsx">${ic('download')}Excel</button><button class="btn primary" data-act="pdf">${ic('print')}Rapport PDF</button>`) +
     (evs.length ? lvIds.map(lv => statsLevel(lv, evs.filter(e => e.level === lv))).join('') : '<div class="panel empty"><h3>Pas encore de résultats</h3><p>Les tableaux apparaissent après la première levée d’anonymat.</p></div>');
   $('#ss', el).onchange = ev => { S.ui.sel.ssit = +ev.target.value; render(); };
+  $('[data-act=synth]', el).onclick = () => { S.ui.sel.synth = sit ? { k: 'sit', v: sit } : { k: 'an', v: 0 }; go('synthese'); };
   $('[data-act=pdf]', el).onclick = () => evs.length ? runPdf(`rapport-statistique-${sit ? 's' + sit : 'annee'}.pdf`, 'Rapport statistique', doc => addStats(doc, evs)) : toast('Aucune épreuve désanonymisée.', 'bad');
   $('[data-act=xlsx]', el).onclick = () => { if (!evs.length) return toast('Aucune donnée.', 'bad'); xlsxSave(`statistiques-${sit ? 's' + sit : 'annee'}.xlsx`, lvIds.map(lv => { const t = crossTable(lv, evs.filter(e => e.level === lv)); return { name: levelById(lv).nom, rows: [['Matière', ...t.cls.map(c => c.nom), 'Niveau'], ...t.subs.map(s => [s.nom, ...t.cls.map(c => t.cell[s.code + c.id] ?? ''), t.rowMean[s.code] ?? '']), ['Moyenne', ...t.cls.map(c => t.colMean[c.id] ?? ''), '']] }; })); };
   $$('[data-subj-chart]', el).forEach(s => s.onchange = () => { S.ui.sel['sc_' + s.dataset.subjChart] = s.value; render(); });
@@ -1932,12 +1952,13 @@ V.editions = el => {
         ${printCard('emarg', 'Émargement et PV de salle', 'Une liste par salle triée par numéro de table, avec le procès-verbal de salle à signer.')}
         ${printCard('etiq', 'Étiquettes adhésives', 'Planches A4 : étiquette nominative pour l’en-tête détachable et étiquette anonyme pour la copie.')}
         ${printCard('bord', 'Bordereaux de notation', `Lots de ${S.settings.tailleLot} copies anonymes, avec cases de note, à remettre aux correcteurs.`)}
-        ${printCard('corr', 'Tables de correspondance', 'Code ↔ élève, à placer sous pli scellé. Réservé à la coordination.')}
+        ${printCard('corr', 'Tables de correspondance', 'Code ↔ élève, à placer sous pli scellé. Réservé aux comptes habilités à la levée d’anonymat.')}
         ${printCard('dossier', 'Dossier complet du jour', 'Sommaire, émargements, listes de classe et bordereaux de toutes les épreuves cochées.', true)}
       </div>` : '<div class="empty small">Aucune épreuve n’a encore ses codes-barres. Générez une répartition depuis « Préparation et codes-barres ».</div>'}</div>
     <div class="panel"><header><h3>Éditions de la situation ${sit}</h3><span class="small muted">${ofSit.length} épreuve(s)</span></header><div class="grid g3">
       ${printCard('planning', 'Planning de la situation', 'Tableau paysage par préfecture : dates, créneaux, classes, salles, statut.')}
       ${printCard('releves', 'Relevés de notes', 'Toutes les épreuves désanonymisées de la situation, une classe par page.')}
+      ${printCard('synth', 'Synthèse des notes par classe', `Moyenne de classe, taux de réussite de la classe et par matière, matières à problème (taux &lt; ${S.settings.seuilProbleme || 50} %). PDF et Excel.`, true)}
       ${printCard('stats', 'Rapport statistique', 'Moyennes, taux de réussite, répartition et palmarès par épreuve.')}
       ${printCard('xlsx', 'Notes en Excel', 'Un classeur : une feuille par classe, une colonne par matière.')}
     </div></div>
@@ -1953,19 +1974,20 @@ V.editions = el => {
     if (k === 'emarg') runPdf(`emargement-${tag}.pdf`, 'Émargement', doc => addEmargement(doc, evs));
     if (k === 'etiq') labelDialog(evs, tag);
     if (k === 'bord') runPdf(`bordereaux-${tag}.pdf`, 'Bordereaux', doc => addBordereaux(doc, evs));
-    if (k === 'corr') { if (await requireCoord('Éditer les tables de correspondance.')) runPdf(`correspondance-${tag}.pdf`, 'Correspondance', doc => addCorrespondance(doc, evs)); }
+    if (k === 'corr') { if (await requireCoord('Éditer les tables de correspondance.', 'lift', evs[0]?.level) && evs.every(x => canLiftLevel(x.level))) runPdf(`correspondance-${tag}.pdf`, 'Correspondance', doc => addCorrespondance(doc, evs)); }
     if (k === 'dossier') dossierDialog(evs, tag);
     if (k === 'planning') runPdf(`planning-s${sit}-${fileSafe(scopeLabel())}.pdf`, 'Planning', doc => addPlanning(doc, lvIds, { sit }), 'l');
     if (k === 'releves') { const l = ofSit.filter(e => e.anon?.lifted); l.length ? runPdf(`releves-s${sit}-${fileSafe(scopeLabel())}.pdf`, 'Relevés de notes', doc => addReleves(doc, l)) : toast('Aucune épreuve désanonymisée dans cette situation.', 'bad'); }
     if (k === 'stats') { const l = ofSit.filter(e => e.anon?.lifted); l.length ? runPdf(`statistiques-s${sit}.pdf`, 'Rapport statistique', doc => addStats(doc, l)) : toast('Aucune épreuve désanonymisée.', 'bad'); }
     if (k === 'xlsx') exportSitXlsx(lvIds, ofSit.filter(e => e.anon?.lifted), sit);
+    if (k === 'synth') { S.ui.sel.synth = { k: 'sit', v: sit }; go('synthese'); }
     if (k === 'fiches') { const c = S.classes[$('#fcls', el).value]; if (c) runPdf(`fiches-suivi-${fileSafe(c.nom)}.pdf`, 'Fiches de suivi', doc => studentsOf(c).forEach(s => addFicheEleve(doc, s.id))); }
   });
 };
 const printCard = (k, t, d, primary) => `<div class="panel flat" style="background:var(--surface-2);display:flex;flex-direction:column;gap:8px"><h4>${t}</h4><p class="small muted" style="flex:1">${d}</p><div><button class="btn sm ${primary ? 'primary' : ''}" data-p="${k}">${ic('print')}Générer</button></div></div>`;
 function dossierDialog(evs, tag) {
   openModal({ title: 'Dossier complet du jour', body: `<p class="small muted">${evs.length} épreuve(s). Tout sort dans un seul PDF, dans l’ordre ci-dessous.</p><label class="check"><input type="checkbox" id="d1" checked> Listes d’émargement et PV par salle</label><label class="check"><input type="checkbox" id="d2" checked> Listes de classe avec codes-barres</label><label class="check"><input type="checkbox" id="d3" checked> Bordereaux de notation anonymes</label><label class="check"><input type="checkbox" id="d4"> Tables de correspondance (coordination)</label>`,
-    actions: [{ label: 'Annuler' }, { label: `${ic('print')}Générer`, cls: 'primary', onClick: async (close, m) => { const o = { emarg: $('#d1', m).checked, listes: $('#d2', m).checked, bord: $('#d3', m).checked, corr: $('#d4', m).checked }; close(); if (o.corr && !(await requireCoord('Inclure les tables de correspondance.'))) o.corr = false; runPdf(`dossier-${tag}.pdf`, 'Dossier du jour', doc => addDossierJournee(doc, evs, o)); } }] });
+    actions: [{ label: 'Annuler' }, { label: `${ic('print')}Générer`, cls: 'primary', onClick: async (close, m) => { const o = { emarg: $('#d1', m).checked, listes: $('#d2', m).checked, bord: $('#d3', m).checked, corr: $('#d4', m).checked }; close(); if (o.corr && !(await requireCoord('Inclure les tables de correspondance.', 'lift', evs[0]?.level))) o.corr = false; runPdf(`dossier-${tag}.pdf`, 'Dossier du jour', doc => addDossierJournee(doc, evs, o)); } }] });
 }
 function exportSitXlsx(lvIds, evs, sit) {
   if (!evs.length) return toast('Aucune épreuve désanonymisée dans cette situation.', 'bad');
@@ -2002,22 +2024,22 @@ V.parametres = el => {
     <div class="panel"><header><h3>Établissement</h3></header><div class="stack">
       <div class="fgrid"><label class="f">Nom<input class="in" id="p-etab" value="${esc(st.etab)}"></label><label class="f">Sigle<input class="in" id="p-sigle" value="${esc(st.sigle)}"></label><label class="f">Ville<input class="in" id="p-ville" value="${esc(st.ville)}"></label><label class="f">Année scolaire<input class="in" id="p-annee" value="${esc(st.annee)}"></label></div>
       <label class="f">Tutelle<input class="in" id="p-tut" value="${esc(st.tutelle)}"></label>
-      <div class="fgrid"><label class="f">Coordonnateur<input class="in" id="p-coord" value="${esc(st.coordo)}"></label><label class="f">Fonction<input class="in" id="p-coordt" value="${esc(st.coordoTitre)}"></label></div>
-      <div class="fgrid">${LEVELS.map(l => `<label class="f">Préfet de ${l.nom}<input class="in" data-pref="${l.id}" value="${esc(st.prefets?.[l.id] || '')}"></label>`).join('')}</div>
+      <div class="fgrid"><label class="f">Coordonnateur du second cycle<input class="in" id="p-coord" value="${esc(st.coordo)}"></label><label class="f">Fonction<input class="in" id="p-coordt" value="${esc(st.coordoTitre)}"></label></div>
+      <div class="fgrid">${LEVELS.map(l => `<label class="f">Préfet adjoint de ${l.nom}<input class="in" data-pref="${l.id}" value="${esc(st.prefets?.[l.id] || '')}"></label>`).join('')}</div>
       <div class="row" style="align-items:center">${logoHTML('logo')}<style>.panel .logo{width:64px;height:64px}</style><label class="btn">${ic('upload')}Charger le logo<input type="file" id="p-logo" accept="image/png,image/jpeg" hidden></label>${st.logo && st.logo !== DEFAULT_LOGO ? `<button class="btn ghost" data-act="nologo">Revenir au logo du collège</button>` : '<span class="small muted">Logo du Collège François-Xavier Vogt utilisé par défaut.</span>'}</div>
     </div></div>
     <div class="panel"><header><h3>En-tête des PDF</h3></header><div class="fgrid" style="margin-bottom:10px"><label class="f">Modèle d’en-tête<select class="in" id="p-style">${optList([['etablissement', 'Établissement : tableau encadré avec logo (modèle du collège)'], ['officiel', 'Officiel bilingue : République du Cameroun']], st.pdfStyle)}</select></label><label class="f">Service (modèle établissement)<input class="in" id="p-dep" value="${esc(st.departement || '')}"></label></div><div class="fgrid"><label class="f">Colonne française<textarea class="in" id="p-fr" rows="6">${esc(st.enteteFR)}</textarea></label><label class="f">Colonne anglaise<textarea class="in" id="p-en" rows="6">${esc(st.enteteEN)}</textarea></label></div><p class="small muted">Une ligne par niveau hiérarchique. Le logo s’insère au centre.</p></div>
     <div class="panel"><header><h3>Règles d’évaluation</h3></header><div class="fgrid">
       <label class="f">Situation courante par défaut<select class="in" id="p-sit">${sitOpts(st.sitCourante)}</select></label>
       <label class="f">Seuil de réussite (/20)<input class="in num" type="number" step="0.5" id="p-seuil" value="${st.seuilReussite}"></label>
+      <label class="f">Matière à problème sous (% de réussite)<input class="in num" type="number" step="5" min="5" max="95" id="p-pb" value="${st.seuilProbleme ?? 50}"></label>
       <label class="f">Délai de saisie (jours)<input class="in num" type="number" id="p-delai" value="${st.delaiSaisie}"></label>
       <label class="f">Copies par bordereau<input class="in num" type="number" id="p-lot" value="${st.tailleLot}"></label>
       <label class="f">Écart déclenchant un arbitrage<input class="in num" type="number" step="0.5" id="p-ecart" value="${st.ecartDouble}"></label></div></div>
-    <div class="panel"><header><h3>Sécurité</h3></header><div class="stack">
-      <p class="small">${S.security.pinHash ? '<span class="pill ok">PIN défini</span> Les actions sensibles demandent le PIN de la coordination.' : '<span class="pill warn">aucun PIN</span> Définissez un PIN pour protéger la levée d’anonymat, les corrections et les suppressions.'}</p>
-      <div class="fgrid"><label class="f">Nouveau PIN (4 à 8 chiffres)<input class="in mono" type="password" id="p-pin" inputmode="numeric" autocomplete="new-password"></label><label class="f">Confirmation<input class="in mono" type="password" id="p-pin2" inputmode="numeric" autocomplete="new-password"></label></div>
-      <div class="row"><button class="btn" data-act="pin">${ic('lock')}Enregistrer le PIN</button>${S.security.pinHash ? `<button class="btn ghost" data-act="pinreset">PIN oublié</button>` : ''}</div>
-      <p class="tiny muted">Le PIN est stocké sous forme d’empreinte SHA-256. Il protège l’interface ; la confidentialité repose aussi sur la liste des personnes qui ont accès à l’application.</p></div></div>
+    <div class="panel"><header><h3>Sécurité et accès</h3><span class="pill ok">comptes nominatifs</span></header><div class="stack">
+      <p class="small">Les interfaces des préfectures exigent un compte attribué par le super administrateur ; seule la démonstration reste libre. Chaque préfet adjoint ne voit que sa préfecture. La levée d’anonymat, la restauration et les effacements redemandent le mot de passe.</p>
+      <p class="small">${S.mode === 'cloud' ? 'Base en ligne : les droits sont aussi vérifiés par les règles de sécurité Firebase.' : 'Mots de passe conservés sous forme d’empreinte PBKDF2-SHA-256 (150 000 itérations), jamais en clair. Session verrouillée après 30 minutes d’inactivité ; cinq essais manqués bloquent la connexion pendant quelques minutes.'}</p>
+      <div class="row"><button class="btn" data-act="accounts">${ic('shield')}Ouvrir « Comptes et accès »</button></div></div></div>
   </div>
   <div class="row"><button class="btn primary" data-act="save">${ic('check')}Enregistrer les paramètres</button></div>
   ${cloudPanelHTML()}
@@ -2028,20 +2050,21 @@ V.parametres = el => {
     <div class="panel"><header><h3>Zone sensible</h3></header><div class="stack">
       <p class="small muted">Nouvelle année : archive d’abord la base, puis efface épreuves et notes en gardant classes, matières, enseignants et salles.</p>
       <div class="row"><button class="btn danger" data-act="newyear">${ic('refresh')}Préparer une nouvelle année</button><button class="btn danger" data-act="wipe">${ic('trash')}Tout effacer</button></div></div></div></div>
-  <p class="tiny muted">${APP.name} · version ${APP.version} · proposé par ${esc(st.coordo)}, ${esc(st.coordoTitre)}.</p>`;
+  <p class="tiny muted">${APP.name} · version ${APP.version} · ${esc(st.coordoTitre)} : ${esc(st.coordo)}.</p>`;
   bindCloudPanel(el);
   $('#p-logo', el).onchange = ev => { const f = ev.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { const img = new Image(); img.onload = async () => { const c = document.createElement('canvas'); const k = Math.min(1, 320 / Math.max(img.width, img.height)); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); S.settings.logo = c.toDataURL('image/png'); await saveSettings(); audit('Paramètres', 'Logo mis à jour'); toast('Logo enregistré.', 'ok'); render(); }; img.src = fr.result; }; fr.readAsDataURL(f); };
   $$('[data-act]', el).forEach(b => b.onclick = async () => {
     const a = b.dataset.act;
+    if (a === 'accounts') return go('utilisateurs');
     if (a === 'nologo') { S.settings.logo = ''; await saveSettings(); render(); }
-    if (a === 'save') { const v = id => $(id, el).value; Object.assign(S.settings, { etab: v('#p-etab'), sigle: v('#p-sigle'), ville: v('#p-ville'), annee: v('#p-annee'), tutelle: v('#p-tut'), coordo: v('#p-coord'), coordoTitre: v('#p-coordt'), enteteFR: v('#p-fr'), enteteEN: v('#p-en'), pdfStyle: v('#p-style'), departement: v('#p-dep'), sitCourante: +v('#p-sit'), trimCourant: trimOfSit(+v('#p-sit')), seuilReussite: +v('#p-seuil') || 10, delaiSaisie: +v('#p-delai') || 7, tailleLot: +v('#p-lot') || 25, ecartDouble: +v('#p-ecart') || 3 }); S.settings.prefets = {}; $$('[data-pref]', el).forEach(i => S.settings.prefets[i.dataset.pref] = i.value.trim()); await saveSettings(); audit('Paramètres', 'Paramètres modifiés'); toast('Paramètres enregistrés.', 'ok'); render(); }
+    if (a === 'save') { const v = id => $(id, el).value; Object.assign(S.settings, { etab: v('#p-etab'), sigle: v('#p-sigle'), ville: v('#p-ville'), annee: v('#p-annee'), tutelle: v('#p-tut'), coordo: v('#p-coord'), coordoTitre: v('#p-coordt'), enteteFR: v('#p-fr'), enteteEN: v('#p-en'), pdfStyle: v('#p-style'), departement: v('#p-dep'), sitCourante: +v('#p-sit'), trimCourant: trimOfSit(+v('#p-sit')), seuilReussite: +v('#p-seuil') || 10, seuilProbleme: Math.min(95, Math.max(5, +v('#p-pb') || 50)), delaiSaisie: +v('#p-delai') || 7, tailleLot: +v('#p-lot') || 25, ecartDouble: +v('#p-ecart') || 3 }); S.settings.prefets = {}; $$('[data-pref]', el).forEach(i => S.settings.prefets[i.dataset.pref] = i.value.trim()); await saveSettings(); audit('Paramètres', 'Paramètres modifiés'); toast('Paramètres enregistrés.', 'ok'); render(); }
     if (a === 'pin') { const p1 = $('#p-pin', el).value, p2 = $('#p-pin2', el).value; if (!/^\d{4,8}$/.test(p1) || p1 !== p2) return toast('PIN de 4 à 8 chiffres, identique dans les deux champs.', 'bad'); if (S.security.pinHash && !(await requireCoord('Changer le PIN.'))) return; S.security.pinHash = await sha256('astraluz:' + p1); await S.store.set('cfg/security', S.security); audit('Sécurité', 'PIN de la coordination défini'); toast('PIN enregistré.', 'ok'); render(); }
     if (a === 'pinreset') { const allowed = S.mode === 'shared' ? !!(await S.caps.user?.isOwner?.()) : true; if (!allowed) return toast('Seul le propriétaire de l’application peut effacer le PIN.', 'bad'); if (!(await confirmBox('Effacer le PIN', 'Le PIN de la coordination sera supprimé. Définissez-en un nouveau aussitôt après.', 'Effacer le PIN', true))) return; S.security = {}; await S.store.set('cfg/security', {}); S.ui.role = 'secretariat'; S.ui.unlocked = false; audit('Sécurité', 'PIN effacé (PIN oublié)'); toast('PIN effacé.', 'ok'); render(); }
-    if (a === 'backup') { const logs = await S.store.list('logs'); const dump = { app: APP.name, version: APP.version, at: new Date().toISOString(), mode: S.mode, settings: S.settings, subjects: S.subjects, teachers: S.teachers, rooms: S.rooms, classes: S.classes, evals: S.evals, logs }; saveBlob(`sauvegarde-astraluz-${todayISO()}.json`, new Blob([JSON.stringify(dump)], { type: 'application/json' })); audit('Sauvegarde', 'Export complet de la base'); }
-    if (a === 'newyear') { if (!(await requireCoord('Préparer une nouvelle année.'))) return; if (!(await confirmBox('Nouvelle année', 'Toutes les épreuves et toutes les notes seront effacées. Avez-vous téléchargé la sauvegarde de l’année ?', 'Effacer épreuves et notes', true))) return; await withBusy('Nettoyage…', async () => { for (const id of Object.keys(S.evals)) await S.store.delete('evals/' + id); S.evals = {}; }); audit('Nouvelle année', 'Épreuves et notes effacées'); render(); }
-    if (a === 'wipe') { if (!(await requireCoord('Tout effacer.'))) return; if (!(await confirmBox('Tout effacer', 'La base sera entièrement vidée. Cette opération est irréversible sans sauvegarde.', 'Tout effacer', true))) return; await withBusy('Effacement…', async () => { const paths = ['cfg/settings', 'cfg/subjects', 'cfg/teachers', 'cfg/rooms', 'cfg/security', ...Object.keys(S.classes).map(k => 'classes/' + k), ...Object.keys(S.evals).map(k => 'evals/' + k), ...(await S.store.list('logs')).map(d => 'logs/' + d.id)]; for (const p of paths) await S.store.delete(p); await loadAll(); }); S.ui.view = 'accueil'; location.hash = 'accueil'; render(); }
+    if (a === 'backup') { const logs = await S.store.list('logs'); const acc = S.mode === 'cloud' ? null : await AUTH.store.get('cfg/accounts'); const dump = { app: APP.name, version: APP.version, at: new Date().toISOString(), mode: S.mode, settings: S.settings, subjects: S.subjects, teachers: S.teachers, rooms: S.rooms, classes: S.classes, evals: S.evals, logs, accounts: acc?.list || [] }; saveBlob(`sauvegarde-astraluz-${todayISO()}.json`, new Blob([JSON.stringify(dump)], { type: 'application/json' })); audit('Sauvegarde', 'Export complet de la base'); }
+    if (a === 'newyear') { if (!(await requireCoord('Préparer une nouvelle année : effacement des épreuves et des notes.', 'admin', '', true))) return; if (!(await confirmBox('Nouvelle année', 'Toutes les épreuves et toutes les notes seront effacées. Avez-vous téléchargé la sauvegarde de l’année ?', 'Effacer épreuves et notes', true))) return; await withBusy('Nettoyage…', async () => { for (const id of Object.keys(S.evals)) await S.store.delete('evals/' + id); S.evals = {}; }); audit('Nouvelle année', 'Épreuves et notes effacées'); render(); }
+    if (a === 'wipe') { if (!(await requireCoord('Tout effacer : la base sera vidée (les comptes sont conservés).', 'admin', '', true))) return; if (!(await confirmBox('Tout effacer', 'La base sera entièrement vidée. Cette opération est irréversible sans sauvegarde.', 'Tout effacer', true))) return; await withBusy('Effacement…', async () => { const paths = ['cfg/settings', 'cfg/subjects', 'cfg/teachers', 'cfg/rooms', 'cfg/security', ...Object.keys(S.classes).map(k => 'classes/' + k), ...Object.keys(S.evals).map(k => 'evals/' + k), ...(await S.store.list('logs')).map(d => 'logs/' + d.id)]; for (const p of paths) await S.store.delete(p); await loadAll(); }); S.ui.view = 'accueil'; location.hash = 'accueil'; render(); }
   });
-  $('#p-restore', el).onchange = async ev => { const f = ev.target.files[0]; if (!f) return; if (!(await requireCoord('Restaurer une sauvegarde.'))) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !d.classes) throw new Error('Fichier de sauvegarde non reconnu.'); if (!(await confirmBox('Restaurer', `Remplacer la base actuelle par la sauvegarde du ${esc(fmtDT(Date.parse(d.at)))} (${Object.keys(d.classes).length} classes, ${Object.keys(d.evals || {}).length} épreuves) ?`, 'Restaurer', true))) return; await withBusy('Restauration…', async () => { for (const k of Object.keys(S.evals)) if (!(d.evals || {})[k]) await S.store.delete('evals/' + k); for (const k of Object.keys(S.classes)) if (!d.classes[k]) await S.store.delete('classes/' + k); await S.store.set('cfg/settings', d.settings); await S.store.set('cfg/subjects', { list: d.subjects || [] }); await S.store.set('cfg/teachers', { list: d.teachers || [] }); await S.store.set('cfg/rooms', { list: d.rooms || [] }); await S.store.setMany([...Object.values(d.classes).map(c => ['classes/' + c.id, c]), ...Object.values(d.evals || {}).map(e => ['evals/' + e.id, e])]); await loadAll(); }); audit('Restauration', `Sauvegarde du ${d.at}`); toast('Base restaurée.', 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } };
+  $('#p-restore', el).onchange = async ev => { const f = ev.target.files[0]; if (!f) return; if (!(await requireCoord('Restaurer une sauvegarde à la place de la base actuelle.', 'admin', '', true))) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !d.classes) throw new Error('Fichier de sauvegarde non reconnu.'); if (!(await confirmBox('Restaurer', `Remplacer la base actuelle par la sauvegarde du ${esc(fmtDT(Date.parse(d.at)))} (${Object.keys(d.classes).length} classes, ${Object.keys(d.evals || {}).length} épreuves) ?`, 'Restaurer', true))) return; await withBusy('Restauration…', async () => { for (const k of Object.keys(S.evals)) if (!(d.evals || {})[k]) await S.store.delete('evals/' + k); for (const k of Object.keys(S.classes)) if (!d.classes[k]) await S.store.delete('classes/' + k); await S.store.set('cfg/settings', d.settings); await S.store.set('cfg/subjects', { list: d.subjects || [] }); await S.store.set('cfg/teachers', { list: d.teachers || [] }); await S.store.set('cfg/rooms', { list: d.rooms || [] }); if (S.mode !== 'cloud' && Array.isArray(d.accounts) && d.accounts.length) { await accLoad(); const keep = AUTH.accounts.filter(x => x.role === 'coordination'); const add = d.accounts.filter(x => x.role !== 'coordination' && !keep.some(k => k.id === x.id || norm(k.login) === norm(x.login))); AUTH.accounts = [...keep, ...add]; await accSave(); } await S.store.setMany([...Object.values(d.classes).map(c => ['classes/' + c.id, c]), ...Object.values(d.evals || {}).map(e => ['evals/' + e.id, e])]); await loadAll(); }); audit('Restauration', `Sauvegarde du ${d.at}`); toast('Base restaurée.', 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } };
 };
 
 /* =====================================================================
@@ -2049,8 +2072,8 @@ V.parametres = el => {
    ===================================================================== */
 const CLOUD = { db: null, auth: null, user: null, profile: null, cfg: null };
 const ROLES = {
-  coordination: 'Coordination', prefet: 'Préfet des études', secretariat: 'Secrétariat des évaluations',
-  lecture: 'Lecture seule', attente: 'En attente de validation', desactive: 'Compte désactivé'
+  coordination: 'Super administrateur', prefet: 'Préfet adjoint', secretariat: 'Secrétariat des évaluations',
+  lecture: 'Lecture seule', attente: 'En attente', desactive: 'Compte désactivé'
 };
 const LIBS = {
   jspdf: 'vendor/jspdf.umd.min.js', autotable: 'vendor/jspdf.plugin.autotable.min.js', xlsx: 'vendor/xlsx.full.min.js',
@@ -2111,8 +2134,12 @@ class CloudStore {
     if (n) commits.push(b.commit());
     return this._w(Promise.all(commits), 180000);
   }
-  async list(col) { try { const q = await this.db.collection(col).get(); return q.docs.map(d => ({ id: d.id, data: fbDecode(d.data()) })); } catch (e) { return []; } }
-  subscribe(col, cb) { try { return this.db.collection(col).onSnapshot(snap => { if (snap.metadata.hasPendingWrites) return; cb(snap.docs.map(d => ({ id: d.id, data: fbDecode(d.data()) }))); }, e => console.warn(col, e)); } catch (e) { return () => { }; } }
+  _q(col) { const c = this.db.collection(col); return this.scope && (col === 'classes' || col === 'evals') ? c.where('level', 'in', this.scope) : c; }
+  async list(col) { try { const q = await this._q(col).get(); return q.docs.map(d => ({ id: d.id, data: fbDecode(d.data()) })); } catch (e) { return []; } }
+  subscribe(col, cb) {
+    /* Les documents de paramètres sont suivis un par un : la collection entière n'est pas lisible par tous les rôles */
+    if (col === 'cfg') { const offs = ['settings', 'subjects', 'teachers', 'rooms'].map(id => this.db.doc('cfg/' + id).onSnapshot(d => { if (d.metadata.hasPendingWrites || !d.exists) return; cb([{ id, data: fbDecode(d.data()) }]); }, () => { })); return () => offs.forEach(f => f()); }
+    try { return this._q(col).onSnapshot(snap => { if (snap.metadata.hasPendingWrites) return; cb(snap.docs.map(d => ({ id: d.id, data: fbDecode(d.data()) }))); }, e => console.warn(col, e)); } catch (e) { return () => { }; } }
 }
 
 function cloudConfig() { return window.ASTRA_FIREBASE_CONFIG || lsGet('fbcfg', null); }
@@ -2133,7 +2160,7 @@ async function cloudBoot(cfg) {
     let first = true;
     CLOUD.auth.onAuthStateChanged(async u => {
       CLOUD.user = u;
-      try { if (!u) { S.mode = 'cloud'; renderLogin(); } else await cloudEnter(u); } catch (e) { console.error(e); renderBlocked('Ouverture impossible : ' + fbErr(e)); }
+      try { if (!u) { S.mode = 'cloud'; AUTH.mode = 'cloud'; const m = lsGet('gatemsg', ''); lsSet('gatemsg', ''); renderGate(m); } else await cloudEnter(u); } catch (e) { console.error(e); renderBlocked('Ouverture impossible : ' + fbErr(e)); }
       if (first) { first = false; res(); }
     });
   });
@@ -2144,30 +2171,25 @@ async function cloudEnter(u) {
   try { const s = await db.doc('users/' + u.uid).get(); prof = s.exists ? s.data() : null; } catch (e) { }
   if (!prof) {
     let owner = null; try { const o = await db.doc('cfg/owner').get(); owner = o.exists ? o.data() : null; } catch (e) { }
+    if (owner || !lsGet('firstAdmin', false)) return renderBlocked('Ce compte n’est pas enregistré dans la base du collège. Seul le super administrateur crée les comptes, depuis l’écran « Comptes et accès ».');
     const name = (lsGet('pendingName', '') || u.displayName || u.email.split('@')[0]).trim();
-    if (!owner) {
-      prof = { name, email: u.email, role: 'coordination', levels: [], createdAt: Date.now(), lastSeen: Date.now() };
-      const b = db.batch(); b.set(db.doc('cfg/owner'), { uid: u.uid, email: u.email, at: Date.now() }); b.set(db.doc('users/' + u.uid), prof);
-      try { await b.commit(); } catch (e) { return renderBlocked('Création du compte de coordination impossible : ' + fbErr(e) + ' Vérifiez que les règles de sécurité Firestore ont été publiées.'); }
-      setTimeout(() => toast('Premier compte de cette base : vous êtes la coordination. Les comptes suivants attendront votre validation.', 'ok'), 600);
-    } else {
-      prof = { name, email: u.email, role: 'attente', levels: [], createdAt: Date.now(), lastSeen: Date.now() };
-      try { await db.doc('users/' + u.uid).set(prof); } catch (e) { }
-    }
+    prof = { name, email: u.email, role: 'coordination', levels: [], canLift: true, fonction: 'Coordination du second cycle', createdAt: Date.now(), lastSeen: Date.now() };
+    const b = db.batch(); b.set(db.doc('cfg/owner'), { uid: u.uid, at: Date.now() }); b.set(db.doc('users/' + u.uid), prof);
+    try { await b.commit(); } catch (e) { return renderBlocked('Création du compte super administrateur impossible : ' + fbErr(e) + ' Vérifiez que les règles de sécurité Firestore ont été publiées.'); }
+    lsSet('firstAdmin', false);
+    setTimeout(() => toast('Compte super administrateur créé. Créez maintenant les comptes des préfets adjoints dans « Comptes et accès ».', 'ok'), 600);
   }
   CLOUD.profile = prof;
-  if (prof.role === 'attente') return renderBlocked('Votre compte est créé. La coordination doit maintenant lui attribuer un rôle ; rechargez la page une fois prévenu.');
-  if (prof.role === 'desactive') return renderBlocked('Ce compte est désactivé. Adressez-vous à la coordination du second cycle.');
+  if (prof.role === 'attente') return renderBlocked('Ce compte attend encore son rôle. Adressez-vous au super administrateur.');
+  if (prof.role === 'desactive') return renderBlocked('Ce compte est désactivé. Adressez-vous au super administrateur.');
   db.doc('users/' + u.uid).set({ lastSeen: Date.now(), email: u.email }, { merge: true }).catch(() => { });
-  S.store = new CloudStore(db); S.mode = 'cloud';
-  S.ui.role = prof.role === 'coordination' ? 'coordination' : 'secretariat'; S.ui.unlocked = prof.role === 'coordination';
-  S.caps.userId = u.uid; S.caps.userName = prof.name || u.email;
-  if (prof.role === 'prefet' && prof.levels?.length && (!S.ui.level || !prof.levels.includes(S.ui.level))) S.ui.level = prof.levels[0];
-  await loadAll(); subscribeShared();
-  if (!S.ui.sit) S.ui.sit = S.settings.sitCourante || 1;
-  route();
+  AUTH.mode = 'cloud';
+  const acct = { id: u.uid, login: u.email, email: u.email, name: prof.name || u.email, fonction: prof.fonction || '', role: prof.role, levels: prof.levels || [], canLift: !!prof.canLift, mustChange: !!prof.mustChange, cloud: true };
+  const cs = new CloudStore(db); if (acct.role !== 'coordination') cs.scope = (acct.levels || []).filter(l => levelById(l));
+  if (cs.scope && !cs.scope.length) { AUTH.acct = acct; return renderNoLevel(); }
+  AUTH.store = cs; S.mode = 'cloud';
+  await enterSession(acct);
 }
-const canWriteRole = () => S.mode !== 'cloud' || ['coordination', 'prefet', 'secretariat'].includes(CLOUD.profile?.role);
 function splashHTML(msg) { return `<div class="home"><section class="hero" style="padding-bottom:60px"><div class="in-hero"><div class="bar-top"><div class="inst">${logoHTML()}<div><b>${esc(S.settings.etab)}</b><span>${esc(S.settings.tutelle)}</span></div></div></div><div class="ttl"><div class="eyebrow">Secrétariat des évaluations</div><h1>AI721 <em>ASTRA LUZ</em> 2.0</h1><p>${esc(msg)}</p></div></div></section></div>`; }
 function renderBlocked(msg) {
   $('#app').innerHTML = `<div class="home"><section class="hero" style="padding-bottom:40px"><div class="in-hero"><div class="bar-top"><div class="inst">${logoHTML()}<div><b>${esc(S.settings.etab)}</b><span>AI721 ASTRA LUZ 2.0</span></div></div></div></div></section>
@@ -2175,75 +2197,16 @@ function renderBlocked(msg) {
   $('#bl-reload').onclick = () => location.reload();
   $('#bl-out').onclick = () => CLOUD.auth.signOut();
 }
-function renderLogin() {
-  const st = S.settings;
-  $('#app').innerHTML = `<div class="home">
-    <section class="hero" style="padding-bottom:110px"><canvas id="sky" aria-hidden="true"></canvas><div class="in-hero">
-      <div class="bar-top"><div class="inst">${logoHTML()}<div><b>${esc(st.etab)}</b><span>${esc(st.tutelle)} · ${esc(st.ville)}</span></div></div><span class="modechip">Base en ligne sécurisée</span></div>
-      <div class="ttl"><div class="eyebrow">Secrétariat des évaluations · second cycle · année scolaire ${esc(st.annee)}</div><h1>AI721 <em>ASTRA LUZ</em> 2.0</h1><p>Connectez-vous avec le compte nominatif que la coordination a validé. Chaque action est enregistrée sous votre nom au journal d’audit.</p></div>
-    </div></section>
-    <div class="prefs" style="grid-template-columns:minmax(0,440px);justify-content:center">
-      <form class="panel stack" id="lg-form" autocomplete="on" style="padding:22px">
-        <div class="tabs" role="tablist"><button type="button" class="on" data-lt="in">Se connecter</button><button type="button" data-lt="up">Créer un compte</button></div>
-        <label class="f" id="lg-name-w" hidden>Nom et prénom<input class="in" id="lg-name" autocomplete="name" placeholder="M. NOM Prénom"></label>
-        <label class="f">Adresse e-mail<input class="in" id="lg-email" type="email" autocomplete="username" required></label>
-        <label class="f">Mot de passe<input class="in" id="lg-pw" type="password" autocomplete="current-password" required minlength="8"></label>
-        <p class="small" id="lg-err" style="color:var(--bad);min-height:1.2em"></p>
-        <button class="btn primary" id="lg-go" type="submit" style="justify-content:center">${ic('unlock')}Se connecter</button>
-        <div class="row between small"><button type="button" class="btn ghost sm" id="lg-reset">Mot de passe oublié</button><button type="button" class="btn ghost sm" id="lg-demo">${ic('star')}Démonstration sans compte</button></div>
-        <p class="tiny muted">Un nouveau compte reste en attente jusqu’à ce que la coordination lui attribue un rôle. Le tout premier compte créé sur une base vide devient le compte de coordination.</p>
-      </form></div></div>`;
-  drawSky();
-  let mode = 'in'; const err = m => $('#lg-err').textContent = m || '';
-  $$('[data-lt]').forEach(b => b.onclick = () => { mode = b.dataset.lt; $$('[data-lt]').forEach(x => x.classList.toggle('on', x === b)); $('#lg-name-w').hidden = mode !== 'up'; $('#lg-go').innerHTML = mode === 'up' ? `${ic('plus')}Créer mon compte` : `${ic('unlock')}Se connecter`; $('#lg-pw').autocomplete = mode === 'up' ? 'new-password' : 'current-password'; err(''); });
-  $('#lg-form').onsubmit = async ev => {
-    ev.preventDefault(); err(''); const email = $('#lg-email').value.trim(), pw = $('#lg-pw').value;
-    const btn = $('#lg-go'); btn.disabled = true;
-    try {
-      if (mode === 'up') { const name = $('#lg-name').value.trim(); if (name.length < 3) { err('Indiquez votre nom et votre prénom.'); btn.disabled = false; return; } if (pw.length < 8) { err('Mot de passe trop court : 8 caractères au moins.'); btn.disabled = false; return; } lsSet('pendingName', name); const r = await CLOUD.auth.createUserWithEmailAndPassword(email, pw); try { await r.user.updateProfile({ displayName: name }); } catch (e) { } }
-      else await CLOUD.auth.signInWithEmailAndPassword(email, pw);
-    } catch (e) { err(fbErr(e)); btn.disabled = false; }
-  };
-  $('#lg-reset').onclick = async () => { const email = $('#lg-email').value.trim(); if (!email) return err('Saisissez d’abord votre adresse e-mail.'); try { await CLOUD.auth.sendPasswordResetEmail(email); toast('Lien de réinitialisation envoyé à ' + email + '. Pensez aux courriers indésirables.', 'ok'); } catch (e) { err(fbErr(e)); } };
-  $('#lg-demo').onclick = async () => { lsSet('demo', true); S.cloudDemo = true; await switchMode('demo'); };
-}
-function userMenu() {
-  const p = CLOUD.profile || {};
-  openModal({ title: p.name || 'Mon compte', body: `<div class="copy-card"><div><span>Adresse</span><b style="font-size:13px">${esc(CLOUD.user?.email || '')}</b></div><div><span>Rôle</span><b style="font-size:13px">${esc(ROLES[p.role] || p.role)}</b></div>${p.levels?.length ? `<div><span>Préfecture</span><b style="font-size:13px">${p.levels.map(l => levelById(l)?.nom).join(', ')}</b></div>` : ''}</div><p class="small muted">Base en ligne : projet ${esc(CLOUD.cfg?.projectId || '')}.</p>`,
-    actions: [{ label: 'Changer mon mot de passe', onClick: async () => { try { await CLOUD.auth.sendPasswordResetEmail(CLOUD.user.email); toast('Lien envoyé à ' + CLOUD.user.email + '.', 'ok'); } catch (e) { toast(fbErr(e), 'bad'); } return false; } }, { label: `${ic('x')}Se déconnecter`, cls: 'danger', onClick: async c => { c(); await CLOUD.auth.signOut(); location.hash = ''; } }] });
-}
-
-/* ---------- Écran : utilisateurs et rôles (coordination) ---------- */
-V.utilisateurs = el => {
-  if (S.mode !== 'cloud') { el.innerHTML = pageHead('Utilisateurs et rôles') + '<div class="panel empty"><h3>Comptes disponibles avec la base en ligne</h3><p>Connectez une base Firebase dans Paramètres pour gérer des comptes nominatifs.</p></div>'; return; }
-  if (CLOUD.profile?.role !== 'coordination') { el.innerHTML = pageHead('Utilisateurs et rôles') + '<div class="panel empty"><h3>Écran réservé à la coordination</h3></div>'; return; }
-  el.innerHTML = pageHead('Utilisateurs et rôles', 'Chaque personne crée son compte depuis la page de connexion. Le compte reste en attente jusqu’à ce que vous lui attribuiez un rôle ici. Les droits sont vérifiés par le serveur, pas seulement par l’écran.') +
-    `<div class="tw"><table class="t"><thead><tr><th>Nom</th><th>Adresse e-mail</th><th>Rôle</th><th>Préfecture(s)</th><th>Dernière connexion</th><th></th></tr></thead><tbody id="us-body"><tr><td colspan="6"><span class="spin"></span></td></tr></tbody></table></div>
-    <div class="panel"><header><h3>Ce que permet chaque rôle</h3></header><div class="tw"><table class="t"><thead><tr><th>Rôle</th><th>Droits</th></tr></thead><tbody>
-      <tr><td><b>Coordination</b></td><td>Tout, dont la levée d’anonymat, les corrections après levée, la clôture, les suppressions, la restauration, les paramètres et la gestion des comptes.</td></tr>
-      <tr><td><b>Préfet des études</b></td><td>Tout le travail du secrétariat, la modification des paramètres de l’établissement ; ouvre par défaut sa préfecture.</td></tr>
-      <tr><td><b>Secrétariat des évaluations</b></td><td>Imports, planning, répartition, éditions, absences, saisie des notes sous code.</td></tr>
-      <tr><td><b>Lecture seule</b></td><td>Consultation des plannings et des résultats désanonymisés, éditions PDF ; aucune écriture.</td></tr>
-      <tr><td><b>Compte désactivé</b></td><td>Plus aucun accès ; l’historique du journal est conservé.</td></tr></tbody></table></div></div>`;
-  (async () => {
-    let users = []; try { const q = await CLOUD.db.collection('users').get(); users = q.docs.map(d => ({ uid: d.id, ...d.data() })); } catch (e) { toast(fbErr(e), 'bad'); }
-    users.sort((a, b) => ((a.role === 'attente') ? -1 : 0) - ((b.role === 'attente') ? -1 : 0) || String(a.name).localeCompare(String(b.name), 'fr'));
-    const body = $('#us-body', el); if (!body) return;
-    body.innerHTML = users.map(u => `<tr data-uid="${esc(u.uid)}"><td><b>${esc(u.name || '')}</b>${u.uid === CLOUD.user.uid ? ' <span class="pill gold plain">vous</span>' : ''}${u.role === 'attente' ? ' <span class="pill warn">à valider</span>' : ''}</td><td class="small">${esc(u.email || '')}</td><td><select class="in us-role" ${u.uid === CLOUD.user.uid ? 'disabled' : ''}>${optList(Object.entries(ROLES), u.role)}</select></td><td><div class="row" style="gap:6px">${LEVELS.map(l => `<label class="check small"><input type="checkbox" class="us-lv" value="${l.id}" ${u.levels?.includes(l.id) ? 'checked' : ''}> ${l.roman}</label>`).join('')}</div></td><td class="small">${fmtDT(u.lastSeen)}</td><td class="r"><button class="btn sm primary us-save">Enregistrer</button></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Aucun compte.</td></tr>';
-    $$('.us-save', body).forEach(b => b.onclick = async () => { const tr = b.closest('tr'); const uid = tr.dataset.uid; const role = $('.us-role', tr).value; const levels = $$('.us-lv:checked', tr).map(i => i.value); try { await CLOUD.db.doc('users/' + uid).set({ role, levels }, { merge: true }); audit('Comptes', `${$('td b', tr).textContent} : rôle ${ROLES[role]}${levels.length ? ' (' + levels.join(', ') + ')' : ''}`); toast('Compte mis à jour.', 'ok'); } catch (e) { toast(fbErr(e), 'bad'); } });
-  })();
-};
-
 /* ---------- Paramètres : connexion à la base en ligne ---------- */
 function cloudPanelHTML() {
   if (S.mode === 'shared' || (!window.ASTRA_WEB && S.mode !== 'cloud')) return '';
-  if (S.mode === 'cloud') return `<div class="panel"><header><h3>Base en ligne</h3><span class="pill ok">connectée</span></header><div class="fgrid"><label class="f">Projet Firebase<input class="in mono" value="${esc(CLOUD.cfg?.projectId || '')}" disabled></label><label class="f">Compte<input class="in" value="${esc(CLOUD.user?.email || '')}" disabled></label><label class="f">Rôle<input class="in" value="${esc(ROLES[CLOUD.profile?.role] || '')}" disabled></label></div><p class="small muted" style="margin-top:8px">Données hébergées par Google Firebase (offre gratuite Spark), synchronisées en temps réel et conservées sur chaque poste pour le travail hors connexion. ${CLOUD.profile?.role === 'coordination' ? 'Les comptes se gèrent dans « Utilisateurs et rôles ».' : ''}</p></div>`;
+  if (S.mode === 'cloud') return `<div class="panel"><header><h3>Base en ligne</h3><span class="pill ok">connectée</span></header><div class="fgrid"><label class="f">Projet Firebase<input class="in mono" value="${esc(CLOUD.cfg?.projectId || '')}" disabled></label><label class="f">Compte<input class="in" value="${esc(CLOUD.user?.email || '')}" disabled></label><label class="f">Rôle<input class="in" value="${esc(ROLES[CLOUD.profile?.role] || '')}" disabled></label></div><p class="small muted" style="margin-top:8px">Données hébergées par Google Firebase (offre gratuite Spark), synchronisées en temps réel et conservées sur chaque poste pour le travail hors connexion. ${isAdmin() ? 'Les comptes se gèrent dans « Comptes et accès ».' : ''}</p></div>`;
   const ls = lsGet('fbcfg', null);
   return `<div class="panel"><header><h3>Base en ligne (Firebase)</h3><span class="pill ${ls ? 'info' : 'neutral'}">${ls ? 'configurée sur ce poste' : 'non connectée'}</span></header><div class="stack">
     <p class="small">Pour partager les données entre tous les postes avec des comptes nominatifs, créez un projet Firebase gratuit (manuel, chapitre « Mise en ligne »), puis collez ici le bloc <span class="mono">firebaseConfig</span> affiché par la console Firebase.</p>
     <textarea class="in mono" id="fb-cfg" rows="7" placeholder="const firebaseConfig = {\n  apiKey: &quot;…&quot;,\n  authDomain: &quot;…&quot;,\n  projectId: &quot;…&quot;,\n  appId: &quot;…&quot;\n};">${ls ? esc(JSON.stringify(ls, null, 2)) : ''}</textarea>
     <div class="row"><button class="btn primary" data-fb="save">${ic('check')}Connecter ce poste à la base en ligne</button>${ls ? `<button class="btn ghost" data-fb="clear">Déconnecter ce poste</button>` : ''}</div>
-    <p class="tiny muted">Avant de basculer, téléchargez une sauvegarde de la base locale : après la création du compte de coordination, restaurez-la dans la base en ligne.</p></div></div>`;
+    <p class="tiny muted">Avant de basculer, téléchargez une sauvegarde de la base locale : après la création du compte super administrateur (page de connexion, « Première mise en service »), restaurez-la dans la base en ligne.</p></div></div>`;
 }
 function bindCloudPanel(el) {
   const b = $('[data-fb=save]', el); if (b) b.onclick = () => { const c = parseFirebaseConfig($('#fb-cfg', el).value); if (!c) return toast('Configuration incomplète : apiKey, projectId et appId sont attendus.', 'bad'); lsSet('fbcfg', c); lsSet('demo', false); toast('Configuration enregistrée. Rechargement…', 'ok'); setTimeout(() => { location.hash = ''; location.reload(); }, 800); };
@@ -2251,9 +2214,703 @@ function bindCloudPanel(el) {
 }
 
 /* =====================================================================
-   Démarrage : choix du stockage, chargement, synchronisation
+   Comptes, connexion et droits d'accès
+   Super administrateur (coordination du second cycle) et préfets adjoints
+   ===================================================================== */
+const PW_ITER = 150000;
+const IDLE_MS = 30 * 60 * 1000;
+/* Compte initial du super administrateur. Seule l'empreinte PBKDF2 du mot de passe provisoire figure ici ;
+   ce mot de passe doit être remplacé à la première connexion. */
+const BOOT_ADMIN = {
+  id: 'superadmin', login: 'superadmin', name: 'Super administrateur', fonction: 'Coordination du second cycle',
+  role: 'coordination', levels: [], canLift: true, active: true, mustChange: true, builtin: true,
+  salt: 'b43d3d44fa66dbab9b8590912954d926', hash: 'f90f78c431a55e190b8b1fb5325a5408ede2b9a89d0f62b48b3249a76bc40b2a', iter: PW_ITER
+};
+const AUTH = { acct: null, demo: false, store: null, mode: 'local', accounts: [] };
+
+/* ---------- Empreintes et secrets ---------- */
+const toHex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+const fromHex = h => new Uint8Array((String(h).match(/../g) || []).map(x => parseInt(x, 16)));
+const randHex = n => toHex(crypto.getRandomValues(new Uint8Array(n)));
+async function pbkdf2(pw, salt, iter = PW_ITER) {
+  if (!(window.crypto && crypto.subtle)) throw new Error('Ce navigateur ne sait pas protéger les mots de passe. Utilisez Chrome, Edge ou Firefox à jour, sur une adresse https.');
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pw).normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: fromHex(salt), iterations: iter }, key, 256);
+  return toHex(new Uint8Array(bits));
+}
+function genPassword() {
+  const all = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  for (;;) { const s = [...crypto.getRandomValues(new Uint32Array(12))].map(x => all[x % all.length]).join(''); if (/[A-Z]/.test(s) && /[a-z]/.test(s) && /\d/.test(s)) return `${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8)}`; }
+}
+function genRecovery() { const all = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return [...crypto.getRandomValues(new Uint32Array(16))].map(x => all[x % all.length]).join('').match(/..../g).join('-'); }
+function pwProblem(pw, login) {
+  if (String(pw).length < 10) return 'Dix caractères au moins.';
+  if (!/[A-Za-zÀ-ÿ]/.test(pw) || !/\d/.test(pw)) return 'Mélangez des lettres et des chiffres.';
+  if (login && norm(pw).includes(norm(login).split('@')[0])) return 'Le mot de passe ne doit pas contenir l’identifiant.';
+  return '';
+}
+
+/* ---------- Droits ---------- */
+const isDemo = () => AUTH.demo || S.mode === 'demo';
+const isAdmin = () => isDemo() || AUTH.acct?.role === 'coordination';
+function allowedLevels() { if (isAdmin()) return LEVELS.map(l => l.id); return (AUTH.acct?.levels || []).filter(l => levelById(l)); }
+const canSeeLevel = lv => allowedLevels().includes(lv);
+const canWrite = () => isAdmin() || ['prefet', 'secretariat'].includes(AUTH.acct?.role);
+const canLiftLevel = lv => isAdmin() || (AUTH.acct?.role === 'prefet' && !!AUTH.acct.canLift && (!lv || canSeeLevel(lv)));
+const canManageLevel = lv => isAdmin() || (AUTH.acct?.role === 'prefet' && (!lv || canSeeLevel(lv)));
+const ADMIN_VIEWS = ['journal', 'utilisateurs', 'parametres'];
+const viewAllowed = v => !ADMIN_VIEWS.includes(v) || isAdmin();
+const acctLevelsLabel = a => (a.role === 'coordination' ? 'Tout le second cycle' : (a.levels || []).map(l => levelById(l)?.nom).filter(Boolean).join(', ') || 'aucune');
+
+/* Écritures filtrées selon le compte : lecture seule, préfecture attribuée, paramètres réservés */
+class GuardStore {
+  constructor(inner) { this.inner = inner; this.kind = inner.kind; this.volatile = inner.volatile; }
+  _deny(msg) { toast(msg, 'bad'); return false; }
+  _ok(path, data) {
+    if (isAdmin()) return true;
+    if (path.startsWith('logs/')) return true;
+    const a = AUTH.acct || {};
+    if (!['prefet', 'secretariat'].includes(a.role)) return this._deny('Compte en lecture seule : aucune modification possible.');
+    if (['cfg/settings', 'cfg/security', 'cfg/accounts', 'cfg/owner'].includes(path)) return this._deny('Modification réservée au super administrateur.');
+    const [col, id] = path.split('/');
+    if (col === 'classes' || col === 'evals') {
+      const cur = (col === 'classes' ? S.classes : S.evals)[id];
+      const lvs = [data && data.level, cur && cur.level].filter(Boolean);
+      if (lvs.some(l => !canSeeLevel(l))) return this._deny('Cette donnée appartient à une autre préfecture.');
+    }
+    return true;
+  }
+  get(p) { return this.inner.get(p); }
+  list(c) { return this.inner.list(c); }
+  subscribe(c, cb) { return this.inner.subscribe(c, cb); }
+  set(p, d) { return this._ok(p, d) ? this.inner.set(p, d) : Promise.resolve(false); }
+  update(p, d) { return this._ok(p, d) ? this.inner.update(p, d) : Promise.resolve(false); }
+  delete(p) { return this._ok(p) ? this.inner.delete(p) : Promise.resolve(false); }
+  setMany(entries) { const ok = entries.filter(([p, d]) => this._ok(p, d)); return this.inner.setMany(ok); }
+  wipe() { return isDemo() && this.inner.wipe ? this.inner.wipe() : Promise.resolve(false); }
+}
+
+/* ---------- Comptes en base locale ou partagée ---------- */
+async function accLoad() { try { const d = await AUTH.store.get('cfg/accounts'); AUTH.accounts = (d && d.list) || []; } catch (e) { AUTH.accounts = AUTH.accounts || []; } return AUTH.accounts; }
+function accAll() {
+  const l = clone(AUTH.accounts || []);
+  if (!l.some(a => a.role === 'coordination' && a.active !== false)) l.unshift(isDemo() ? { ...clone(BOOT_ADMIN), name: 'Super administrateur (démonstration)', salt: '', hash: '' } : clone(BOOT_ADMIN));
+  return l;
+}
+function accPut(a) { const c = clone(a); delete c.builtin; const i = AUTH.accounts.findIndex(x => x.id === c.id); if (i < 0) AUTH.accounts.push(c); else AUTH.accounts[i] = c; }
+const accSave = () => AUTH.store.set('cfg/accounts', { list: AUTH.accounts, at: Date.now() });
+async function setPassword(a, pw) { a.salt = randHex(16); a.iter = PW_ITER; a.hash = await pbkdf2(pw, a.salt); a.pwAt = Date.now(); }
+
+/* Liste unifiée (base locale, partagée ou Firebase) pour l'écran des comptes */
+async function accListAll() {
+  if (S.mode === 'cloud') {
+    const q = await CLOUD.db.collection('users').get();
+    return q.docs.map(d => { const x = d.data(); return { id: d.id, login: x.email, email: x.email, name: x.name || x.email, fonction: x.fonction || '', role: x.role, levels: x.levels || [], canLift: !!x.canLift, active: !['desactive', 'attente'].includes(x.role), pending: x.role === 'attente', mustChange: !!x.mustChange, lastLogin: x.lastSeen, createdAt: x.createdAt }; });
+  }
+  await accLoad(); return accAll();
+}
+async function accCreate(o) {
+  const pw = genPassword();
+  if (S.mode === 'cloud') {
+    const fb = window.firebase;
+    const app2 = fb.apps.find(a => a.name === 'astra-admin') || fb.initializeApp(CLOUD.cfg, 'astra-admin');
+    const a2 = app2.auth();
+    if (window.ASTRA_EMULATOR && !a2.__emu) { a2.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); a2.__emu = true; }
+    try { await a2.setPersistence(fb.auth.Auth.Persistence.NONE); } catch (e) { }
+    let r; try { r = await a2.createUserWithEmailAndPassword(o.login, pw); } catch (e) { throw new Error(fbErr(e)); }
+    try { await r.user.updateProfile({ displayName: o.name }); } catch (e) { }
+    await CLOUD.db.doc('users/' + r.user.uid).set({ name: o.name, email: o.login, fonction: o.fonction || '', role: o.role, levels: o.levels, canLift: !!o.canLift, mustChange: true, createdAt: Date.now(), createdBy: CLOUD.user.uid });
+    try { await a2.signOut(); } catch (e) { }
+    return { id: r.user.uid, pw };
+  }
+  await accLoad();
+  if (accAll().some(a => norm(a.login) === norm(o.login))) throw new Error('Cet identifiant est déjà utilisé.');
+  const a = { id: uid('u'), login: o.login.trim(), name: o.name.trim(), fonction: o.fonction || '', role: o.role, levels: o.levels, canLift: !!o.canLift, active: true, mustChange: true, createdAt: Date.now(), createdBy: AUTH.acct?.name || '' };
+  await setPassword(a, pw); accPut(a); await accSave();
+  return { id: a.id, pw };
+}
+async function accUpdate(id, patch) {
+  if (S.mode === 'cloud') { const p = { ...patch }; if ('active' in p) { if (!p.active) p.role = 'desactive'; delete p.active; } await CLOUD.db.doc('users/' + id).set(p, { merge: true }); return; }
+  await accLoad(); const a = accAll().find(x => x.id === id); if (!a) throw new Error('Compte introuvable.');
+  Object.assign(a, patch); accPut(a); await accSave();
+}
+async function accResetPw(id) {
+  if (S.mode === 'cloud') { const a = (await accListAll()).find(x => x.id === id); await CLOUD.auth.sendPasswordResetEmail(a.email); return null; }
+  await accLoad(); const a = accAll().find(x => x.id === id); if (!a) throw new Error('Compte introuvable.');
+  const pw = genPassword(); await setPassword(a, pw); a.mustChange = true; accPut(a); await accSave(); return pw;
+}
+
+/* ---------- Session (onglet courant) et verrouillage automatique ---------- */
+const SESS_KEY = 'astraluz:sess';
+function sessSave() { try { sessionStorage.setItem(SESS_KEY, JSON.stringify({ id: AUTH.acct.id, k: AUTH.mode, t: Date.now() })); } catch (e) { } }
+function sessGet() { try { return JSON.parse(sessionStorage.getItem(SESS_KEY) || 'null'); } catch (e) { return null; } }
+function sessClear() { try { sessionStorage.removeItem(SESS_KEY); } catch (e) { } }
+let lastAct = Date.now();
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+setInterval(() => {
+  if (!AUTH.acct || isDemo()) return;
+  if (Date.now() - lastAct > IDLE_MS) logout('Session verrouillée après 30 minutes d’inactivité. Reconnectez-vous.');
+  else if (S.mode !== 'cloud') sessSave();
+}, 30000);
+function logout(msg) {
+  sessClear(); if (msg) lsSet('gatemsg', msg);
+  if (AUTH.acct && !isDemo()) audit('Déconnexion', AUTH.acct.name || '');
+  AUTH.acct = null;
+  setTimeout(async () => { if (S.mode === 'cloud' && CLOUD.auth) { try { await CLOUD.auth.signOut(); } catch (e) { } } location.hash = ''; location.reload(); }, 150);
+}
+/* Limitation des essais : 5 échecs puis attente croissante */
+function lgWait() { const f = lsGet('lgfail', { n: 0, until: 0 }); return f.until > Date.now() ? Math.ceil((f.until - Date.now()) / 1000) : 0; }
+function lgFail() { const f = lsGet('lgfail', { n: 0, until: 0 }); f.n++; if (f.n >= 5) f.until = Date.now() + Math.min(15, 2 ** (f.n - 5)) * 60000; lsSet('lgfail', f); }
+const lgOk = () => lsSet('lgfail', { n: 0, until: 0 });
+
+/* ---------- Page d'accès : connexion ou démonstration ---------- */
+function gateHero(sub) {
+  const st = S.settings;
+  return `<section class="hero gate-hero"><canvas id="sky" aria-hidden="true"></canvas><div class="in-hero">
+    <div class="bar-top"><div class="inst">${logoHTML()}<div><b>${esc(st.etab)}</b><span>${esc(st.tutelle)} · ${esc(st.ville)}</span></div></div><span class="modechip">${ic('lock')} Accès sécurisé</span></div>
+    <div class="ttl"><div class="eyebrow">Secrétariat des évaluations · second cycle · année scolaire ${esc(st.annee)}</div><h1>AI721 <em>ASTRA LUZ</em> 2.0</h1><p>${sub}</p></div>
+  </div></section>`;
+}
+const gateFoot = () => `<p class="gate-foot tiny muted">${APP.name} · version ${APP.version} · ${esc(S.settings.sigle)} · coordination du second cycle : ${esc(S.settings.coordo)}</p>`;
+function renderGate(msg) {
+  const cloud = S.mode === 'cloud';
+  $('#app').innerHTML = `<div class="home gate">${gateHero('Les interfaces des préfectures sont réservées aux comptes attribués par le super administrateur. La démonstration reste ouverte à tous, avec des données fictives.')}
+    <div class="gate-grid">
+      <form class="panel stack gate-card" id="lg-form" autocomplete="on">
+        <div><div class="eyebrow">Espace réservé</div><h2>Connexion</h2></div>
+        ${msg ? `<div class="callout warn small">${esc(msg)}</div>` : ''}
+        <label class="f">${cloud ? 'Adresse e-mail' : 'Identifiant'}<input class="in" id="lg-id" ${cloud ? 'type="email"' : ''} autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="${cloud ? 'prenom.nom@exemple.cm' : 'superadmin, prefet.2nde…'}"></label>
+        <label class="f">Mot de passe<span class="pw-wrap"><input class="in" id="lg-pw" type="password" autocomplete="current-password" required><button type="button" class="btn ghost sm" id="lg-eye" aria-label="Afficher le mot de passe">${ic('eye')}</button></span></label>
+        <p class="small" id="lg-err" role="alert" style="color:var(--bad);min-height:1.2em"></p>
+        <button class="btn primary" id="lg-go" type="submit" style="justify-content:center">${ic('unlock')}Se connecter</button>
+        <div class="row between small"><button type="button" class="btn ghost sm" id="lg-forgot">Mot de passe oublié</button>${cloud ? '<button type="button" class="btn ghost sm" id="lg-first" hidden>Première mise en service</button>' : ''}</div>
+        <p class="tiny muted">${cloud ? 'Les comptes sont créés par le super administrateur dans l’écran « Comptes et accès ».' : 'Identifiant et mot de passe provisoire figurent sur la fiche d’accès remise par le super administrateur. Le mot de passe provisoire est changé à la première connexion.'} Après 30 minutes d’inactivité, la session se verrouille.</p>
+      </form>
+      <div class="panel stack gate-card">
+        <div><div class="eyebrow">Accès libre</div><h2>Démonstration</h2></div>
+        <p class="small">Environ 1 400 élèves fictifs répartis dans les 29 classes, des épreuves planifiées, composées et désanonymisées. Rien n’est écrit dans la base réelle.</p>
+        <button class="btn gold" type="button" id="lg-demo" style="justify-content:center">${ic('star')}Explorer avec des données fictives</button>
+        <div class="gate-locks">${LEVELS.map(l => `<button type="button" class="gate-lock" data-lk="${l.id}">${ic('lock')}<span><b>${l.pref}</b><small>${esc(classesOfDefault(l.id))}</small></span></button>`).join('')}<button type="button" class="gate-lock" data-lk="all">${ic('lock')}<span><b>Coordination du second cycle</b><small>Super administrateur</small></span></button></div>
+      </div>
+    </div>${gateFoot()}</div>`;
+  drawSky();
+  const err = m => { $('#lg-err').textContent = m || ''; };
+  $('#lg-eye').onclick = () => { const i = $('#lg-pw'); i.type = i.type === 'password' ? 'text' : 'password'; };
+  $$('[data-lk]').forEach(b => b.onclick = () => { err(b.dataset.lk === 'all' ? 'Connectez-vous avec le compte du super administrateur.' : `Connectez-vous avec le compte du préfet adjoint de ${levelById(b.dataset.lk).nom}.`); $('#lg-id').focus(); });
+  $('#lg-demo').onclick = () => switchMode('demo');
+  $('#lg-forgot').onclick = () => forgotDialog();
+  $('#lg-form').onsubmit = async ev => {
+    ev.preventDefault(); err('');
+    const w = lgWait(); if (w) return err(`Trop d’essais. Patientez ${Math.ceil(w / 60)} minute(s).`);
+    const login = $('#lg-id').value.trim(), pw = $('#lg-pw').value; const btn = $('#lg-go'); btn.disabled = true;
+    try {
+      if (cloud) { await CLOUD.auth.signInWithEmailAndPassword(login, pw); lgOk(); return; }
+      await accLoad();
+      const a = accAll().find(x => norm(x.login) === norm(login));
+      const h = await pbkdf2(pw, a?.salt || '00000000000000000000000000000000', a?.iter || PW_ITER);
+      if (!a || !a.hash || h !== a.hash) { lgFail(); btn.disabled = false; return err('Identifiant ou mot de passe incorrect.'); }
+      if (a.active === false) { btn.disabled = false; return err('Ce compte est désactivé. Adressez-vous au super administrateur.'); }
+      lgOk(); await enterSession(a);
+    } catch (e) { lgFail(); err(S.mode === 'cloud' ? fbErr(e) : (e.message || String(e))); btn.disabled = false; }
+  };
+  if (cloud) { const f = $('#lg-first'); CLOUD.db.doc('cfg/owner').get().then(s => { if (!s.exists && f) { f.hidden = false; f.onclick = firstAdminDialog; } }).catch(() => { }); }
+}
+const classesOfDefault = lv => (DEFAULT_CLASSES.filter(d => d[0] === lv).flatMap(d => d[2]).length) + ' classes · accès par compte';
+
+function forgotDialog() {
+  if (S.mode === 'cloud') {
+    openModal({ title: 'Mot de passe oublié', body: `<p class="small">Saisissez l’adresse e-mail de votre compte : un lien de réinitialisation vous sera envoyé.</p><label class="f">Adresse e-mail<input class="in" id="fg-mail" type="email"></label>`,
+      actions: [{ label: 'Annuler' }, { label: 'Envoyer le lien', cls: 'primary', onClick: async () => { try { await CLOUD.auth.sendPasswordResetEmail($('#fg-mail').value.trim()); toast('Lien envoyé. Pensez aux courriers indésirables.', 'ok'); } catch (e) { toast(fbErr(e), 'bad'); return false; } } }] });
+    return;
+  }
+  openModal({ title: 'Mot de passe oublié', body: `<div class="callout info small">Préfet adjoint ou secrétariat : demandez au super administrateur de réinitialiser votre mot de passe. Il vous remettra une nouvelle fiche d’accès.</div>
+    <p class="small"><b>Super administrateur</b> : utilisez le code de secours imprimé lors de votre première connexion.</p>
+    <label class="f">Identifiant<input class="in" id="fg-id" value="superadmin" autocapitalize="none"></label><label class="f">Code de secours<input class="in mono" id="fg-code" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters"></label>
+    <div class="fgrid"><label class="f">Nouveau mot de passe<input class="in" id="fg-p1" type="password" autocomplete="new-password"></label><label class="f">Confirmation<input class="in" id="fg-p2" type="password" autocomplete="new-password"></label></div><p class="small" id="fg-err" style="color:var(--bad)"></p>`,
+    actions: [{ label: 'Annuler' }, { label: 'Réinitialiser', cls: 'primary', onClick: async (close, m) => {
+      const e = t => { $('#fg-err', m).textContent = t; return false; };
+      if (lgWait()) return e('Trop d’essais. Patientez quelques minutes.');
+      await accLoad(); const a = accAll().find(x => norm(x.login) === norm($('#fg-id', m).value));
+      const code = $('#fg-code', m).value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-');
+      if (!a || a.role !== 'coordination' || !a.rhash || await pbkdf2(code, a.rsalt, 50000) !== a.rhash) { lgFail(); return e('Identifiant ou code de secours incorrect.'); }
+      const p1 = $('#fg-p1', m).value; if (p1 !== $('#fg-p2', m).value) return e('Les deux mots de passe diffèrent.');
+      const pb = pwProblem(p1, a.login); if (pb) return e(pb);
+      await setPassword(a, p1); a.mustChange = false; const rc = genRecovery(); a.rsalt = randHex(16); a.rhash = await pbkdf2(rc, a.rsalt, 50000);
+      accPut(a); await accSave(); lgOk(); close();
+      AUTH.acct = a; await showRecovery(rc, a); await enterSession(a);
+    } }] });
+}
+
+/* Première mise en service de la base Firebase : création du compte super administrateur */
+function firstAdminDialog() {
+  openModal({ title: 'Première mise en service', body: `<p class="small">La base en ligne ne contient encore aucun compte. Le compte créé ici devient le super administrateur : lui seul crée ensuite les comptes des préfets adjoints.</p>
+    <label class="f">Nom et prénom<input class="in" id="fa-name" value="${esc(S.settings.coordo)}"></label><label class="f">Adresse e-mail<input class="in" id="fa-mail" type="email"></label>
+    <div class="fgrid"><label class="f">Mot de passe<input class="in" id="fa-p1" type="password" autocomplete="new-password"></label><label class="f">Confirmation<input class="in" id="fa-p2" type="password" autocomplete="new-password"></label></div><p class="small" id="fa-err" style="color:var(--bad)"></p>`,
+    actions: [{ label: 'Annuler' }, { label: 'Créer le compte', cls: 'primary', onClick: async (close, m) => {
+      const e = t => { $('#fa-err', m).textContent = t; return false; };
+      const name = $('#fa-name', m).value.trim(), mail = $('#fa-mail', m).value.trim(), p1 = $('#fa-p1', m).value;
+      if (name.length < 3) return e('Indiquez le nom.'); if (p1 !== $('#fa-p2', m).value) return e('Les deux mots de passe diffèrent.');
+      const pb = pwProblem(p1, mail); if (pb) return e(pb);
+      try { lsSet('pendingName', name); lsSet('firstAdmin', true); const r = await CLOUD.auth.createUserWithEmailAndPassword(mail, p1); try { await r.user.updateProfile({ displayName: name }); } catch (x) { } close(); }
+      catch (x) { return e(fbErr(x)); }
+    } }] });
+}
+
+/* ---------- Ouverture de session ---------- */
+async function enterSession(a) {
+  AUTH.acct = a;
+  if (a.mustChange) { const ok = await forcePwChange(a); if (!ok) return logout(); }
+  if (S.mode !== 'cloud') sessSave();
+  await openRealData();
+}
+async function openRealData() {
+  $('#app').innerHTML = splashHTML('Ouverture de votre espace…');
+  S.store = new GuardStore(AUTH.store); S.mode = AUTH.mode;
+  await loadAll();
+  if (S.mode === 'shared' || S.mode === 'cloud') subscribeShared();
+  const a = AUTH.acct; S.ui.role = a.role; S.ui.unlocked = isAdmin();
+  S.caps.userName = a.name || a.login; if (S.mode === 'cloud') S.caps.userId = a.id;
+  const lv = allowedLevels();
+  if (!lv.length) return renderNoLevel();
+  if (!isAdmin()) { if (!lv.includes(S.ui.level)) S.ui.level = lv[0]; }
+  else if (S.ui.level && S.ui.level !== 'all' && !levelById(S.ui.level)) S.ui.level = null;
+  if (!S.ui.sit) S.ui.sit = S.settings.sitCourante || 1;
+  if (isAdmin() && S.migrated && canWrite()) { await saveSettings(); audit('Mise à jour 2.1', `Coordonnateur du second cycle : ${S.settings.coordo}`); S.migrated = false; }
+  if (S.mode !== 'cloud') { await accLoad(); const st = AUTH.accounts.find(x => x.id === a.id); if (st) { st.lastLogin = Date.now(); accSave().catch(() => { }); } }
+  audit('Connexion', `${a.name || a.login} (${ROLES[a.role] || a.role})`);
+  const h = (location.hash || '').replace('#', '');
+  if (!h || h === 'accueil') { S.ui.view = isAdmin() ? 'accueil' : 'tableau'; if (!isAdmin()) location.hash = 'tableau'; }
+  route();
+}
+function renderNoLevel() {
+  $('#app').innerHTML = `<div class="home gate">${gateHero('Votre compte est actif, mais aucune préfecture ne lui est attribuée.')}<div class="gate-grid one"><div class="panel stack gate-card"><h2>Aucune préfecture attribuée</h2><p>Demandez au super administrateur de rattacher votre compte à la préfecture de Seconde, de Première ou de Terminale.</p><div class="row"><button class="btn" id="nl-out">${ic('x')}Se déconnecter</button></div></div></div></div>`;
+  $('#nl-out').onclick = () => logout();
+}
+function forcePwChange(a) {
+  return new Promise(res => {
+    $('#app').innerHTML = `<div class="home gate">${gateHero('Première connexion : remplacez le mot de passe provisoire par un mot de passe personnel que vous seul connaissez.')}
+      <div class="gate-grid one"><form class="panel stack gate-card" id="pc-form">
+        <div><div class="eyebrow">${esc(a.name || a.login)}</div><h2>Nouveau mot de passe</h2></div>
+        <label class="f">Nouveau mot de passe<input class="in" id="pc-1" type="password" autocomplete="new-password" required></label>
+        <label class="f">Confirmation<input class="in" id="pc-2" type="password" autocomplete="new-password" required></label>
+        <ul class="small muted" style="margin:0;padding-left:18px"><li>dix caractères au moins, lettres et chiffres mélangés ;</li><li>sans l’identifiant ni le mot de passe provisoire ;</li><li>à ne communiquer à personne.</li></ul>
+        <p class="small" id="pc-err" role="alert" style="color:var(--bad);min-height:1.2em"></p>
+        <div class="row"><button class="btn primary" type="submit">${ic('check')}Enregistrer et continuer</button><button class="btn ghost" type="button" id="pc-out">Annuler</button></div>
+      </form></div>${gateFoot()}</div>`;
+    const e = t => { $('#pc-err').textContent = t || ''; };
+    $('#pc-out').onclick = () => res(false);
+    $('#pc-form').onsubmit = async ev => {
+      ev.preventDefault(); e('');
+      const p1 = $('#pc-1').value; if (p1 !== $('#pc-2').value) return e('Les deux mots de passe diffèrent.');
+      const pb = pwProblem(p1, a.login); if (pb) return e(pb);
+      try {
+        if (S.mode === 'cloud') {
+          await CLOUD.user.updatePassword(p1); await CLOUD.db.doc('users/' + CLOUD.user.uid).set({ mustChange: false, pwAt: Date.now() }, { merge: true });
+          a.mustChange = false; if (CLOUD.profile) CLOUD.profile.mustChange = false; res(true); return;
+        }
+        if (await pbkdf2(p1, a.salt, a.iter || PW_ITER) === a.hash) return e('Choisissez un mot de passe différent du mot de passe provisoire.');
+        await accLoad(); const cur = accAll().find(x => x.id === a.id) || a;
+        await setPassword(cur, p1); cur.mustChange = false;
+        let rc = null; if (cur.role === 'coordination' && !cur.rhash) { rc = genRecovery(); cur.rsalt = randHex(16); cur.rhash = await pbkdf2(rc, cur.rsalt, 50000); }
+        accPut(cur); await accSave(); AUTH.acct = cur;
+        audit('Sécurité', `${cur.name} : mot de passe personnel défini`);
+        if (rc) await showRecovery(rc, cur);
+        res(true);
+      } catch (x) { e(S.mode === 'cloud' ? fbErr(x) : (x.message || String(x))); }
+    };
+  });
+}
+function showRecovery(code, a) {
+  return new Promise(res => {
+    $('#app').innerHTML = `<div class="home gate">${gateHero('Conservez ce code de secours hors de l’ordinateur. Il permet au super administrateur de redéfinir son mot de passe en cas d’oubli.')}
+      <div class="gate-grid one"><div class="panel stack gate-card">
+        <div><div class="eyebrow">Super administrateur</div><h2>Code de secours</h2></div>
+        <div class="recovery mono">${esc(code)}</div>
+        <p class="small">Ce code ne sera plus jamais affiché. Imprimez la fiche ou recopiez-le, puis rangez-le sous clé. Un nouveau code est produit à chaque utilisation.</p>
+        <label class="check small"><input type="checkbox" id="rc-ok"> J’ai imprimé ou recopié le code de secours.</label>
+        <div class="row"><button class="btn" id="rc-pdf">${ic('print')}Imprimer la fiche (PDF)</button><button class="btn primary" id="rc-go" disabled>${ic('check')}Continuer</button></div>
+      </div></div></div>`;
+    $('#rc-ok').onchange = ev => { $('#rc-go').disabled = !ev.target.checked; };
+    $('#rc-pdf').onclick = () => runPdf('code-de-secours-super-administrateur.pdf', 'Code de secours', doc => addFicheSecours(doc, a, code));
+    $('#rc-go').onclick = () => res(true);
+  });
+}
+
+/* ---------- Vérification d'identité avant une action sensible ---------- */
+function confirmIdentity(reason) {
+  if (isDemo()) return Promise.resolve(true);
+  return new Promise(res => { let done = false; const fin = v => { if (!done) { done = true; res(v); } };
+    const md = openModal({ title: 'Confirmez votre identité', body: `<p class="small muted">${esc(reason)}</p><label class="f">Mot de passe de ${esc(AUTH.acct?.name || '')}<input class="in" id="ci-pw" type="password" autocomplete="current-password"></label><p class="small" id="ci-err" style="color:var(--bad)"></p>`,
+      actions: [{ label: 'Annuler', onClick: c => { fin(false); c(); } }, { label: 'Confirmer', cls: 'primary', onClick: async (c, m) => {
+        const pw = $('#ci-pw', m).value; let ok = false;
+        try {
+          if (S.mode === 'cloud') { const cred = window.firebase.auth.EmailAuthProvider.credential(CLOUD.user.email, pw); await CLOUD.user.reauthenticateWithCredential(cred); ok = true; }
+          else { await accLoad(); const a = accAll().find(x => x.id === AUTH.acct.id); ok = !!a && await pbkdf2(pw, a.salt, a.iter || PW_ITER) === a.hash; }
+        } catch (e) { ok = false; }
+        if (!ok) { $('#ci-err', m).textContent = 'Mot de passe incorrect.'; return false; }
+        fin(true); c();
+      } }],
+      onOpen: m => $('#ci-pw', m).addEventListener('keydown', ev => { if (ev.key === 'Enter') $('footer .primary', m).click(); }) });
+    const obs = new MutationObserver(() => { if (!document.body.contains(md.el)) { fin(false); obs.disconnect(); } }); obs.observe(document.body, { childList: true });
+  });
+}
+
+/* ---------- Mon compte ---------- */
+function accountMenu() {
+  const a = AUTH.acct || {};
+  if (isDemo()) { openModal({ title: 'Démonstration', body: '<p class="small">Mode démonstration : données fictives, aucun compte n’est requis et rien n’est écrit dans la base réelle.</p>', actions: [{ label: `${ic('x')}Quitter la démonstration`, cls: 'danger', onClick: () => switchMode('real') }, { label: 'Fermer' }] }); return; }
+  openModal({ title: a.name || 'Mon compte', body: `<div class="copy-card"><div><span>${S.mode === 'cloud' ? 'Adresse' : 'Identifiant'}</span><b style="font-size:13px">${esc(a.login || '')}</b></div><div><span>Rôle</span><b style="font-size:13px">${esc(ROLES[a.role] || a.role)}</b></div><div><span>Préfecture</span><b style="font-size:13px">${esc(acctLevelsLabel(a))}</b></div><div><span>Levée d’anonymat</span><b style="font-size:13px">${canLiftLevel() ? 'autorisée' : 'non autorisée'}</b></div></div><p class="small muted">${esc(modeLabel())}. La session se verrouille après 30 minutes d’inactivité.</p>`,
+    actions: [{ label: `${ic('lock')}Changer mon mot de passe`, onClick: c => { c(); changePwDialog(); } }, { label: `${ic('x')}Se déconnecter`, cls: 'danger', onClick: c => { c(); logout(); } }] });
+}
+function changePwDialog() {
+  const a = AUTH.acct;
+  openModal({ title: 'Changer mon mot de passe', body: `<label class="f">Mot de passe actuel<input class="in" id="cp-0" type="password" autocomplete="current-password"></label><div class="fgrid"><label class="f">Nouveau mot de passe<input class="in" id="cp-1" type="password" autocomplete="new-password"></label><label class="f">Confirmation<input class="in" id="cp-2" type="password" autocomplete="new-password"></label></div><p class="small muted">Dix caractères au moins, lettres et chiffres mélangés.</p><p class="small" id="cp-err" style="color:var(--bad)"></p>`,
+    actions: [{ label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => {
+      const e = t => { $('#cp-err', m).textContent = t; return false; };
+      const p0 = $('#cp-0', m).value, p1 = $('#cp-1', m).value; if (p1 !== $('#cp-2', m).value) return e('Les deux mots de passe diffèrent.');
+      const pb = pwProblem(p1, a.login); if (pb) return e(pb);
+      try {
+        if (S.mode === 'cloud') { await CLOUD.user.reauthenticateWithCredential(window.firebase.auth.EmailAuthProvider.credential(CLOUD.user.email, p0)); await CLOUD.user.updatePassword(p1); }
+        else { await accLoad(); const cur = accAll().find(x => x.id === a.id); if (!cur || await pbkdf2(p0, cur.salt, cur.iter || PW_ITER) !== cur.hash) return e('Mot de passe actuel incorrect.'); await setPassword(cur, p1); cur.mustChange = false; accPut(cur); await accSave(); AUTH.acct = cur; }
+        audit('Sécurité', `${a.name} : mot de passe modifié`); toast('Mot de passe modifié.', 'ok'); close();
+      } catch (x) { return e(S.mode === 'cloud' ? fbErr(x) : x.message); }
+    } }] });
+}
+
+/* ---------- Écran : comptes et accès (super administrateur) ---------- */
+const PREFET_LOGIN = { '2nde': 'prefet.2nde', '1ere': 'prefet.1ere', 'tle': 'prefet.tle' };
+V.utilisateurs = el => {
+  if (!isAdmin()) { el.innerHTML = pageHead('Comptes et accès') + '<div class="panel empty"><h3>Écran réservé au super administrateur</h3></div>'; return; }
+  const cloud = S.mode === 'cloud';
+  el.innerHTML = pageHead('Comptes et accès', `Le super administrateur attribue les paramètres de connexion des préfets adjoints. Chaque compte ne voit que sa préfecture ; ${cloud ? 'les droits sont vérifiés par le serveur Firebase' : 'les mots de passe sont conservés sous forme d’empreinte PBKDF2, jamais en clair'}.`,
+    `<button class="btn" data-ac="add">${ic('plus')}Autre compte</button><button class="btn primary" data-ac="all">${ic('users')}Créer les comptes manquants des préfets adjoints</button>`) +
+    `${isDemo() ? '<div class="callout warn small">Démonstration : les comptes créés ici restent dans la base fictive de ce navigateur.</div>' : ''}
+    <div class="grid g3" id="ac-pref"><div class="panel"><span class="spin"></span></div></div>
+    <div class="panel"><header><h3>Tous les comptes</h3><span class="small muted" id="ac-n"></span></header><div class="tw"><table class="t"><thead><tr><th>Titulaire</th><th>${cloud ? 'Adresse e-mail' : 'Identifiant'}</th><th>Rôle</th><th>Préfecture</th><th>Levée d’anonymat</th><th>Dernière connexion</th><th>État</th><th></th></tr></thead><tbody id="ac-body"></tbody></table></div></div>
+    <div class="panel"><header><h3>Ce que permet chaque rôle</h3></header><div class="tw"><table class="t"><thead><tr><th>Rôle</th><th>Droits</th></tr></thead><tbody>
+      <tr><td><b>Super administrateur</b></td><td>Les trois préfectures et la coordination ; création des comptes et des fiches d’accès, paramètres, journal d’audit, sauvegarde et restauration, levée d’anonymat.</td></tr>
+      <tr><td><b>Préfet adjoint</b></td><td>Sa préfecture uniquement : planning, élèves, répartition, codes-barres, saisie, éditions, statistiques et synthèse des notes. Levée d’anonymat et corrections après levée si le super administrateur l’autorise.</td></tr>
+      <tr><td><b>Secrétariat des évaluations</b></td><td>Préfecture attribuée : imports, répartition, éditions, saisie des notes sous code.</td></tr>
+      <tr><td><b>Lecture seule</b></td><td>Consultation et éditions PDF de la préfecture attribuée, sans aucune modification.</td></tr>
+      <tr><td><b>Compte désactivé</b></td><td>Plus aucun accès ; l’historique du journal est conservé.</td></tr></tbody></table></div></div>`;
+  const bodyRows = list => list.map(a => `<tr data-id="${esc(a.id)}"><td><b>${esc(a.name)}</b>${a.id === AUTH.acct?.id ? ' <span class="pill gold plain">vous</span>' : ''}${a.builtin ? ' <span class="pill warn plain">provisoire</span>' : ''}${a.fonction ? `<br><span class="tiny muted">${esc(a.fonction)}</span>` : ''}</td><td class="mono small">${esc(a.login)}</td><td>${esc(ROLES[a.role] || a.role)}</td><td class="small">${esc(acctLevelsLabel(a))}</td><td class="small">${a.role === 'coordination' ? 'oui' : a.role === 'prefet' ? (a.canLift ? 'autorisée' : 'non') : '—'}</td><td class="small">${a.lastLogin ? fmtDT(a.lastLogin) : 'jamais'}</td><td>${a.active === false ? '<span class="pill bad">désactivé</span>' : a.mustChange ? '<span class="pill warn">1re connexion</span>' : '<span class="pill ok">actif</span>'}</td><td class="r">${a.id === AUTH.acct?.id || a.builtin ? '' : `<button class="btn sm" data-ed="${esc(a.id)}">${ic('edit')}Gérer</button>`}</td></tr>`).join('');
+  const load = async () => {
+    let list = []; try { list = await accListAll(); } catch (e) { toast(S.mode === 'cloud' ? fbErr(e) : e.message, 'bad'); }
+    list.sort((a, b) => (a.role === 'coordination' ? -1 : 0) - (b.role === 'coordination' ? -1 : 0) || String(a.name).localeCompare(String(b.name), 'fr'));
+    const box = $('#ac-pref', el); if (!box) return;
+    box.innerHTML = LEVELS.map(l => { const a = list.find(x => x.role === 'prefet' && x.active !== false && (x.levels || []).includes(l.id));
+      return `<div class="panel acc-card"><div class="row between"><span class="num-l">${l.roman}</span>${a ? (a.mustChange ? '<span class="pill warn">fiche remise, 1re connexion attendue</span>' : '<span class="pill ok">compte actif</span>') : '<span class="pill neutral">aucun compte</span>'}</div>
+        <h3>Préfet adjoint · ${l.nom}</h3>
+        ${a ? `<div class="copy-card"><div><span>Titulaire</span><b>${esc(a.name)}</b></div><div><span>${cloud ? 'Adresse' : 'Identifiant'}</span><b class="mono" style="font-size:13px">${esc(a.login)}</b></div><div><span>Levée d’anonymat</span><b>${a.canLift ? 'autorisée' : 'non autorisée'}</b></div><div><span>Dernière connexion</span><b style="font-size:12.5px">${a.lastLogin ? fmtDT(a.lastLogin) : 'jamais'}</b></div></div>
+          <div class="row"><button class="btn sm" data-rs="${esc(a.id)}">${ic('refresh')}${cloud ? 'Envoyer un lien de mot de passe' : 'Nouveau mot de passe et fiche'}</button><button class="btn sm ghost" data-ed="${esc(a.id)}">${ic('edit')}Gérer</button></div>`
+        : `<p class="small muted">Accès à la seule préfecture de ${l.nom}. Le compte reçoit un mot de passe provisoire imprimé sur une fiche d’accès.</p><div><button class="btn sm primary" data-cr="${l.id}">${ic('plus')}Créer le compte</button></div>`}</div>`; }).join('');
+    $('#ac-body', el).innerHTML = bodyRows(list) || '<tr><td colspan="8" class="muted">Aucun compte.</td></tr>';
+    $('#ac-n', el).textContent = `${list.length} compte(s)`;
+    $$('[data-cr]', el).forEach(b => b.onclick = () => accDialog({ role: 'prefet', levels: [b.dataset.cr] }, load));
+    $$('[data-ed]', el).forEach(b => b.onclick = () => accDialog(list.find(x => x.id === b.dataset.ed), load));
+    $$('[data-rs]', el).forEach(b => b.onclick = async () => { const a = list.find(x => x.id === b.dataset.rs); if (!(await confirmBox('Réinitialiser le mot de passe', cloud ? `Un lien de réinitialisation sera envoyé à ${esc(a.email)}.` : `Un nouveau mot de passe provisoire sera produit pour ${esc(a.name)}. L’ancien cessera de fonctionner aussitôt.`, 'Réinitialiser'))) return;
+      try { const pw = await accResetPw(a.id); audit('Comptes', `${a.name} : mot de passe réinitialisé`); if (pw) { accessSheetDialog([{ ...a, pw }]); } else toast('Lien envoyé à ' + a.email + '.', 'ok'); load(); } catch (e) { toast(cloud ? fbErr(e) : e.message, 'bad'); } });
+    el.__list = list;
+  };
+  $('[data-ac=add]', el).onclick = () => accDialog({ role: 'secretariat', levels: [] }, load);
+  $('[data-ac=all]', el).onclick = async () => {
+    const list = el.__list || await accListAll();
+    const miss = LEVELS.filter(l => !list.some(x => x.role === 'prefet' && x.active !== false && (x.levels || []).includes(l.id)));
+    if (!miss.length) return toast('Les trois préfectures ont déjà un compte de préfet adjoint.', 'ok');
+    if (cloud) return toast('Base en ligne : créez chaque compte avec l’adresse e-mail du préfet adjoint (bouton « Créer le compte »).', '');
+    if (!(await confirmBox('Comptes des préfets adjoints', `Créer ${miss.length} compte(s) : ${miss.map(l => PREFET_LOGIN[l.id]).join(', ')} ? Les fiches d’accès sortiront dans un seul PDF.`, 'Créer les comptes'))) return;
+    const out = [];
+    await withBusy('Création des comptes…', async () => { for (const l of miss) { const o = { name: S.settings.prefets?.[l.id] || `Préfet adjoint de ${l.nom}`, login: PREFET_LOGIN[l.id], role: 'prefet', levels: [l.id], canLift: false, fonction: `Préfet adjoint de ${l.nom}` }; const r = await accCreate(o); out.push({ ...o, id: r.id, pw: r.pw }); audit('Comptes', `Création du compte ${o.login} (${l.nom})`, l.id); } });
+    load(); if (out.length) accessSheetDialog(out);
+  };
+  load();
+};
+function accDialog(a, reload) {
+  const cloud = S.mode === 'cloud'; const isNew = !a.id; const lv0 = (a.levels || [])[0] || LEVELS[0].id;
+  const defName = isNew && a.role === 'prefet' ? (S.settings.prefets?.[lv0] || '') : (a.name || '');
+  openModal({ title: isNew ? (a.role === 'prefet' ? `Compte du préfet adjoint de ${levelById(lv0).nom}` : 'Nouveau compte') : `Gérer le compte de ${a.name}`, body: `
+    <div class="fgrid"><label class="f">Nom et prénom du titulaire<input class="in" id="ad-name" value="${esc(defName)}" placeholder="M. NOM Prénom"></label>
+    <label class="f">${cloud ? 'Adresse e-mail' : 'Identifiant de connexion'}<input class="in mono" id="ad-login" value="${esc(a.login || (a.role === 'prefet' && !cloud ? PREFET_LOGIN[lv0] : ''))}" ${isNew ? '' : 'disabled'} autocapitalize="none" spellcheck="false"></label>
+    <label class="f">Rôle<select class="in" id="ad-role">${optList([['prefet', ROLES.prefet], ['secretariat', ROLES.secretariat], ['lecture', ROLES.lecture]], a.role)}</select></label>
+    <label class="f">Fonction (imprimée sur la fiche)<input class="in" id="ad-fct" value="${esc(a.fonction || (a.role === 'prefet' ? `Préfet adjoint de ${levelById(lv0).nom}` : ''))}"></label></div>
+    <div class="stack" style="gap:6px"><b class="small">Préfecture(s) accessible(s)</b><div class="row">${LEVELS.map(l => `<label class="check"><input type="checkbox" class="ad-lv" value="${l.id}" ${(a.levels || []).includes(l.id) ? 'checked' : ''}> ${l.pref}</label>`).join('')}</div></div>
+    <label class="check"><input type="checkbox" id="ad-lift" ${a.canLift ? 'checked' : ''}> Autoriser la levée d’anonymat, les corrections après levée et la clôture (préfet adjoint seulement)</label>
+    ${isNew ? `<p class="small muted">${cloud ? 'Le compte est créé dans Firebase avec un mot de passe provisoire, à changer à la première connexion.' : 'Un mot de passe provisoire est produit au hasard ; il apparaît une seule fois, sur la fiche d’accès.'}</p>` : `<label class="check"><input type="checkbox" id="ad-act" ${a.active !== false ? 'checked' : ''}> Compte actif</label>`}
+    <p class="small" id="ad-err" style="color:var(--bad)"></p>`,
+    actions: [{ label: 'Annuler' }, ...(isNew || cloud ? [] : [{ label: `${ic('refresh')}Nouveau mot de passe`, onClick: async close => { if (!(await confirmBox('Nouveau mot de passe', `L’ancien mot de passe de ${esc(a.name)} cessera de fonctionner.`, 'Produire'))) return false; const pw = await accResetPw(a.id); audit('Comptes', `${a.name} : mot de passe réinitialisé`); close(); reload(); accessSheetDialog([{ ...a, pw }]); } }]),
+      { label: `${ic('check')}${isNew ? 'Créer et imprimer la fiche' : 'Enregistrer'}`, cls: 'primary', onClick: async (close, m) => {
+        const e = t => { $('#ad-err', m).textContent = t; return false; };
+        const o = { name: $('#ad-name', m).value.trim(), login: $('#ad-login', m).value.trim(), role: $('#ad-role', m).value, fonction: $('#ad-fct', m).value.trim(), levels: $$('.ad-lv:checked', m).map(i => i.value), canLift: $('#ad-lift', m).checked };
+        if (o.role !== 'prefet') o.canLift = false;
+        if (o.name.length < 3) return e('Indiquez le nom du titulaire.');
+        if (!o.levels.length) return e('Cochez au moins une préfecture.');
+        if (isNew && (cloud ? !/^\S+@\S+\.\S+$/.test(o.login) : !/^[a-z0-9][a-z0-9._-]{2,31}$/i.test(o.login))) return e(cloud ? 'Adresse e-mail invalide.' : 'Identifiant de 3 à 32 caractères : lettres, chiffres, point, tiret.');
+        try {
+          if (isNew) { const r = await withBusy('Création du compte…', () => accCreate(o)); if (!r) return false; audit('Comptes', `Création du compte ${o.login} : ${ROLES[o.role]} (${o.levels.join(', ')})`, o.levels[0]); if (o.role === 'prefet' && o.levels.length === 1 && !S.settings.prefets?.[o.levels[0]]) { S.settings.prefets = { ...(S.settings.prefets || {}), [o.levels[0]]: o.name }; saveSettings(); } close(); reload(); accessSheetDialog([{ ...o, id: r.id, pw: r.pw }]); }
+          else { const patch = { name: o.name, role: o.role, fonction: o.fonction, levels: o.levels, canLift: o.canLift, active: $('#ad-act', m)?.checked !== false }; if (cloud && patch.active && a.active === false) patch.role = o.role; await accUpdate(a.id, patch); audit('Comptes', `${o.name} : ${ROLES[o.role]} (${o.levels.join(', ')})${patch.active ? '' : ', désactivé'}${o.canLift ? ', levée autorisée' : ''}`); toast('Compte mis à jour.', 'ok'); close(); reload(); }
+        } catch (x) { return e(cloud ? fbErr(x) : x.message); }
+      } }] });
+}
+function accessSheetDialog(items) {
+  const cloud = S.mode === 'cloud';
+  openModal({ title: items.length > 1 ? 'Fiches d’accès' : 'Fiche d’accès', wide: true, body: `<div class="callout warn small">Les mots de passe provisoires s’affichent une seule fois. Imprimez les fiches maintenant et remettez-les en main propre.</div>
+    <div class="tw"><table class="t"><thead><tr><th>Titulaire</th><th>Préfecture</th><th>${cloud ? 'Adresse e-mail' : 'Identifiant'}</th><th>Mot de passe provisoire</th></tr></thead><tbody>${items.map(i => `<tr><td><b>${esc(i.name)}</b></td><td class="small">${esc(acctLevelsLabel(i))}</td><td class="mono">${esc(i.login)}</td><td class="mono"><b>${esc(i.pw)}</b></td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted">Adresse de l’application : <span class="mono">${esc(appUrl())}</span></p>`,
+    actions: [{ label: 'Fermer' }, { label: `${ic('print')}Imprimer ${items.length > 1 ? 'les fiches (1 PDF)' : 'la fiche (PDF)'}`, cls: 'primary', onClick: () => { runPdf(`fiches-acces-${todayISO()}.pdf`, 'Fiches d’accès', doc => addFichesAcces(doc, items)); return false; } }] });
+}
+const appUrl = () => (window.ASTRA_WEB && /^https?:/.test(location.protocol)) ? location.origin + location.pathname : APP.site;
+
+/* ---------- PDF : fiches d'accès et code de secours ---------- */
+function addFichesAcces(doc, items) {
+  doc.__ctx.confidential = true;
+  items.forEach(i => {
+    newSection(doc, 'p'); doc.__ctx.level = (i.levels || []).length === 1 ? levelById(i.levels[0]).pref : '';
+    let y = pdfHeader(doc, 'FICHE D’ACCÈS PERSONNELLE', `${APP.name} · document confidentiel à remettre en main propre`);
+    y = metaGrid(doc, y, [['Titulaire', i.name], ['Fonction', i.fonction || ROLES[i.role]], ['Rôle', ROLES[i.role] || i.role], ['Préfecture(s)', acctLevelsLabel(i)], ['Levée d’anonymat', i.role === 'prefet' ? (i.canLift ? 'autorisée' : 'non autorisée') : '—'], ['Remise le', new Date().toLocaleDateString('fr-FR')]], 3);
+    const W = pw(doc);
+    doc.setDrawColor(...C_ACCENT); doc.setLineWidth(0.5); doc.roundedRect(12, y, W - 24, 46, 2, 2);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...C_MUTED);
+    doc.text(pt('ADRESSE DE L’APPLICATION'), 18, y + 7); doc.text(pt(S.mode === 'cloud' ? 'ADRESSE E-MAIL DE CONNEXION' : 'IDENTIFIANT'), 18, y + 21); doc.text(pt('MOT DE PASSE PROVISOIRE'), W / 2 + 4, y + 21);
+    doc.setTextColor(...C_INK); doc.setFont('courier', 'bold'); doc.setFontSize(10.5); doc.text(pt(appUrl()), 18, y + 13);
+    doc.setFontSize(15); doc.text(pt(i.login), 18, y + 29); doc.text(pt(i.pw), W / 2 + 4, y + 29);
+    doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.setTextColor(...C_MUTED); doc.text(pt('Respectez majuscules, minuscules et tirets. Le mot de passe provisoire ne sert qu’une fois.'), 18, y + 40);
+    y += 54; doc.setTextColor(...C_INK);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text('Consignes', 12, y); y += 5;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+    ['Ouvrez l’adresse ci-dessus, saisissez l’identifiant et le mot de passe provisoire, puis choisissez un mot de passe personnel de dix caractères au moins (lettres et chiffres).',
+      'Votre compte donne accès à la seule préfecture indiquée. Chaque action est enregistrée sous votre nom au journal d’audit.',
+      'Ne communiquez jamais votre mot de passe. En cas d’oubli, le super administrateur vous remet une nouvelle fiche.',
+      'Fermez la session (menu de votre compte, « Se déconnecter ») en quittant le poste. Elle se verrouille seule après 30 minutes d’inactivité.',
+      'Détruisez cette fiche après la première connexion, ou rangez-la sous clé.']
+      .forEach((t, k) => { const ls = doc.splitTextToSize(pt(t), W - 34); doc.text(`${k + 1}.`, 14, y); doc.text(ls, 20, y); y += ls.length * 4.3 + 1.6; });
+    signatures(doc, y + 6, ['Le Super administrateur', 'Reçu par le titulaire']);
+  });
+}
+function addFicheSecours(doc, a, code) {
+  doc.__ctx.confidential = true; newSection(doc, 'p');
+  let y = pdfHeader(doc, 'CODE DE SECOURS DU SUPER ADMINISTRATEUR', `${APP.name} · à conserver sous clé, hors de l’ordinateur`);
+  y = metaGrid(doc, y, [['Compte', a.login], ['Titulaire', a.name], ['Produit le', new Date().toLocaleString('fr-FR')]], 3);
+  const W = pw(doc); doc.setDrawColor(...C_GOLD); doc.setLineWidth(0.7); doc.roundedRect(12, y, W - 24, 30, 2, 2);
+  doc.setFont('courier', 'bold'); doc.setFontSize(22); doc.setTextColor(...C_INK); doc.text(code, W / 2, y + 18, { align: 'center' }); y += 40;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+  doc.text(doc.splitTextToSize(pt('En cas d’oubli du mot de passe : page de connexion, « Mot de passe oublié », identifiant du super administrateur, puis ce code. Un nouveau code est produit après chaque usage ; l’ancien cesse alors de fonctionner.'), W - 24), 12, y);
+}
+
+/* =====================================================================
+   Synthèse des notes par classe, en fin de processus d'évaluation
+   Moyenne de classe (coefficients), taux de réussite de la classe,
+   taux de réussite par matière, matières à problème (taux < 50 %)
+   ===================================================================== */
+const r2 = v => (v === null || v === undefined || isNaN(v)) ? null : Math.round(v * 100) / 100;
+const fmtPct = v => (v === null || v === undefined) ? '—' : fmtNote(v) + ' %';
+const subjRank = m => { const i = S.subjects.findIndex(s => s.code === m); return i < 0 ? 999 : i; };
+function synthPeriod() { const p = S.ui.sel.synth; if (p && ['sit', 'trim', 'an'].includes(p.k)) return p; return { k: 'sit', v: curSit() }; }
+const periodLabel = p => p.k === 'sit' ? `Trimestre ${trimOfSit(p.v)} · Situation ${p.v}` : p.k === 'trim' ? `Trimestre ${p.v} (situations ${p.v * 2 - 1} et ${p.v * 2})` : `Année scolaire ${S.settings.annee} (situations 1 à 6)`;
+const periodTag = p => p.k === 'sit' ? 'situation-' + p.v : p.k === 'trim' ? 'trimestre-' + p.v : 'annee';
+const periodMatch = (e, p) => p.k === 'an' || (p.k === 'sit' ? e.sit === p.v : e.trim === p.v);
+function periodOpts(p) {
+  const o = [];
+  for (let s = 1; s <= 6; s++) o.push([`sit:${s}`, `Situation ${s} (trimestre ${trimOfSit(s)})`]);
+  for (let t = 1; t <= 3; t++) o.push([`trim:${t}`, `Trimestre ${t} (situations ${t * 2 - 1} et ${t * 2})`]);
+  o.push(['an:0', 'Année entière']);
+  return optList(o, `${p.k}:${p.k === 'an' ? 0 : p.v}`);
+}
+
+/* Calcul pour une préfecture et une période */
+function synthLevel(lv, per) {
+  const seuil = +S.settings.seuilReussite || 10, pb = +S.settings.seuilProbleme || 50;
+  const all = Object.values(S.evals).filter(e => e.level === lv && periodMatch(e, per));
+  const lifted = all.filter(e => e.anon?.lifted), pending = all.filter(e => !e.anon?.lifted);
+  const classes = classesOf(lv).map(c => {
+    const evs = lifted.filter(e => e.classes.includes(c.id));
+    const codes = [...new Set(evs.map(e => e.subj))];
+    const subjList = c.subjects.filter(s => codes.includes(s.m)).concat(codes.filter(m => !c.subjects.some(s => s.m === m)).map(m => ({ m, coef: 1, prof: '' })))
+      .sort((a, b) => subjRank(a.m) - subjRank(b.m));
+    const marks = {};
+    evs.forEach(e => (resultsByClass(e)[c.id] || []).forEach(r => { if (r.note === null) return; const o = (marks[r.sid] = marks[r.sid] || {}); (o[e.subj] = o[e.subj] || []).push(r.note); }));
+    const rows = studentsOf(c).map(s => {
+      const ms = {}; let sc = 0, sw = 0;
+      subjList.forEach(sj => { const v = marks[s.id]?.[sj.m]; if (v && v.length) { const mean = v.reduce((a, b) => a + b, 0) / v.length; ms[sj.m] = mean; const w = +sj.coef || 1; sc += mean * w; sw += w; } });
+      return { sid: s.id, mat: s.mat || '', name: fullName(s), sexe: s.sexe || '', ms, mg: sw ? sc / sw : null };
+    });
+    const ranked = rows.filter(r => r.mg !== null).sort((a, b) => b.mg - a.mg);
+    ranked.forEach((r, i) => { r.rang = i > 0 && r2(ranked[i - 1].mg) === r2(r.mg) ? ranked[i - 1].rang : i + 1; });
+    const subjects = subjList.map(sj => { const st = statsOf(rows.map(r => r.ms[sj.m] ?? null)); return { m: sj.m, coef: +sj.coef || 1, prof: sj.prof, ...st, problem: st.rate !== null && st.rate < pb }; });
+    return {
+      cls: c, eff: rows.length, rows, ranked, mg: statsOf(rows.map(r => r.mg)), subjects,
+      problems: subjects.filter(x => x.problem).sort((a, b) => a.rate - b.rate),
+      missing: c.subjects.filter(s => !codes.includes(s.m) && !pending.some(e => e.subj === s.m && e.classes.includes(c.id))).map(s => s.m),
+      pend: [...new Set(pending.filter(e => e.classes.includes(c.id)).map(e => e.subj))]
+    };
+  });
+  const allRows = classes.flatMap(x => x.rows);
+  const subjCodes = [...new Set(classes.flatMap(x => x.subjects.map(s => s.m)))].sort((a, b) => subjRank(a) - subjRank(b));
+  const lvSubj = subjCodes.map(m => { const st = statsOf(classes.flatMap(x => x.rows.map(r => r.ms[m] ?? null))); return { m, ...st, problem: st.rate !== null && st.rate < pb }; });
+  const nProb = classes.reduce((a, x) => a + x.problems.length, 0);
+  return { lv, per, classes, stats: statsOf(allRows.map(r => r.mg)), eff: allRows.length, subjCodes, lvSubj, nAll: all.length, nLifted: lifted.length, pending, seuil, pb, nProb };
+}
+
+/* ---------- Écran ---------- */
+V.synthese = el => {
+  const per = synthPeriod(); const pb = +S.settings.seuilProbleme || 50;
+  const data = levelsInScope().map(lv => synthLevel(lv, per));
+  el.innerHTML = pageHead('Synthèse des notes par classe', `À la fin d’un processus d’évaluation : moyenne de chaque classe (avec coefficients), taux de réussite de la classe et de chaque matière, matières à problème (taux de réussite inférieur à ${pb} %). Seules les épreuves désanonymisées comptent.`,
+    `<label class="f" style="flex-direction:row;align-items:center;gap:6px">Période<select class="in" id="sy-per" style="width:auto">${periodOpts(per)}</select></label><button class="btn" data-sy="xlsx">${ic('download')}Excel</button><button class="btn primary" data-sy="pdf">${ic('print')}PDF</button>`) +
+    data.map(synthHTML).join('');
+  $('#sy-per', el).onchange = ev => { const [k, v] = ev.target.value.split(':'); S.ui.sel.synth = { k, v: +v }; render(); };
+  $('[data-sy=pdf]', el).onclick = () => synthPdfDialog(data);
+  $('[data-sy=xlsx]', el).onclick = () => exportSynthXlsx(data);
+};
+function synthHTML(d) {
+  const L = levelById(d.lv);
+  if (!d.nLifted) return `<div class="panel"><header><h3>${L.pref} · ${esc(periodLabel(d.per))}</h3>${d.pending.length ? `<span class="pill warn">${d.pending.length} épreuve(s) en attente de levée</span>` : ''}</header><div class="empty small">Aucune épreuve désanonymisée pour cette période. La synthèse se remplit au fur et à mesure des levées d’anonymat.</div></div>`;
+  const bad = v => v !== null && v < d.pb;
+  const cls = d.classes.filter(x => x.subjects.length);
+  return `<div class="panel stack"><header><h3>${L.pref} · ${esc(periodLabel(d.per))}</h3><div class="row" style="gap:6px"><span class="pill info">${d.nLifted} épreuve(s) sur ${d.nAll} prise(s) en compte</span>${d.pending.length ? `<span class="pill warn">${d.pending.length} en attente de levée</span>` : '<span class="pill ok">processus complet</span>'}</div></header>
+    <div class="grid g5">${kpi(cls.length, 'Classes évaluées', `${d.classes.length} classes au total`)}${kpi(d.stats.n, 'Élèves classés', `sur ${d.eff} inscrits`)}${kpi(fmtNote(d.stats.mean) || '—', 'Moyenne du niveau', 'moyenne des moyennes d’élèves')}${kpi(fmtPct(d.stats.rate), 'Taux de réussite du niveau', `moyenne ≥ ${String(d.seuil).replace('.', ',')}`)}${kpi(d.nProb, 'Matières à problème', `couples classe × matière sous ${d.pb} %`)}</div>
+    <div class="tw"><table class="t"><thead><tr><th>Classe</th><th class="c">Effectif</th><th class="c">Classés</th><th class="c">Moyenne</th><th>Taux de réussite</th><th class="c">Mini / maxi</th><th>Matières à problème (taux &lt; ${d.pb} %)</th></tr></thead><tbody>
+      ${d.classes.map(x => `<tr><td><b class="mono">${esc(x.cls.nom)}</b></td><td class="c num">${x.eff}</td><td class="c num">${x.mg.n}</td><td class="c num" style="${x.mg.mean !== null && x.mg.mean < d.seuil ? 'color:var(--bad);font-weight:700' : 'font-weight:700'}">${fmtNote(x.mg.mean) || '—'}</td><td style="min-width:150px">${x.mg.rate === null ? '<span class="muted small">—</span>' : `<div class="row" style="gap:8px;flex-wrap:nowrap">${progressBar(x.mg.rate, bad(x.mg.rate) ? 'bad' : '')}<span class="num small" style="${bad(x.mg.rate) ? 'color:var(--bad);font-weight:700' : ''}">${fmtPct(x.mg.rate)}</span></div>`}</td><td class="c num small">${x.mg.n ? `${fmtNote(x.mg.min)} / ${fmtNote(x.mg.max)}` : '—'}</td><td>${x.problems.length ? x.problems.map(p => `<span class="pill bad plain" title="${esc(subjByCode(p.m).nom)}">${esc(subjByCode(p.m).abbr)} ${fmtPct(p.rate)}</span>`).join(' ') : (x.subjects.length ? '<span class="small" style="color:var(--ok)">aucune</span>' : '<span class="small muted">pas de note</span>')}${x.pend.length ? `<div class="tiny muted">en attente : ${x.pend.map(m => esc(subjByCode(m).abbr)).join(', ')}</div>` : ''}</td></tr>`).join('')}
+      <tr><td><b>Niveau</b></td><td class="c num"><b>${d.eff}</b></td><td class="c num"><b>${d.stats.n}</b></td><td class="c num"><b>${fmtNote(d.stats.mean) || '—'}</b></td><td><b class="num">${fmtPct(d.stats.rate)}</b></td><td class="c num small">${d.stats.n ? `${fmtNote(d.stats.min)} / ${fmtNote(d.stats.max)}` : ''}</td><td>${d.lvSubj.filter(s => s.problem).map(s => `<span class="pill bad plain">${esc(subjByCode(s.m).abbr)} ${fmtPct(s.rate)}</span>`).join(' ') || '<span class="small" style="color:var(--ok)">aucune au niveau</span>'}</td></tr>
+    </tbody></table></div>
+    <div><h4 style="margin-bottom:8px">Taux de réussite par matière et par classe</h4><div class="legend small"><span><i style="background:var(--bad-soft)"></i>matière à problème (&lt; ${d.pb} %)</span><span><i style="background:var(--ok-soft)"></i>≥ 75 %</span><span>— : pas de note pour la période</span></div>
+    <div class="tw"><table class="t"><thead><tr><th>Matière</th>${d.classes.map(x => `<th class="c mono">${esc(x.cls.nom)}</th>`).join('')}<th class="c">Niveau</th></tr></thead><tbody>
+      ${d.subjCodes.map(m => `<tr><td><b>${esc(subjByCode(m).abbr)}</b> <span class="small muted">${esc(subjByCode(m).nom)}</span></td>${d.classes.map(x => { const s = x.subjects.find(z => z.m === m); const v = s ? s.rate : null; return `<td class="c num" style="${v === null ? '' : v < d.pb ? 'background:var(--bad-soft);color:var(--bad);font-weight:700' : v >= 75 ? 'background:var(--ok-soft);color:var(--ok)' : ''}" title="${s ? `moyenne ${fmtNote(s.mean)} · ${s.pass} / ${s.n} élèves` : ''}">${v === null ? '<span class="muted">—</span>' : fmtNote(v)}</td>`; }).join('')}<td class="c num"><b>${fmtNote(d.lvSubj.find(z => z.m === m)?.rate) || '—'}</b></td></tr>`).join('')}
+      <tr><td><b>Moyenne de la classe</b></td>${d.classes.map(x => `<td class="c num"><b>${fmtNote(x.mg.mean) || '—'}</b></td>`).join('')}<td class="c num"><b>${fmtNote(d.stats.mean) || '—'}</b></td></tr>
+    </tbody></table></div></div>
+    <div><h4 style="margin-bottom:4px">Taux de réussite des classes (%)</h4>${barChartSvg(cls.map(x => ({ l: x.cls.nom, v: r2(x.mg.rate) })), { max: 100, ref: d.pb, h: 190, unit: ' %' })}</div>
+    ${d.pending.length ? `<div class="callout warn small">Épreuves de la période pas encore désanonymisées (planifiées, composées ou en saisie), non comptées : ${d.pending.map(e => `${esc(subjByCode(e.subj).abbr)} (${esc(evalClassNames(e))})`).join(' ; ')}.</div>` : ''}
+  </div>`;
+}
+function synthPdfDialog(data) {
+  if (!data.some(d => d.nLifted)) return toast('Aucune épreuve désanonymisée pour cette période.', 'bad');
+  openModal({ title: 'Synthèse des notes en PDF', body: `<p class="small muted">${esc(data.map(d => levelById(d.lv).pref).join(', '))} · ${esc(periodLabel(data[0].per))}. Tout sort dans un seul fichier.</p>
+    <label class="check"><input type="checkbox" checked disabled> Synthèse par classe et matières à problème du niveau</label>
+    <label class="check"><input type="checkbox" checked disabled> Tableau des taux de réussite par matière et par classe (paysage)</label>
+    <label class="check"><input type="checkbox" id="sy-det" checked> Une page détaillée par classe (moyenne, taux par matière, enseignant)</label>
+    <label class="check"><input type="checkbox" id="sy-el"> Classement des élèves de chaque classe (moyenne générale et rang)</label>`,
+    actions: [{ label: 'Annuler' }, { label: `${ic('print')}Générer`, cls: 'primary', onClick: (close, m) => { const o = { detail: $('#sy-det', m).checked, eleves: $('#sy-el', m).checked }; close(); const p = data[0].per; runPdf(`synthese-notes-${periodTag(p)}-${fileSafe(scopeLabel())}.pdf`, 'Synthèse des notes par classe', doc => addSynthese(doc, data, o)); } }] });
+}
+
+/* ---------- PDF ---------- */
+function addSynthese(doc, data, o = {}) {
+  const RED = [179, 38, 30], RED_BG = [251, 228, 225], OK_BG = [226, 243, 232];
+  const ok = data.filter(d => d.nLifted);
+  if (!ok.length) throw new Error('Aucune épreuve désanonymisée pour cette période.');
+  for (const d of ok) {
+    const L = levelById(d.lv), lab = periodLabel(d.per);
+    newSection(doc, 'p'); doc.__ctx.level = L.pref;
+    let y = pdfHeader(doc, 'SYNTHÈSE DES NOTES PAR CLASSE', `${L.pref} · ${lab}`);
+    y = metaGrid(doc, y, [['Classes évaluées', `${d.classes.filter(x => x.subjects.length).length} sur ${d.classes.length}`], ['Élèves classés', `${d.stats.n} sur ${d.eff}`], ['Moyenne du niveau', fmtNote(d.stats.mean)], ['Taux de réussite du niveau', fmtPct(d.stats.rate)], ['Épreuves prises en compte', `${d.nLifted} sur ${d.nAll}`], ['Matières à problème', `${d.nProb} (classe × matière)`]]);
+    autoT(doc, { startY: y, head: [['Classe', 'Effectif', 'Classés', 'Moyenne', 'Taux de réussite', 'Mini', 'Maxi', `Matières à problème (taux < ${d.pb} %)`]],
+      body: [...d.classes.map(x => [x.cls.nom, x.eff, x.mg.n, fmtNote(x.mg.mean) || '—', fmtPct(x.mg.rate), fmtNote(x.mg.min), fmtNote(x.mg.max), x.problems.length ? x.problems.map(p => `${subjByCode(p.m).abbr} (${fmtPct(p.rate)})`).join(', ') : (x.subjects.length ? 'aucune' : 'pas de note')]),
+        ['NIVEAU', d.eff, d.stats.n, fmtNote(d.stats.mean) || '—', fmtPct(d.stats.rate), fmtNote(d.stats.min), fmtNote(d.stats.max), d.lvSubj.filter(s => s.problem).map(s => `${subjByCode(s.m).abbr} (${fmtPct(s.rate)})`).join(', ') || 'aucune']],
+      columnStyles: { 0: { fontStyle: 'bold', cellWidth: 17 }, 1: { halign: 'center', cellWidth: 15 }, 2: { halign: 'center', cellWidth: 15 }, 3: { halign: 'center', fontStyle: 'bold', cellWidth: 17 }, 4: { halign: 'center', fontStyle: 'bold', cellWidth: 22 }, 5: { halign: 'center', cellWidth: 13 }, 6: { halign: 'center', cellWidth: 13 } },
+      didParseCell: c => { if (c.section !== 'body') return; const x = d.classes[c.row.index]; const isLv = c.row.index === d.classes.length; const rate = isLv ? d.stats.rate : x?.mg.rate; const mean = isLv ? d.stats.mean : x?.mg.mean;
+        if (isLv) { c.cell.styles.fillColor = C_SOFT; c.cell.styles.fontStyle = 'bold'; }
+        if (c.column.index === 4 && rate !== null && rate !== undefined && rate < d.pb) { c.cell.styles.textColor = RED; c.cell.styles.fillColor = RED_BG; }
+        if (c.column.index === 3 && mean !== null && mean !== undefined && mean < d.seuil) c.cell.styles.textColor = RED;
+        if (c.column.index === 7 && ((isLv && d.lvSubj.some(s => s.problem)) || x?.problems.length)) c.cell.styles.textColor = RED; } }, `Synthèse ${L.nom}`);
+    let y2 = doc.lastAutoTable.finalY + 6;
+    const probs = d.subjCodes.map(m => ({ m, lv: d.lvSubj.find(s => s.m === m), cls: d.classes.map(x => ({ x, s: x.subjects.find(z => z.m === m) })).filter(z => z.s && z.s.problem) })).filter(p => p.cls.length || p.lv?.problem);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...C_ACCENT); if (y2 > ph(doc) - 40) { doc.addPage(); runningHeader(doc, `Matières à problème ${L.nom}`); y2 = 22; }
+    doc.text(pt(`Matières à problème du niveau (taux de réussite inférieur à ${d.pb} %)`), 12, y2); doc.setTextColor(...C_INK); y2 += 2;
+    if (probs.length) {
+      autoT(doc, { startY: y2, head: [['Matière', 'Classes concernées (taux de réussite)', 'Nombre de classes', 'Taux du niveau']], body: probs.map(p => [subjByCode(p.m).nom, p.cls.map(z => `${z.x.cls.nom} (${fmtPct(z.s.rate)})`).join(', ') || '—', `${p.cls.length} sur ${d.classes.filter(x => x.subjects.some(s => s.m === p.m)).length}`, fmtPct(p.lv?.rate)]),
+        columnStyles: { 0: { fontStyle: 'bold', cellWidth: 44 }, 2: { halign: 'center', cellWidth: 24 }, 3: { halign: 'center', cellWidth: 22 } }, headStyles: { fillColor: RED, textColor: 255, fontSize: 8, halign: 'center' },
+        didParseCell: c => { if (c.section === 'body' && c.column.index === 3 && probs[c.row.index]?.lv?.problem) { c.cell.styles.textColor = RED; c.cell.styles.fontStyle = 'bold'; } } }, `Matières à problème ${L.nom}`);
+      y2 = doc.lastAutoTable.finalY + 5;
+    } else { doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text(pt(`Aucune : chaque matière dépasse ${d.pb} % de réussite dans chaque classe.`), 12, y2 + 4); y2 += 9; }
+    doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.setTextColor(...C_MUTED);
+    const note = `Moyenne de classe : moyenne des moyennes générales des élèves, chaque matière pesée par son coefficient. Taux de réussite : part des élèves dont la moyenne atteint ${String(d.seuil).replace('.', ',')}/20. Matière à problème : taux de réussite de la matière inférieur à ${d.pb} %. Calcul sur ${d.nLifted} épreuve(s) désanonymisée(s)${d.pending.length ? ` ; ${d.pending.length} épreuve(s) pas encore désanonymisée(s) non comptée(s)` : ''}.`;
+    const nl = doc.splitTextToSize(pt(note), pw(doc) - 24); if (y2 + nl.length * 3.4 > ph(doc) - 50) { doc.addPage(); runningHeader(doc, `Synthèse ${L.nom}`); y2 = 22; } doc.text(nl, 12, y2); y2 += nl.length * 3.4 + 4; doc.setTextColor(...C_INK);
+    const chartCls = d.classes.filter(x => x.mg.n);
+    if (chartCls.length && y2 < ph(doc) - 95) y2 = pdfBarChart(doc, 12, y2 + 2, pw(doc) - 24, 46, chartCls.map(x => ({ l: x.cls.nom, v: r2(x.mg.rate) })), 'Taux de réussite des classes (%)', 100, d.pb) + 4;
+    signatures(doc, y2 + 4, ['Le Préfet adjoint', 'Le Coordonnateur du second cycle']);
+
+    /* Matrice paysage */
+    newSection(doc, 'l');
+    let ym = pdfHeader(doc, 'TAUX DE RÉUSSITE PAR MATIÈRE ET PAR CLASSE (%)', `${L.pref} · ${lab}`);
+    const cellOf = (x, m) => x.subjects.find(z => z.m === m);
+    const body = d.subjCodes.map(m => [subjByCode(m).nom, ...d.classes.map(x => { const s = cellOf(x, m); return s && s.rate !== null ? fmtNote(s.rate) : '—'; }), fmtNote(d.lvSubj.find(z => z.m === m)?.rate) || '—']);
+    body.push(['Moyenne de la classe /20', ...d.classes.map(x => fmtNote(x.mg.mean) || '—'), fmtNote(d.stats.mean) || '—']);
+    body.push(['Taux de réussite de la classe', ...d.classes.map(x => x.mg.rate === null ? '—' : fmtNote(x.mg.rate)), d.stats.rate === null ? '—' : fmtNote(d.stats.rate)]);
+    body.push(['Nombre de matières à problème', ...d.classes.map(x => String(x.problems.length)), String(d.lvSubj.filter(s => s.problem).length)]);
+    const nS = d.subjCodes.length;
+    autoT(doc, { startY: ym, head: [['Matière', ...d.classes.map(x => x.cls.nom), 'Niveau']], body, styles: { ...tableBase(doc).styles, fontSize: 7.8, halign: 'center' },
+      columnStyles: { 0: { halign: 'left', fontStyle: 'bold', cellWidth: 52 }, [d.classes.length + 1]: { fontStyle: 'bold', fillColor: C_SOFT } },
+      didParseCell: c => { if (c.section !== 'body') return; const ri = c.row.index;
+        if (ri >= nS) { c.cell.styles.fontStyle = 'bold'; c.cell.styles.fillColor = C_SOFT; if (ri === nS + 1 && c.column.index > 0) { const x = d.classes[c.column.index - 1]; const v = x ? x.mg.rate : d.stats.rate; if (v !== null && v !== undefined && v < d.pb) { c.cell.styles.textColor = RED; c.cell.styles.fillColor = RED_BG; } } return; }
+        if (c.column.index === 0) return; const m = d.subjCodes[ri]; const x = d.classes[c.column.index - 1]; const s = x ? cellOf(x, m) : d.lvSubj.find(z => z.m === m);
+        if (s && s.rate !== null && s.rate < d.pb) { c.cell.styles.textColor = RED; c.cell.styles.fillColor = RED_BG; c.cell.styles.fontStyle = 'bold'; } else if (s && s.rate !== null && s.rate >= 75 && x) c.cell.styles.fillColor = OK_BG; } }, `Taux de réussite ${L.nom}`);
+    let yl = doc.lastAutoTable.finalY + 5; if (yl > ph(doc) - 14) { doc.addPage(); yl = 20; }
+    doc.setFillColor(...RED_BG); doc.rect(12, yl - 3, 5, 4, 'F'); doc.setFillColor(...OK_BG); doc.rect(96, yl - 3, 5, 4, 'F');
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...C_MUTED);
+    doc.text(pt(`matière à problème : taux de réussite inférieur à ${d.pb} %`), 19, yl); doc.text(pt('taux de réussite d’au moins 75 %'), 103, yl); doc.text(pt('— : matière sans note pour la période'), 160, yl); doc.setTextColor(...C_INK);
+
+    /* Pages par classe */
+    if (o.detail || o.eleves) for (const x of d.classes) {
+      if (!x.subjects.length) continue;
+      newSection(doc, 'p');
+      let yc = pdfHeader(doc, `SYNTHÈSE DE CLASSE · ${x.cls.nom}`, `${L.pref} · ${lab}`);
+      yc = metaGrid(doc, yc, [['Effectif', String(x.eff)], ['Élèves classés', String(x.mg.n)], ['Moyenne de la classe', fmtNote(x.mg.mean)], ['Taux de réussite', fmtPct(x.mg.rate)], ['Meilleure moyenne', fmtNote(x.mg.max)], ['Plus faible moyenne', fmtNote(x.mg.min)]]);
+      if (o.detail) {
+        autoT(doc, { startY: yc, head: [['Matière', 'Coef.', 'Enseignant', 'Notés', 'Moyenne', 'Mini', 'Maxi', 'Taux de réussite', 'Observation']],
+          body: x.subjects.map(s => [subjByCode(s.m).nom, s.coef, teacherName(s.prof) || '—', s.n, fmtNote(s.mean), fmtNote(s.min), fmtNote(s.max), fmtPct(s.rate), s.problem ? 'Matière à problème' : (s.rate >= 75 ? 'Très satisfaisant' : 'Satisfaisant')]),
+          columnStyles: { 0: { fontStyle: 'bold', cellWidth: 38 }, 1: { halign: 'center', cellWidth: 11 }, 2: { cellWidth: 36 }, 3: { halign: 'center', cellWidth: 12 }, 4: { halign: 'center', fontStyle: 'bold', cellWidth: 16 }, 5: { halign: 'center', cellWidth: 12 }, 6: { halign: 'center', cellWidth: 12 }, 7: { halign: 'center', fontStyle: 'bold', cellWidth: 20 } },
+          didParseCell: c => { if (c.section === 'body' && x.subjects[c.row.index]?.problem && [7, 8].includes(c.column.index)) { c.cell.styles.textColor = RED; c.cell.styles.fillColor = RED_BG; c.cell.styles.fontStyle = 'bold'; } } }, `Synthèse ${x.cls.nom}`);
+        yc = doc.lastAutoTable.finalY + 5;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...(x.problems.length ? RED : C_INK));
+        const pl = doc.splitTextToSize(pt(`Matières à problème : ${x.problems.length ? x.problems.map(p => `${subjByCode(p.m).nom} (${fmtPct(p.rate)})`).join(', ') : 'aucune'}.`), pw(doc) - 24);
+        doc.text(pl, 12, yc); yc += pl.length * 4.2 + 1; doc.setTextColor(...C_INK);
+        const rest = [x.pend.length ? `pas encore désanonymisées : ${x.pend.map(m => subjByCode(m).abbr).join(', ')}` : '', x.missing.length ? `sans épreuve pour la période : ${x.missing.map(m => subjByCode(m).abbr).join(', ')}` : ''].filter(Boolean);
+        if (rest.length) { doc.setFont('helvetica', 'italic'); doc.setFontSize(8); doc.setTextColor(...C_MUTED); const rl = doc.splitTextToSize(pt('Matières non comptées : ' + rest.join(' ; ') + '.'), pw(doc) - 24); doc.text(rl, 12, yc + 1); yc += rl.length * 3.6 + 2; doc.setTextColor(...C_INK); }
+      }
+      if (o.eleves && x.ranked.length) {
+        autoT(doc, { startY: yc + 2, head: [['Rang', 'Matricule', 'Noms et prénoms', 'S', 'Moyenne / 20', 'Appréciation']], body: x.ranked.map(r => [r.rang === 1 ? '1er' : r.rang + 'e', r.mat, r.name, r.sexe, fmtNote(r.mg), appreciation(r.mg)]),
+          columnStyles: { 0: { halign: 'center', cellWidth: 12 }, 1: { cellWidth: 22 }, 3: { halign: 'center', cellWidth: 7 }, 4: { halign: 'center', fontStyle: 'bold', cellWidth: 22 }, 5: { cellWidth: 32 } },
+          didParseCell: c => { if (c.section === 'body' && c.column.index === 4 && x.ranked[c.row.index]?.mg < d.seuil) c.cell.styles.textColor = RED; } }, `Classement ${x.cls.nom}`);
+        yc = doc.lastAutoTable.finalY + 4;
+      }
+      signatures(doc, yc + 4, ['Le Professeur principal', 'Le Préfet adjoint', 'Le Coordonnateur']);
+    }
+  }
+}
+
+/* ---------- Excel : un classeur, plusieurs feuilles ---------- */
+function exportSynthXlsx(data) {
+  const ok = data.filter(d => d.nLifted); if (!ok.length) return toast('Aucune épreuve désanonymisée pour cette période.', 'bad');
+  const per = data[0].per; const pb = ok[0].pb;
+  const title = [[S.settings.etab + ' · ' + S.settings.annee], ['Synthèse des notes par classe · ' + periodLabel(per)], ['Édité le ' + new Date().toLocaleString('fr-FR') + ' · seuil de réussite ' + ok[0].seuil + '/20 · matière à problème : taux < ' + pb + ' %'], []];
+  const syn = [...title, ['Préfecture', 'Classe', 'Effectif', 'Élèves classés', 'Moyenne de la classe', 'Taux de réussite (%)', 'Moyenne mini', 'Moyenne maxi', 'Nombre de matières à problème', 'Matières à problème (taux %)']];
+  ok.forEach(d => { d.classes.forEach(x => syn.push([levelById(d.lv).nom, x.cls.nom, x.eff, x.mg.n, r2(x.mg.mean), r2(x.mg.rate), r2(x.mg.min), r2(x.mg.max), x.problems.length, x.problems.map(p => `${subjByCode(p.m).abbr} (${fmtNote(p.rate)})`).join(', ')]));
+    syn.push([levelById(d.lv).nom, 'NIVEAU', d.eff, d.stats.n, r2(d.stats.mean), r2(d.stats.rate), r2(d.stats.min), r2(d.stats.max), d.lvSubj.filter(s => s.problem).length, d.lvSubj.filter(s => s.problem).map(s => `${subjByCode(s.m).abbr} (${fmtNote(s.rate)})`).join(', ')]); syn.push([]); });
+  const mat = [...title];
+  ok.forEach(d => { mat.push([levelById(d.lv).pref + ' · taux de réussite (%)']); mat.push(['Matière', ...d.classes.map(x => x.cls.nom), 'Niveau']);
+    d.subjCodes.forEach(m => mat.push([subjByCode(m).nom, ...d.classes.map(x => { const s = x.subjects.find(z => z.m === m); return s && s.rate !== null ? r2(s.rate) : ''; }), r2(d.lvSubj.find(z => z.m === m)?.rate) ?? '']));
+    mat.push(['Moyenne de la classe /20', ...d.classes.map(x => r2(x.mg.mean) ?? ''), r2(d.stats.mean) ?? '']);
+    mat.push(['Taux de réussite de la classe (%)', ...d.classes.map(x => r2(x.mg.rate) ?? ''), r2(d.stats.rate) ?? '']); mat.push([]); });
+  const det = [...title, ['Préfecture', 'Classe', 'Matière', 'Coefficient', 'Enseignant', 'Élèves notés', 'Moyenne', 'Note mini', 'Note maxi', 'Taux de réussite (%)', 'Matière à problème']];
+  ok.forEach(d => d.classes.forEach(x => x.subjects.forEach(s => det.push([levelById(d.lv).nom, x.cls.nom, subjByCode(s.m).nom, s.coef, teacherName(s.prof), s.n, r2(s.mean), r2(s.min), r2(s.max), r2(s.rate), s.problem ? 'OUI' : 'non']))));
+  const pr = [...title, ['Préfecture', 'Classe', 'Matière', 'Taux de réussite (%)', 'Moyenne', 'Élèves notés', 'Enseignant']];
+  ok.forEach(d => d.classes.forEach(x => x.problems.forEach(s => pr.push([levelById(d.lv).nom, x.cls.nom, subjByCode(s.m).nom, r2(s.rate), r2(s.mean), s.n, teacherName(s.prof)]))));
+  if (pr.length === title.length + 1) pr.push(['Aucune matière à problème pour cette période.']);
+  const el = [...title, ['Préfecture', 'Classe', 'Rang', 'Matricule', 'Noms et prénoms', 'Sexe', 'Moyenne générale', 'Appréciation']];
+  ok.forEach(d => d.classes.forEach(x => x.ranked.forEach(r => el.push([levelById(d.lv).nom, x.cls.nom, r.rang, r.mat, r.name, r.sexe, r2(r.mg), appreciation(r.mg)]))));
+  xlsxSave(`synthese-notes-${periodTag(per)}-${fileSafe(scopeLabel())}.xlsx`, [
+    { name: 'Synthèse par classe', rows: syn, cols: [12, 10, 9, 13, 18, 18, 13, 13, 16, 60] },
+    { name: 'Réussite par matière', rows: mat, cols: [34, ...Array(12).fill(9)] },
+    { name: 'Détail classe-matière', rows: det, cols: [12, 10, 34, 11, 28, 12, 10, 10, 10, 18, 16] },
+    { name: 'Matières à problème', rows: pr, cols: [12, 10, 34, 18, 10, 12, 28] },
+    { name: 'Moyennes des élèves', rows: el, cols: [12, 10, 7, 12, 34, 7, 16, 18] }
+  ]);
+  audit('Export Excel', `Synthèse des notes · ${periodLabel(per)}`);
+}
+
+/* =====================================================================
+   Démarrage : choix du stockage, page d'accès, synchronisation
    ===================================================================== */
 const withTimeout = (p, ms) => Promise.race([p, sleep(ms).then(() => null)]);
+function onHash() { if (!boot.hash) { boot.hash = true; window.addEventListener('hashchange', route); } }
 async function boot() {
   S.ui.sit = lsGet('sit', null);
   $('#app').innerHTML = `<div class="home"><section class="hero" style="padding-bottom:60px"><div class="in-hero"><div class="ttl"><div class="eyebrow">Secrétariat des évaluations</div><h1>AI721 <em>ASTRA LUZ</em> 2.0</h1><p>Ouverture de la base de données…</p></div></div></section></div>`;
@@ -2261,29 +2918,40 @@ async function boot() {
   if (window.claude && typeof window.claude.use === 'function') {
     const [d, dl, u] = await Promise.all([withTimeout(window.claude.use('db').catch(() => null), 9000), withTimeout(window.claude.use('downloads').catch(() => null), 9000), withTimeout(window.claude.use('user').catch(() => null), 9000)]);
     db = d; S.caps.downloads = dl; S.caps.user = u;
-    if (u) { try { S.caps.userId = await u.id(); } catch (e) { } }
   }
+  onHash(); registerSW();
+  /* La démonstration s'ouvre sans compte et sans jamais charger la base réelle */
+  if (lsGet('demo', false)) { await enterDemo(); return; }
   const fcfg = !db && typeof cloudConfig === 'function' ? cloudConfig() : null;
-  if (fcfg && !lsGet('demo', false)) {
-    window.addEventListener('hashchange', () => { if (S.mode === 'cloud' && CLOUD.profile) route(); });
-    registerSW();
+  if (fcfg) {
     try { await cloudBoot(fcfg); return; }
     catch (e) { console.error(e); setTimeout(() => toast('Base en ligne indisponible (' + (e.message || e) + ') : ouverture en base locale.', 'bad'), 400); }
   }
-  if (fcfg && lsGet('demo', false)) S.cloudDemo = true;
   if (db) {
-    S.store = new SharedStore(db); S.mode = 'shared';
-    try { const ok = await Promise.race([loadAll().then(() => true), sleep(15000).then(() => false)]); if (!ok) throw new Error('délai dépassé'); }
-    catch (e) { console.warn(e); S.store = await new LocalStore('reel').open(); S.mode = 'local'; await loadAll(); setTimeout(() => toast('Base partagée injoignable : travail en base locale. Pensez à sauvegarder.', 'bad'), 400); }
-  } else { S.store = await new LocalStore('reel').open(); S.mode = 'local'; await loadAll(); }
-  if (S.store.volatile) setTimeout(() => toast('Ce navigateur bloque le stockage local : les données seront perdues à la fermeture. Sauvegardez régulièrement.', 'bad'), 600);
-  if (S.mode === 'shared') subscribeShared();
-  if (lsGet('demo', false)) { S.realStore = S.store; S.realMode = S.mode; const st = await new LocalStore('demo').open(); S.store = st; S.mode = 'demo'; await loadAll(); if (!Object.keys(S.evals).length) { await buildDemo(); await loadAll(); } }
+    AUTH.store = new SharedStore(db); AUTH.mode = 'shared';
+    const ok = await Promise.race([AUTH.store.get('cfg/settings').then(() => true, () => false), sleep(15000).then(() => false)]);
+    if (!ok) { AUTH.store = await new LocalStore('reel').open(); AUTH.mode = 'local'; setTimeout(() => toast('Base partagée injoignable : travail en base locale. Pensez à sauvegarder.', 'bad'), 400); }
+  } else { AUTH.store = await new LocalStore('reel').open(); AUTH.mode = 'local'; }
+  S.mode = AUTH.mode;
+  if (AUTH.store.volatile) setTimeout(() => toast('Ce navigateur bloque le stockage local : les données seront perdues à la fermeture. Sauvegardez régulièrement.', 'bad'), 600);
+  /* Seule l'identité de l'établissement (en-tête de la page d'accès) est lue avant la connexion */
+  try { const st = await AUTH.store.get('cfg/settings'); if (st) { S.settings = deepMerge(clone(DEFAULT_SETTINGS), st); migrateSettings(S.settings); if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO; } } catch (e) { }
+  await accLoad();
+  const ss = sessGet();
+  if (ss && ss.k === AUTH.mode && Date.now() - ss.t < IDLE_MS) { const a = accAll().find(x => x.id === ss.id && x.active !== false && !x.mustChange && x.hash); if (a) { AUTH.acct = a; await openRealData(); return; } }
+  const msg = lsGet('gatemsg', ''); lsSet('gatemsg', '');
+  renderGate(msg);
+}
+async function enterDemo() {
+  const st = await new LocalStore('demo').open();
+  AUTH.demo = true; AUTH.store = st; AUTH.mode = 'demo';
+  AUTH.acct = { id: 'demo', login: 'demo', name: 'Démonstration', role: 'coordination', levels: [], canLift: true, demo: true };
+  S.store = st; S.mode = 'demo';
+  await loadAll(); if (!S.initialized || !Object.keys(S.evals).length) { await buildDemo(); await loadAll(); }
+  await accLoad(); lsSet('demo', true);
   if (!S.ui.sit) S.ui.sit = S.settings.sitCourante || 1;
   if (S.ui.level && S.ui.level !== 'all' && !levelById(S.ui.level)) S.ui.level = null;
-  window.addEventListener('hashchange', route);
-  registerSW();
-  route();
+  S.ui.view = 'accueil'; if (location.hash && location.hash !== '#accueil') location.hash = 'accueil'; route();
 }
 /* Application installable (PWA) : uniquement sur le site hébergé */
 function registerSW() {
@@ -2293,7 +2961,7 @@ function subscribeShared() {
   const st = S.store;
   st.subscribe('classes', docs => { if (S.store !== st) return; S.classes = {}; docs.forEach(d => S.classes[d.id] = clone(d.data)); rerender(); });
   st.subscribe('evals', docs => { if (S.store !== st) return; const next = {}; docs.forEach(d => next[d.id] = clone(d.data)); S.evals = next; rerender(); });
-  st.subscribe('cfg', docs => { if (S.store !== st) return; docs.forEach(d => { const v = clone(d.data); if (d.id === 'settings') { S.settings = deepMerge(clone(DEFAULT_SETTINGS), v); if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO; } if (d.id === 'subjects') S.subjects = v.list || []; if (d.id === 'teachers') S.teachers = v.list || []; if (d.id === 'rooms') S.rooms = v.list || []; if (d.id === 'security') S.security = v; }); if (docs.some(d => d.id === 'settings')) S.initialized = true; rerender(); });
+  st.subscribe('cfg', docs => { if (S.store !== st) return; docs.forEach(d => { const v = clone(d.data); if (d.id === 'settings') { S.settings = deepMerge(clone(DEFAULT_SETTINGS), v); migrateSettings(S.settings); if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO; } if (d.id === 'subjects') S.subjects = v.list || []; if (d.id === 'teachers') S.teachers = v.list || []; if (d.id === 'rooms') S.rooms = v.list || []; if (d.id === 'security') S.security = v; if (d.id === 'accounts' && S.mode !== 'cloud') { AUTH.accounts = v.list || []; const me = AUTH.accounts.find(x => x.id === AUTH.acct?.id); if (AUTH.acct && !isDemo() && me && me.active === false) logout('Votre compte a été désactivé par le super administrateur.'); } }); if (docs.some(d => d.id === 'settings')) S.initialized = true; rerender(); });
 }
 /* Ne pas redessiner sous les doigts de l'utilisateur pendant une saisie */
 document.addEventListener('focusin', ev => { S.ui.busyForm = !!ev.target.closest('.scan-zone, .modal, #sv-body, form, #mt-body'); });

@@ -269,3 +269,33 @@ table.t .in{padding:4px 7px;font-size:13px}
 .btn.primary .kbd{background:transparent;color:inherit;border-color:currentColor}
 .cap::first-letter{text-transform:uppercase}
 .top .search{flex:1 1 170px}
+
+/* ---------- Accès sécurisé (2.1) ---------- */
+.g5{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.bar.bad>i{background:var(--bad)}
+.callout.info{border-color:var(--info);background:var(--info-soft)}
+.gate-hero{padding-bottom:120px}
+.gate-hero .modechip{display:inline-flex;align-items:center;gap:6px}
+.gate-hero .modechip svg{width:14px;height:14px}
+.gate-grid{max-width:920px;width:100%;margin:-92px auto 0;position:relative;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 max(16px,env(safe-area-inset-left,0px)) 24px;box-sizing:border-box}
+.gate-grid.one{max-width:520px;grid-template-columns:minmax(0,1fr)}
+.gate-card{padding:22px;box-shadow:var(--shadow)}
+.gate-card h2{font-size:1.35rem;margin-top:2px}
+.pw-wrap{display:flex;gap:6px;align-items:stretch}
+.pw-wrap .in{flex:1;min-width:0}
+.gate-locks{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.gate-lock{display:flex;align-items:center;gap:10px;text-align:left;border:1px dashed var(--line);background:var(--surface-2);border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer;font:inherit}
+.gate-lock:hover{border-color:var(--accent-2)}
+.gate-lock svg{width:18px;height:18px;flex:none;color:var(--ink-3)}
+.gate-lock b{display:block;font-size:13.5px}
+.gate-lock small{display:block;color:var(--ink-3);font-size:12px}
+.gate-foot{text-align:center;padding:4px 16px 28px}
+.recovery{font-size:clamp(1.15rem,4.6vw,1.6rem);font-weight:700;letter-spacing:.06em;text-align:center;padding:16px 10px;border:2px solid var(--gold);border-radius:12px;background:var(--gold-soft);color:var(--ink);word-break:break-all}
+.acc-card{display:flex;flex-direction:column;gap:10px}
+.acc-card .num-l{font-family:var(--f-display);font-size:34px;font-weight:800;line-height:.9;color:var(--accent);letter-spacing:-.04em}
+.pref.locked{opacity:.6;cursor:not-allowed}
+@media (max-width:760px){.gate-grid{grid-template-columns:minmax(0,1fr)}}
+.acc-card .copy-card div b{font-family:var(--f-body,inherit);font-size:14px;font-weight:650}
+.acc-card .copy-card div b.mono{font-family:var(--f-mono);font-size:13px}
+.top [data-user]{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.top [data-user] svg{vertical-align:-3px;margin-right:4px}
