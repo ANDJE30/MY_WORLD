@@ -299,3 +299,17 @@ table.t .in{padding:4px 7px;font-size:13px}
 .acc-card .copy-card div b.mono{font-family:var(--f-mono);font-size:13px}
 .top [data-user]{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
 .top [data-user] svg{vertical-align:-3px;margin-right:4px}
+
+/* ---------- Version 2.2 : bandeau de consentement, pages d'information ---------- */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px));pointer-events:none}
+.consent-in{pointer-events:auto;max-width:860px;margin:0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(10,20,50,.22);padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.consent-in p{flex:1 1 380px;margin:0;font-size:13px;line-height:1.5}
+.consent-in .row{flex:0 0 auto}
+.side .foot .foot-links{margin-top:6px;line-height:1.7}
+.side .foot a,.gate-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.legal-body{max-width:72ch;font-size:14px;line-height:1.6}
+.legal-body h2{font-size:1.05rem;margin:18px 0 6px}
+.legal-body p,.legal-body ul{margin:0 0 10px}
+.legal-body ul{padding-left:20px}
+.legal-body .lead{font-size:15px;color:var(--ink-2)}
+html.has-consent .home,html.has-consent .main{padding-bottom:var(--consent-h,0px)}

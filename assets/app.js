@@ -1,8 +1,9 @@
+const LEGAL = {"conditions": "<p class=\"lead\">Ces conditions s’appliquent à toute personne qui ouvre AI721_ASTRA_LUZ_2.0, avec ou sans compte. Se connecter vaut acceptation. Version du 27 novembre 2026.</p>\n\n<h2 id=\"objet\">1. Objet</h2>\n<p>AI721_ASTRA_LUZ_2.0 organise les évaluations du second cycle du Collège François-Xavier Vogt : planning des six situations, répartition des élèves en salles, anonymat des copies par code-barres, saisie des notes, levée d’anonymat, relevés, statistiques et synthèse des notes par classe.</p>\n\n<h2 id=\"acteurs\">2. Éditeur et exploitant</h2>\n<p>L’application est éditée par AI721 (« Per ardua, ad astra »). Le Collège François-Xavier Vogt l’exploite sous l’autorité d’ABBÉ NKODO MANGA, Principal et Préfet du second cycle, qui en est le super administrateur ou désigne la personne qui l’est.</p>\n\n<h2 id=\"acces\">3. Accès</h2>\n<ul>\n<li>Les interfaces des préfectures de Seconde, de Première et de Terminale et la vue de coordination exigent un compte nominatif.</li>\n<li>Seul le super administrateur crée les comptes et remet les fiches d’accès ; il n’existe pas de création de compte en libre-service.</li>\n<li>Chaque compte n’ouvre que les préfectures qui lui sont attribuées.</li>\n<li>La démonstration est libre d’accès et ne contient que des données fictives ; toute ressemblance avec une personne réelle serait fortuite.</li>\n</ul>\n\n<h2 id=\"engagements\">4. Engagements de l’utilisateur</h2>\n<ul>\n<li>Garder secret son mot de passe, le remplacer à la première connexion et ne jamais le prêter.</li>\n<li>Se déconnecter en quittant un poste partagé.</li>\n<li>N’utiliser les données des élèves que pour les évaluations du collège ; ne pas les copier ailleurs ni les diffuser.</li>\n<li>Respecter l’anonymat : la table de correspondance reste sous pli scellé jusqu’à la levée, et seule une personne habilitée lève l’anonymat.</li>\n<li>Saisir les notes avec soin et vérifier les éditions avant signature.</li>\n<li>Signaler sans délai au super administrateur une perte de fiche d’accès, un comportement anormal ou une donnée erronée.</li>\n</ul>\n<p>Toute tentative de contourner les droits d’accès est consignée au journal d’audit et peut entraîner la désactivation du compte.</p>\n\n<h2 id=\"disponibilite\">5. Disponibilité</h2>\n<p>Le site est publié sur des services d’hébergement gratuits (GitHub Pages et, si le collège l’active, Google Firebase). Le service peut s’interrompre pour maintenance ou pour une cause extérieure. L’application installée continue de fonctionner hors connexion ; le secrétariat télécharge une sauvegarde après chaque séance de saisie.</p>\n\n<h2 id=\"responsabilite\">6. Responsabilités</h2>\n<p>Les notes, absences et corrections sont enregistrées sous la responsabilité de l’agent connecté, dont le nom figure au journal. Les relevés, procès-verbaux et synthèses ne deviennent officiels qu’après visa des responsables désignés sur chaque document.</p>\n\n<h2 id=\"propriete\">7. Propriété intellectuelle</h2>\n<p>Le code de l’application appartient à AI721. Le logo du collège appartient au Collège François-Xavier Vogt. L’application utilise des bibliothèques libres, chacune sous sa licence : jsPDF et jsPDF-AutoTable (MIT), JsBarcode (MIT), SheetJS Community Edition (Apache 2.0), SDK JavaScript de Firebase (Apache 2.0), polices Public Sans, Bricolage Grotesque et JetBrains Mono (SIL Open Font License 1.1).</p>\n\n<h2 id=\"donnees\">8. Données personnelles</h2>\n<p>Le traitement des données des élèves, des enseignants et des comptes est décrit dans la <a href=\"confidentialite.html\" data-legal=\"confidentialite\">politique de confidentialité</a>.</p>\n\n<h2 id=\"evolution\">9. Évolution des conditions</h2>\n<p>Ces conditions peuvent changer avec les versions de l’application. La version en vigueur est celle publiée sur cette page, datée en tête.</p>\n\n<h2 id=\"droit\">10. Droit applicable</h2>\n<p>Ces conditions relèvent du droit camerounais. Une difficulté d’utilisation se règle d’abord avec le super administrateur, puis auprès de la direction du collège.</p>\n", "confidentialite": "<p class=\"lead\">AI721_ASTRA_LUZ_2.0 sert au secrétariat des évaluations du second cycle du Collège François-Xavier Vogt de Yaoundé. Cette page dit quelles données l’application traite, où elles sont conservées, qui les voit et comment exercer ses droits. Version du 27 novembre 2026.</p>\n\n<h2 id=\"responsable\">1. Responsable du traitement</h2>\n<p>Le Collège François-Xavier Vogt, établissement du Secrétariat à l’Éducation de l’Archidiocèse de Yaoundé, décide de l’usage des données. Son interlocuteur pour l’application est ABBÉ NKODO MANGA, Principal et Préfet du second cycle. L’application est éditée par AI721 ; l’éditeur ne reçoit aucune donnée du collège.</p>\n\n<h2 id=\"donnees\">2. Données traitées</h2>\n<ul>\n<li>Élèves : matricule, nom, prénoms, sexe, date de naissance, classe, statut, notes, absences aux épreuves, rang et appréciation.</li>\n<li>Enseignants : civilité, nom, prénoms, téléphone, matières enseignées.</li>\n<li>Comptes : nom du titulaire, identifiant ou adresse e-mail, rôle, préfectures accessibles, empreinte du mot de passe, dates de connexion.</li>\n<li>Journal d’audit : date, auteur, nature et détail de chaque action sensible.</li>\n</ul>\n<p>La démonstration n’utilise que des données inventées. Le site ne contient ni publicité, ni outil de mesure d’audience, ni réseau social intégré.</p>\n\n<h2 id=\"finalites\">3. Pourquoi ces données</h2>\n<p>Organiser les épreuves des six situations de l’année, anonymiser les copies par code-barres, saisir les notes, lever l’anonymat, éditer relevés, statistiques et synthèses par classe, et protéger l’accès à ces informations. Ces traitements relèvent de la mission d’enseignement et d’évaluation du collège.</p>\n<p>Ils se font dans le cadre de la loi n° 2024/017 du 23 décembre 2024 portant protection des données à caractère personnel au Cameroun, entrée en vigueur le 23 juin 2026.</p>\n\n<h2 id=\"stockage\">4. Où les données sont conservées</h2>\n<ul>\n<li>Base locale : dans le navigateur du poste utilisé (stockage IndexedDB). Rien ne part vers un serveur.</li>\n<li>Base en ligne, si le collège l’active : Google Firebase (Cloud Firestore et Firebase Authentication), dans le projet du collège, à l’emplacement choisi lors de sa création.</li>\n<li>Version claude.ai : base partagée de l’application, ouverte aux seules personnes invitées par son propriétaire.</li>\n</ul>\n<p>Le site lui-même est servi par GitHub Pages (GitHub, Inc.). GitHub transmet les fichiers de l’application et ne reçoit aucune donnée d’élève ; comme tout hébergeur, il peut enregistrer l’adresse IP des visiteurs pour la sécurité de son service.</p>\n\n<h2 id=\"destinataires\">5. Qui voit quoi</h2>\n<p>Le super administrateur voit les trois préfectures. Chaque préfet adjoint, agent du secrétariat ou lecteur ne voit que la préfecture attribuée à son compte. Pendant la saisie, aucun nom n’est affiché : les noms reviennent à la levée d’anonymat, faite par un compte habilité. Aucune donnée n’est vendue ni cédée à des tiers.</p>\n\n<h2 id=\"conservation\">6. Durée de conservation</h2>\n<p>Épreuves et notes restent dans l’application pendant l’année scolaire. La fonction « Préparer une nouvelle année » les efface en gardant classes, matières, enseignants et salles. Les sauvegardes téléchargées sont archivées par le collège selon ses propres règles. Le compte d’un agent qui quitte ses fonctions est désactivé ; ses actions restent au journal.</p>\n\n<h2 id=\"securite\">7. Sécurité</h2>\n<ul>\n<li>Accès par compte nominatif ; sans compte, seule la démonstration s’ouvre.</li>\n<li>Mots de passe conservés sous forme d’empreinte PBKDF2-SHA-256, jamais en clair ; en base en ligne, gérés par Firebase Authentication.</li>\n<li>Session verrouillée après 30 minutes d’inactivité ; connexion bloquée après cinq erreurs ; mot de passe redemandé avant une levée d’anonymat, une restauration ou un effacement.</li>\n<li>Échanges chiffrés (HTTPS) et politique de sécurité du contenu qui interdit le chargement de scripts extérieurs.</li>\n<li>Règles de sécurité de la base en ligne : un compte ne lit ni n’écrit hors de sa préfecture.</li>\n</ul>\n\n<h2 id=\"cookies\">8. Cookies et stockage dans le navigateur</h2>\n<p>L’application ne dépose aucun cookie. Elle garde dans le navigateur ce qui est nécessaire à son fonctionnement :</p>\n<ul>\n<li>la session de l’onglet ouvert, effacée à la fermeture de l’onglet ou à la déconnexion ;</li>\n<li>les données de la base locale et celles de la démonstration ;</li>\n<li>le compteur d’essais de connexion manqués, la configuration de la base en ligne et le choix fait dans le bandeau d’information ;</li>\n<li>en base en ligne, le jeton de connexion de Firebase Authentication.</li>\n</ul>\n<p>Un seul stockage est facultatif : la mémorisation de la dernière préfecture et de la dernière situation consultées. Il n’est utilisé qu’avec votre accord, donné dans le bandeau d’information et modifiable à tout moment par le lien « Cookies et stockage » en bas de l’application.</p>\n\n<h2 id=\"droits\">9. Vos droits</h2>\n<p>Élèves, parents ou tuteurs des élèves mineurs, enseignants et agents peuvent demander l’accès aux données qui les concernent et la rectification d’une donnée inexacte. La demande s’adresse par écrit au Principal et Préfet du second cycle, au Collège François-Xavier Vogt. Une réclamation peut aussi être portée devant l’Autorité de protection des données à caractère personnel créée par la loi du 23 décembre 2024.</p>\n\n<h2 id=\"modifications\">10. Modifications</h2>\n<p>Cette politique suit les versions de l’application. Toute modification est datée en tête de page.</p>\n"};
 'use strict';
 /* =====================================================================
    AI721_ASTRA_LUZ_2.0 — noyau : constantes, utilitaires, stockage, état
    ===================================================================== */
-const APP = { name: 'AI721_ASTRA_LUZ_2.0', short: 'ASTRA LUZ', version: '2.1.0', build: '2026-11', site: 'https://andje30.github.io/ai721-exam-management/' };
+const APP = { name: 'AI721_ASTRA_LUZ_2.0', short: 'ASTRA LUZ', version: '2.2.0', build: '2026-11', editor: 'AI721', motto: 'Per ardua, ad astra.', site: 'https://andje30.github.io/ai721-exam-management/' };
 
 const LEVELS = [
   { id: '2nde', code: 1, nom: 'Seconde', pref: 'Préfecture de Seconde', roman: '2nde' },
@@ -74,7 +75,7 @@ const DEFAULT_SETTINGS = {
   ville: 'Yaoundé',
   annee: '2026-2027',
   coordo: 'ABBÉ NKODO MANGA',
-  coordoTitre: 'Coordonnateur du second cycle',
+  coordoTitre: 'Principal et Préfet du second cycle',
   prefets: { '2nde': '', '1ere': '', 'tle': '' },
   enteteFR: 'RÉPUBLIQUE DU CAMEROUN\nPaix – Travail – Patrie\nMINISTÈRE DES ENSEIGNEMENTS SECONDAIRES\nSECRÉTARIAT À L’ÉDUCATION DE L’ARCHIDIOCÈSE DE YAOUNDÉ\nCOLLÈGE FRANÇOIS-XAVIER VOGT',
   enteteEN: 'REPUBLIC OF CAMEROON\nPeace – Work – Fatherland\nMINISTRY OF SECONDARY EDUCATION\nEDUCATION SECRETARIAT OF THE ARCHDIOCESE OF YAOUNDÉ\nFRANÇOIS-XAVIER VOGT COLLEGE',
@@ -116,12 +117,17 @@ function deepMerge(a, b) {
 }
 /* Mise à jour 2.1 : nouveau coordonnateur du second cycle */
 const OLD_COORDO = ['M. ANDJE IBOT Georges'];
+/* Mise à jour 2.2 : fonction « Principal et Préfet du second cycle » (schéma 22, appliqué une seule fois) */
+const OLD_TITRES = ['', 'Coordonnateur du second cycle', 'Coordonnateur d’informatique du second cycle', "Coordonnateur d'informatique du second cycle"];
 function migrateSettings(st) {
   let ch = false;
-  if (!st.coordo || OLD_COORDO.includes(st.coordo)) { if (st.coordo !== DEFAULT_SETTINGS.coordo) ch = true; st.coordo = DEFAULT_SETTINGS.coordo; if (!st.coordoTitre || /^Coordonnateur d.informatique du second cycle$/.test(st.coordoTitre)) st.coordoTitre = DEFAULT_SETTINGS.coordoTitre; }
+  if (!st.coordo || OLD_COORDO.includes(st.coordo)) { if (st.coordo !== DEFAULT_SETTINGS.coordo) ch = true; st.coordo = DEFAULT_SETTINGS.coordo; }
+  if ((+st.schema || 0) < 22) { if (OLD_TITRES.includes(st.coordoTitre || '')) st.coordoTitre = DEFAULT_SETTINGS.coordoTitre; st.schema = 22; ch = true; }
   if (st.seuilProbleme === undefined) st.seuilProbleme = 50;
   return ch;
 }
+/* Libellé de signature du coordonnateur : « Le Principal et Préfet du second cycle » */
+const coordSig = () => 'Le ' + (S.settings.coordoTitre || 'Coordonnateur du second cycle');
 async function sha256(txt) {
   try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)); return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join(''); }
   catch (e) { let h = 0; for (const c of txt) h = (h * 31 + c.charCodeAt(0)) | 0; return 'x' + h; }
@@ -594,7 +600,7 @@ function pdfHeaderEtab(doc, title, sub) {
   doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.text('Date d’édition :', x0 + b1 + b2 + 2, r2 + 4.2);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.text(new Date().toLocaleDateString('fr-FR'), x0 + b1 + b2 + 2, r2 + 9.2);
   const r3 = r2 + h2; doc.setFillColor(242, 242, 242); doc.rect(x0, r3, w, h3, 'F');
-  const resp = lvId && st.prefets?.[lvId] ? `Préfet adjoint : ${st.prefets[lvId]}` : `Coordonnateur du second cycle : ${st.coordo}`;
+  const resp = lvId && st.prefets?.[lvId] ? `Préfet adjoint : ${st.prefets[lvId]}` : `${st.coordoTitre || 'Coordonnateur du second cycle'} : ${st.coordo}`;
   doc.setFont('helvetica', 'bolditalic'); doc.setFontSize(8); doc.text(pt(resp), x0 + w - 2, r3 + 3.8, { align: 'right' });
   doc.setDrawColor(0, 0, 0); doc.setLineWidth(.2);
   doc.line(x0, r2, x0 + w, r2); doc.line(x0, r3, x0 + w, r3);
@@ -832,7 +838,7 @@ function addReleves(doc, evs) {
       const abs = rows.filter(r => r.st === 'ABS').length;
       autoT(doc, { startY: y2, head: [['Présents', 'Absents', 'Moyenne', 'Note mini', 'Note maxi', 'Écart-type', `Notes >= ${S.settings.seuilReussite}`, 'Taux de réussite']], body: [[st.n, abs, fmtNote(st.mean), fmtNote(st.min), fmtNote(st.max), fmtNote(st.sd), st.pass, st.rate === null ? '—' : fmtNote(st.rate) + ' %']], bodyStyles: { halign: 'center', fontStyle: 'bold' }, headStyles: { fillColor: C_GOLD, textColor: 255, fontSize: 7.5, halign: 'center' } }, 'Statistiques');
       autoT(doc, { startY: doc.lastAutoTable.finalY + 2, head: [BIN_LABELS], body: [st.bins.map(String)], bodyStyles: { halign: 'center' }, headStyles: { fillColor: [70, 80, 106], textColor: 255, fontSize: 7.5, halign: 'center' } }, 'Répartition');
-      signatures(doc, doc.lastAutoTable.finalY + 6, ['L’Enseignant', 'Le Préfet adjoint', 'Le Coordonnateur']);
+      signatures(doc, doc.lastAutoTable.finalY + 6, ['L’Enseignant', 'Le Préfet adjoint', coordSig()]);
     }
   }
 }
@@ -844,7 +850,7 @@ function addPlanning(doc, levelIds, filt = {}) {
     doc.__ctx.level = (typeof e !== 'undefined' && e && e.level) ? levelById(e.level).pref : ((typeof lv !== 'undefined' && levelById(lv)) ? levelById(lv).pref : ''); let y = pdfHeader(doc, `PLANNING DES ÉVALUATIONS · ${levelById(lv).pref.toUpperCase()}`, [filt.trim ? `Trimestre ${filt.trim}` : '', filt.sit ? `Situation ${filt.sit}` : '', filt.from ? `du ${fmtDate(filt.from, 'short')}` : '', filt.to ? `au ${fmtDate(filt.to, 'short')}` : ''].filter(Boolean).join(' · ') || 'Toutes les évaluations enregistrées');
     if (!evs.length) { doc.setFontSize(10); doc.text('Aucune évaluation planifiée pour ces critères.', 12, y + 6); continue; }
     autoT(doc, { startY: y, head: [['Date', 'Créneau', 'Durée', 'T / S', 'Matière', 'Classes', 'Effectif', 'Salles', 'Statut']], body: evs.map(e => [fmtDate(e.date, 'dm'), `${fmtTime(e.start)} – ${fmtTime(e.end)}`, duree(e.start, e.end), `T${e.trim} S${e.sit}`, subjByCode(e.subj).nom, evalClassNames(e), String(candidatesOf(e).length), (e.placement?.rooms || []).map(r => r.nom).join(', ') || '—', STATUS[e.status]?.l || '']), columnStyles: { 0: { cellWidth: 26 }, 1: { cellWidth: 28 }, 2: { cellWidth: 15 }, 3: { cellWidth: 14, halign: 'center' }, 4: { cellWidth: 40 }, 6: { cellWidth: 16, halign: 'center' }, 8: { cellWidth: 26 } } }, `Planning ${levelById(lv).nom}`);
-    signatures(doc, doc.lastAutoTable.finalY + 6, ['Le Préfet adjoint', 'Le Coordonnateur', 'Visa du Censeur']);
+    signatures(doc, doc.lastAutoTable.finalY + 6, ['Le Préfet adjoint', coordSig(), 'Visa du Censeur']);
   }
 }
 /* 8. Rapport statistique */
@@ -883,7 +889,7 @@ function addPV(doc, e) {
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
   const txt = `Le ${fmtDate(new Date(e.anon?.at || Date.now()).toISOString().slice(0, 10))}, l’anonymat des copies de l’épreuve de ${subjByCode(e.subj).nom} (${levelById(e.level).nom}, trimestre ${e.trim}, situation ${e.sit}) composée le ${fmtDate(e.date)} a été levé par ${e.anon?.by || '…'} au moyen de l’application ${APP.name}. ${pr.total} copies étaient attendues ; ${pr.done - pr.abs} ont été notées et ${pr.abs} élève(s) ont été déclaré(s) absent(s). Les notes saisies sous code ont été rattachées aux élèves à partir de la table de correspondance générée le ${fmtDT(e.placement?.at)}. Aucune note n’a été modifiée après la levée d’anonymat sans mention au journal d’audit.`;
   doc.splitTextToSize(pt(txt), pw(doc) - 24).forEach(l => { doc.text(l, 12, y); y += 5; });
-  signatures(doc, y + 8, ['Le Secrétariat des évaluations', 'Le Préfet adjoint', 'Le Coordonnateur']);
+  signatures(doc, y + 8, ['Le Secrétariat des évaluations', 'Le Préfet adjoint', coordSig()]);
 }
 /* 10. Fiche de suivi d'un élève */
 function addFicheEleve(doc, sid) {
@@ -1026,6 +1032,7 @@ function bcSvg(code, opt = {}) {
   try {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     window.JsBarcode(svg, code, { format: 'CODE128C', width: opt.w || 1.6, height: opt.h || 46, displayValue: opt.text !== false, text: fmtCode(code), font: 'monospace', fontSize: opt.fs || 13, margin: opt.m ?? 8, background: '#ffffff', lineColor: '#000000' });
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Code-barres ' + fmtCode(code));
     return svg.outerHTML;
   } catch (e) { return `<span class="mono">${fmtCode(code)}</span>`; }
 }
@@ -1036,7 +1043,8 @@ function barChartSvg(data, { max = null, ref = null, h = 180, fmt = v => fmtNote
   const n = data.length; const W = Math.max(320, n * 54 + 40); const top = 18, bottom = 26, left = 32; const ch = h - top - bottom;
   const M = max || Math.max(1, ...data.map(d => d.v || 0));
   const step = (W - left - 8) / n; const bw = Math.min(30, step * 0.62);
-  let s = `<svg viewBox="0 0 ${W} ${h}" role="img" style="width:100%;min-width:${Math.min(W, n * 42 + 40)}px;height:auto;max-height:${h + 40}px" preserveAspectRatio="xMinYMin meet">`;
+  const label = 'Graphique en barres : ' + data.map(d => `${d.l} ${d.v === null || d.v === undefined ? 'sans donnée' : fmt(d.v) + unit}`).join(', ');
+  let s = `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(label)}" style="width:100%;min-width:${Math.min(W, n * 42 + 40)}px;height:auto;max-height:${h + 40}px" preserveAspectRatio="xMinYMin meet">`;
   for (let k = 0; k <= 4; k++) { const y = top + ch - ch * k / 4; s += `<line class="grid-l" x1="${left}" x2="${W - 4}" y1="${y}" y2="${y}"/><text x="${left - 6}" y="${y + 3.5}" text-anchor="end">${String(Math.round(M * k / 4 * 10) / 10).replace('.', ',')}</text>`; }
   data.forEach((d, i) => { const v = d.v || 0; const bh = Math.max(0, ch * v / M); const x = left + i * step + (step - bw) / 2; const y = top + ch - bh;
     const r = Math.min(4, bw / 2, bh);
@@ -1110,6 +1118,7 @@ function route() {
 function render() {
   if (starAnim) { cancelAnimationFrame(starAnim); starAnim = null; }
   const app = $('#app');
+  setTitle();
   if (S.ui.view === 'accueil') { app.innerHTML = renderHome(); bindHome(); return; }
   if (!$('.shell', app)) { app.innerHTML = renderShellHTML(); }
   renderSide(); renderTop();
@@ -1160,10 +1169,10 @@ function renderHome() {
         ${init}
         <div class="row">${S.mode === 'demo' ? `<button class="btn" data-act="leave-demo">${ic('x')}Quitter la démonstration</button>` : `<button class="btn" data-act="demo">${ic('star')}Explorer avec des données fictives</button><button class="btn ghost" data-act="logout">${ic('lock')}Se déconnecter</button>`}</div>
       </div></div>
-    </div></div>`;
+    </div><p class="gate-foot tiny muted">${legalLinks()}<br>${esc(st.coordo)}, ${esc(st.coordoTitre)} · ${APP.name} v${APP.version} · ${brandLine()}</p></div>`;
 }
 function bindHome() {
-  $$('.pref').forEach(b => b.onclick = () => { S.ui.level = b.dataset.level; lsSet('level', S.ui.level); go('tableau'); if (location.hash === '#tableau') route(); });
+  $$('.pref').forEach(b => b.onclick = () => { S.ui.level = b.dataset.level; prefSet('level', S.ui.level); go('tableau'); if (location.hash === '#tableau') route(); });
   $$('[data-act]').forEach(b => b.onclick = async () => {
     const a = b.dataset.act;
     if (a === 'logout') return logout();
@@ -1205,7 +1214,7 @@ function renderSide() {
   const cnt = { saisie: evs.filter(e => ['composee', 'saisie'].includes(e.status)).length, resultats: evs.filter(e => ['composee', 'saisie'].includes(e.status) && progressOf(e).missing === 0 && !e.anon?.lifted).length, epreuves: evs.filter(e => e.status === 'planifiee' && e.date >= todayISO()).length };
   side.innerHTML = `<div class="brand" data-home title="Retour à l’accueil">${logoHTML()}<div><b>ASTRA LUZ 2.0</b><span>${esc(scopeLabel())}</span></div></div>
     <nav aria-label="Navigation principale">${NAV.filter(g => g.items.some(([id]) => viewAllowed(id))).map(g => `<div class="grp">${g.grp}</div>${g.items.filter(([id]) => viewAllowed(id)).map(([id, l, i]) => `<a href="#${id}" class="${S.ui.view === id ? 'on' : ''}">${ic(i)}<span>${l}</span>${cnt[id] ? `<span class="cnt">${cnt[id]}</span>` : ''}</a>`).join('')}`).join('')}</nav>
-    <div class="foot">${esc(S.settings.sigle)} · ${esc(S.settings.annee)}<br>${APP.name} · v${APP.version}</div>`;
+    <div class="foot">${esc(S.settings.sigle)} · ${esc(S.settings.annee)}<br>${APP.name} · v${APP.version}<br>${brandLine()}<div class="foot-links">${legalLinks()}</div></div>`;
   $('[data-home]', side).onclick = () => go('accueil');
 }
 function renderTop() {
@@ -1220,8 +1229,8 @@ function renderTop() {
     <span class="spacer"></span>
     <span class="pill ${['shared', 'cloud'].includes(S.mode) ? 'ok' : S.mode === 'demo' ? 'gold' : 'info'}" title="Stockage des données">${esc(modeLabel())}</span>
     <button class="btn sm ${isAdmin() ? 'gold' : ''}" data-user title="Mon compte : ${esc(a.name || '')} · ${esc(ROLES[a.role] || '')}">${ic(isDemo() ? 'star' : 'user')}${esc(who)}${isDemo() || (ROLES[a.role] || '') === who ? '' : ' · ' + esc((ROLES[a.role] || '').replace('Secrétariat des évaluations', 'Secrétariat'))}</button>`;
-  $$('[data-lv]', top).forEach(b => b.onclick = () => { S.ui.level = b.dataset.lv; lsSet('level', S.ui.level); render(); });
-  $('#sit-sel', top).onchange = ev => { S.ui.sit = +ev.target.value; lsSet('sit', S.ui.sit); render(); };
+  $$('[data-lv]', top).forEach(b => b.onclick = () => { S.ui.level = b.dataset.lv; prefSet('level', S.ui.level); render(); });
+  $('#sit-sel', top).onchange = ev => { S.ui.sit = +ev.target.value; prefSet('sit', S.ui.sit); render(); };
   $('[data-menu]', top).onclick = () => { const sd = $('#side'); sd.classList.add('open'); const sc = document.createElement('div'); sc.className = 'scrim'; sc.onclick = () => { sd.classList.remove('open'); sc.remove(); }; document.body.appendChild(sc); };
   $('[data-user]', top).onclick = accountMenu;
   bindSearch($('#q', top), $('#q-res', top));
@@ -1317,7 +1326,7 @@ function coordCards() {
   return `<div class="grid g3">${LEVELS.map(l => { const evs = evalsOf(l.id).filter(e => e.sit === curSit()); let t = 0, d = 0; evs.forEach(e => { const p = progressOf(e); t += p.total; d += p.done; }); const pct = t ? Math.round(d * 100 / t) : 0;
     return `<div class="panel"><header><h3>${l.pref}</h3><button class="btn sm" data-lvjump="${l.id}">Ouvrir</button></header><div class="stack small"><div class="row between"><span>Épreuves de la situation ${curSit()}</span><b>${evs.length}</b></div><div class="row between"><span>Codes générés</span><b>${evs.filter(e => e.placement).length}</b></div><div class="row between"><span>Copies notées</span><b>${d} / ${t}</b></div>${progressBar(pct, pct === 100 ? 'ok' : '')}<div class="row between"><span>Anonymats levés</span><b>${evs.filter(e => e.anon?.lifted).length}</b></div></div></div>`; }).join('')}</div>`;
 }
-document.addEventListener('click', ev => { const b = ev.target.closest('[data-lvjump]'); if (b) { S.ui.level = b.dataset.lvjump; lsSet('level', S.ui.level); render(); } });
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-lvjump]'); if (b) { S.ui.level = b.dataset.lvjump; prefSet('level', S.ui.level); render(); } });
 function matrixHTML(lv, T, Sit) {
   const cls = classesOf(lv); if (!cls.length) return `<p class="muted">Aucune classe en ${levelById(lv).nom}.</p>`;
   const subs = S.subjects.filter(s => cls.some(c => c.subjects.some(x => x.m === s.code)));
@@ -1679,7 +1688,7 @@ function scopeEvals(filterFn) { const lv = levelsInScope(); return sortEvals(Obj
 /* ---------- Préparation et codes-barres ---------- */
 V.epreuves = el => {
   const sit = curSit(); const list = scopeEvals(e => e.sit === sit);
-  if (!list.length) { el.innerHTML = pageHead('Préparation et codes-barres') + `<div class="panel empty"><h3>Aucune épreuve pour la situation ${sit}</h3><p>Planifiez d’abord les évaluations.</p><button class="btn primary" onclick="go('planning')">${ic('cal')}Aller au planning</button></div>`; return; }
+  if (!list.length) { el.innerHTML = pageHead('Préparation et codes-barres') + `<div class="panel empty"><h3>Aucune épreuve pour la situation ${sit}</h3><p>Planifiez d’abord les évaluations.</p><button class="btn primary" data-go="planning">${ic('cal')}Aller au planning</button></div>`; return; }
   let e = S.evals[S.ui.sel.eval]; if (!e || !list.includes(e)) e = list.find(x => !x.placement) || list[0]; S.ui.sel.eval = e.id;
   const cand = candidatesOf(e); const busyRooms = new Set(Object.values(S.evals).filter(o => o.id !== e.id && o.placement && overlap(o, e)).flatMap(o => o.placement.rooms.map(r => r.id)));
   const chosen = new Set(e.placement ? e.placement.rooms.map(r => r.id) : S.rooms.filter(r => !busyRooms.has(r.id)).map(r => r.id));
@@ -1693,7 +1702,7 @@ V.epreuves = el => {
         <div class="fgrid" style="margin-top:10px"><label class="f">Mode de placement<select class="in" id="pm" ${locked ? 'disabled' : ''}>${optList(Object.entries(PLACE_MODES), e.placement?.mode || 'brassage')}</select></label><label class="check" style="align-self:end"><input type="checkbox" id="peq" ${locked ? 'disabled' : ''}> Équilibrer les salles</label></div>
         <p class="small" id="capinfo"></p>
         <div class="row"><button class="btn primary" data-act="place" ${locked ? 'disabled' : ''}>${ic('shuffle')}${e.placement ? 'Regénérer' : 'Générer'} la répartition et les codes</button></div>
-        ${locked ? '<p class="small muted">Des notes sont enregistrées : la répartition est figée pour préserver la correspondance des codes.</p>' : ''}` : `<div class="empty small">Aucune salle enregistrée.<button class="btn" onclick="go('salles')">${ic('door')}Créer les salles</button></div>`}
+        ${locked ? '<p class="small muted">Des notes sont enregistrées : la répartition est figée pour préserver la correspondance des codes.</p>' : ''}` : `<div class="empty small">Aucune salle enregistrée.<button class="btn" data-go="salles">${ic('door')}Créer les salles</button></div>`}
       </div>
       <div class="panel"><header><h3>2. Salles et surveillants</h3>${e.placement ? `<button class="btn sm" data-act="surv">${ic('users')}Désigner automatiquement</button>` : ''}</header>
         ${e.placement ? `<div class="tw"><table class="t"><thead><tr><th>Salle</th><th>Tables</th><th class="r">Élèves</th><th>Surveillants</th></tr></thead><tbody>${e.placement.rooms.map((r, i) => `<tr><td><b>${esc(r.nom)}</b></td><td class="mono small">${pad(r.from, 3)}–${pad(r.to, 3)}</td><td class="r num">${r.to - r.from + 1}</td><td><div class="row" style="flex-wrap:nowrap">${[0, 1].map(k => `<select class="in sv" data-r="${i}" data-k="${k}" style="min-width:130px">${teacherOpts(r.surv?.[k])}</select>`).join('')}</div></td></tr>`).join('')}</tbody></table></div><p class="tiny muted">La désignation automatique écarte les enseignants de la matière évaluée et ceux qui surveillent déjà sur le même créneau.</p>` : '<div class="empty small">Générez d’abord la répartition.</div>'}
@@ -2371,7 +2380,7 @@ function gateHero(sub) {
     <div class="ttl"><div class="eyebrow">Secrétariat des évaluations · second cycle · année scolaire ${esc(st.annee)}</div><h1>AI721 <em>ASTRA LUZ</em> 2.0</h1><p>${sub}</p></div>
   </div></section>`;
 }
-const gateFoot = () => `<p class="gate-foot tiny muted">${APP.name} · version ${APP.version} · ${esc(S.settings.sigle)} · coordination du second cycle : ${esc(S.settings.coordo)}</p>`;
+const gateFoot = () => `<p class="gate-foot tiny muted">${legalLinks()}<br>${esc(S.settings.coordo)}, ${esc(S.settings.coordoTitre)} · ${APP.name} v${APP.version} · ${esc(S.settings.sigle)}<br>${brandLine()}</p>`;
 function renderGate(msg) {
   const cloud = S.mode === 'cloud';
   $('#app').innerHTML = `<div class="home gate">${gateHero('Les interfaces des préfectures sont réservées aux comptes attribués par le super administrateur. La démonstration reste ouverte à tous, avec des données fictives.')}
@@ -2393,7 +2402,7 @@ function renderGate(msg) {
         <div class="gate-locks">${LEVELS.map(l => `<button type="button" class="gate-lock" data-lk="${l.id}">${ic('lock')}<span><b>${l.pref}</b><small>${esc(classesOfDefault(l.id))}</small></span></button>`).join('')}<button type="button" class="gate-lock" data-lk="all">${ic('lock')}<span><b>Coordination du second cycle</b><small>Super administrateur</small></span></button></div>
       </div>
     </div>${gateFoot()}</div>`;
-  drawSky();
+  drawSky(); setTitle();
   const err = m => { $('#lg-err').textContent = m || ''; };
   $('#lg-eye').onclick = () => { const i = $('#lg-pw'); i.type = i.type === 'password' ? 'text' : 'password'; };
   $$('[data-lk]').forEach(b => b.onclick = () => { err(b.dataset.lk === 'all' ? 'Connectez-vous avec le compte du super administrateur.' : `Connectez-vous avec le compte du préfet adjoint de ${levelById(b.dataset.lk).nom}.`); $('#lg-id').focus(); });
@@ -2475,7 +2484,7 @@ async function openRealData() {
   if (!isAdmin()) { if (!lv.includes(S.ui.level)) S.ui.level = lv[0]; }
   else if (S.ui.level && S.ui.level !== 'all' && !levelById(S.ui.level)) S.ui.level = null;
   if (!S.ui.sit) S.ui.sit = S.settings.sitCourante || 1;
-  if (isAdmin() && S.migrated && canWrite()) { await saveSettings(); audit('Mise à jour 2.1', `Coordonnateur du second cycle : ${S.settings.coordo}`); S.migrated = false; }
+  if (isAdmin() && S.migrated && canWrite()) { await saveSettings(); audit('Mise à jour 2.2', `${S.settings.coordoTitre} : ${S.settings.coordo}`); S.migrated = false; }
   if (S.mode !== 'cloud') { await accLoad(); const st = AUTH.accounts.find(x => x.id === a.id); if (st) { st.lastLogin = Date.now(); accSave().catch(() => { }); } }
   audit('Connexion', `${a.name || a.login} (${ROLES[a.role] || a.role})`);
   const h = (location.hash || '').replace('#', '');
@@ -2825,7 +2834,7 @@ function addSynthese(doc, data, o = {}) {
     const nl = doc.splitTextToSize(pt(note), pw(doc) - 24); if (y2 + nl.length * 3.4 > ph(doc) - 50) { doc.addPage(); runningHeader(doc, `Synthèse ${L.nom}`); y2 = 22; } doc.text(nl, 12, y2); y2 += nl.length * 3.4 + 4; doc.setTextColor(...C_INK);
     const chartCls = d.classes.filter(x => x.mg.n);
     if (chartCls.length && y2 < ph(doc) - 95) y2 = pdfBarChart(doc, 12, y2 + 2, pw(doc) - 24, 46, chartCls.map(x => ({ l: x.cls.nom, v: r2(x.mg.rate) })), 'Taux de réussite des classes (%)', 100, d.pb) + 4;
-    signatures(doc, y2 + 4, ['Le Préfet adjoint', 'Le Coordonnateur du second cycle']);
+    signatures(doc, y2 + 4, ['Le Préfet adjoint', coordSig()]);
 
     /* Matrice paysage */
     newSection(doc, 'l');
@@ -2871,7 +2880,7 @@ function addSynthese(doc, data, o = {}) {
           didParseCell: c => { if (c.section === 'body' && c.column.index === 4 && x.ranked[c.row.index]?.mg < d.seuil) c.cell.styles.textColor = RED; } }, `Classement ${x.cls.nom}`);
         yc = doc.lastAutoTable.finalY + 4;
       }
-      signatures(doc, yc + 4, ['Le Professeur principal', 'Le Préfet adjoint', 'Le Coordonnateur']);
+      signatures(doc, yc + 4, ['Le Professeur principal', 'Le Préfet adjoint', coordSig()]);
     }
   }
 }
@@ -2907,12 +2916,77 @@ function exportSynthXlsx(data) {
 }
 
 /* =====================================================================
+   Pages d'information (confidentialité, conditions), bandeau de
+   consentement au stockage facultatif, titres de page, liens délégués
+   ===================================================================== */
+const LEGAL_PAGES = { confidentialite: 'Politique de confidentialité', conditions: 'Conditions générales d’utilisation' };
+/* Seul stockage facultatif : la dernière préfecture et la dernière situation consultées */
+const PREF_KEYS = ['level', 'sit'];
+const consentState = () => lsGet('consent', null);
+function prefSet(k, v) {
+  if (consentState()?.prefs) lsSet(k, v);
+  else { try { localStorage.removeItem('astraluz:' + k); } catch (e) { } }
+}
+function setConsent(prefs) {
+  lsSet('consent', { v: 1, prefs: !!prefs, at: new Date().toISOString() });
+  if (!prefs) PREF_KEYS.forEach(k => { try { localStorage.removeItem('astraluz:' + k); } catch (e) { } });
+  else { if (S.ui.level) lsSet('level', S.ui.level); if (S.ui.sit) lsSet('sit', S.ui.sit); }
+  $('.consent')?.remove(); document.documentElement.classList.remove('has-consent');
+}
+function showConsentBanner() {
+  if (consentState() || $('.consent')) return;
+  const b = document.createElement('section'); b.className = 'consent'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Cookies et stockage');
+  b.innerHTML = `<div class="consent-in"><p><b>Cookies et stockage.</b> Cette application ne dépose aucun cookie et n’utilise ni publicité ni mesure d’audience. Elle garde dans votre navigateur ce qui est nécessaire à son fonctionnement (session, base locale, sécurité). Avec votre accord, elle retient aussi la dernière préfecture et la dernière situation consultées. <a href="confidentialite.html#cookies" data-legal="confidentialite">En savoir plus</a></p>
+    <div class="row"><button class="btn sm" data-cs="0">Refuser le facultatif</button><button class="btn sm primary" data-cs="1">Accepter</button></div></div>`;
+  document.body.appendChild(b);
+  /* Réserve la hauteur du bandeau sous la page : les liens du bas restent accessibles */
+  const pad = () => { if (document.body.contains(b)) { document.documentElement.style.setProperty('--consent-h', (b.offsetHeight + 12) + 'px'); document.documentElement.classList.add('has-consent'); } };
+  pad(); window.addEventListener('resize', pad);
+  $$('[data-cs]', b).forEach(x => x.onclick = () => { setConsent(x.dataset.cs === '1'); toast(x.dataset.cs === '1' ? 'Préférences mémorisées sur ce poste.' : 'Seul le stockage nécessaire est utilisé.', 'ok'); });
+}
+function consentDialog() {
+  const c = consentState();
+  openModal({ title: 'Cookies et stockage', body: `<p class="small">Aucun cookie, aucune publicité, aucune mesure d’audience.</p>
+    <div class="copy-card" style="grid-template-columns:1fr"><div><span>Nécessaire (toujours actif)</span><b style="font-family:inherit;font-size:13.5px;font-weight:500">Session de l’onglet, base locale et démonstration, compteur d’essais de connexion, configuration de la base en ligne, choix fait dans ce bandeau ; en base en ligne, jeton de connexion Firebase.</b></div></div>
+    <label class="check"><input type="checkbox" id="cs-prefs" ${c?.prefs ? 'checked' : ''}> Mémoriser la dernière préfecture et la dernière situation consultées (facultatif)</label>
+    <p class="tiny muted">${c ? `Choix enregistré le ${esc(fmtDT(Date.parse(c.at)))}.` : 'Aucun choix enregistré.'} Détail dans la <a href="confidentialite.html#cookies" data-legal="confidentialite">politique de confidentialité</a>.</p>`,
+    actions: [{ label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: (close, m) => { setConsent($('#cs-prefs', m).checked); close(); toast('Choix enregistré.', 'ok'); } }] });
+}
+/* Sur le site hébergé, les pages légales sont de vraies pages ; ailleurs (claude.ai, hors ligne), elles s'ouvrent dans une fenêtre */
+const legalAsPages = () => !!window.ASTRA_WEB && /^https?:$/.test(location.protocol);
+function openLegal(key, anchor) {
+  if (legalAsPages()) { window.open(key + '.html' + (anchor ? '#' + anchor : ''), '_blank', 'noopener'); return; }
+  const html = (typeof LEGAL !== 'undefined' && LEGAL[key]) || '<p>Page indisponible dans cette version.</p>';
+  const md = openModal({ title: LEGAL_PAGES[key] || 'Information', wide: true, body: `<div class="legal-body">${html}</div>`, actions: [{ label: 'Fermer' }] });
+  if (anchor) setTimeout(() => md.el.querySelector('#' + anchor)?.scrollIntoView({ block: 'start' }), 60);
+}
+const legalLinks = () => `<a href="confidentialite.html" data-legal="confidentialite">Confidentialité</a> · <a href="conditions.html" data-legal="conditions">Conditions d’utilisation</a> · <a href="#" data-consent>Cookies et stockage</a>`;
+const brandLine = () => `Une application de AI721 : <i>Per ardua, ad astra.</i>`;
+document.addEventListener('click', ev => {
+  const g = ev.target.closest('[data-go]'); if (g) { ev.preventDefault(); go(g.dataset.go); return; }
+  const c = ev.target.closest('[data-consent]'); if (c) { ev.preventDefault(); consentDialog(); return; }
+  const l = ev.target.closest('a[data-legal]');
+  if (l && !legalAsPages()) { ev.preventDefault(); const a = (l.getAttribute('href') || '').split('#')[1]; openLegal(l.dataset.legal, a); }
+  else if (l) { ev.preventDefault(); openLegal(l.dataset.legal, (l.getAttribute('href') || '').split('#')[1]); }
+});
+
+/* Titre de l'onglet selon l'écran */
+function setTitle() {
+  const base = 'AI721 ASTRA LUZ 2.0';
+  if (!AUTH.acct && !isDemo()) { document.title = `Connexion · ${base}`; return; }
+  const item = NAV.flatMap(g => g.items).find(i => i[0] === S.ui.view);
+  const where = S.ui.view === 'accueil' ? 'Accueil' : (item ? item[1] : 'Tableau de bord');
+  document.title = `${where}${S.ui.view !== 'accueil' && scopeLabel() ? ' · ' + scopeLabel() : ''} · ${base}`;
+}
+
+/* =====================================================================
    Démarrage : choix du stockage, page d'accès, synchronisation
    ===================================================================== */
 const withTimeout = (p, ms) => Promise.race([p, sleep(ms).then(() => null)]);
 function onHash() { if (!boot.hash) { boot.hash = true; window.addEventListener('hashchange', route); } }
 async function boot() {
   S.ui.sit = lsGet('sit', null);
+  setTimeout(showConsentBanner, 700);
   $('#app').innerHTML = `<div class="home"><section class="hero" style="padding-bottom:60px"><div class="in-hero"><div class="ttl"><div class="eyebrow">Secrétariat des évaluations</div><h1>AI721 <em>ASTRA LUZ</em> 2.0</h1><p>Ouverture de la base de données…</p></div></div></section></div>`;
   let db = null;
   if (window.claude && typeof window.claude.use === 'function') {

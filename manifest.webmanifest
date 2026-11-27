@@ -1,7 +1,7 @@
 {
  "name": "AI721 ASTRA LUZ 2.0 · Secrétariat des évaluations",
  "short_name": "ASTRA LUZ",
- "description": "Suivi des évaluations du second cycle avec anonymat par code-barres",
+ "description": "Suivi des évaluations du second cycle avec anonymat par code-barres. Une application de AI721 : Per ardua, ad astra.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",

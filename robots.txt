@@ -1,2 +1,6 @@
+# AI721_ASTRA_LUZ_2.0 : pages publiques indexables, aucune donnée derrière la page de connexion
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /config.js
+Disallow: /firestore.rules
+Sitemap: https://andje30.github.io/ai721-exam-management/sitemap.xml
