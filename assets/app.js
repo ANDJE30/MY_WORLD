@@ -1,9 +1,9 @@
-const LEGAL = {"conditions": "<p class=\"lead\">Ces conditions s’appliquent à toute personne qui ouvre AI721_ASTRA_LUZ_2.0, avec ou sans compte. Se connecter vaut acceptation. Version du 27 novembre 2026.</p>\n\n<h2 id=\"objet\">1. Objet</h2>\n<p>AI721_ASTRA_LUZ_2.0 organise les évaluations du second cycle du Collège François-Xavier Vogt : planning des six situations, répartition des élèves en salles, anonymat des copies par code-barres, saisie des notes, levée d’anonymat, relevés, statistiques et synthèse des notes par classe.</p>\n\n<h2 id=\"acteurs\">2. Éditeur et exploitant</h2>\n<p>L’application est éditée par AI721 (« Per ardua, ad astra »). Le Collège François-Xavier Vogt l’exploite sous l’autorité d’ABBÉ NKODO MANGA, Principal et Préfet du second cycle, qui en est le super administrateur ou désigne la personne qui l’est.</p>\n\n<h2 id=\"acces\">3. Accès</h2>\n<ul>\n<li>Les interfaces des préfectures de Seconde, de Première et de Terminale et la vue de coordination exigent un compte nominatif.</li>\n<li>Seul le super administrateur crée les comptes et remet les fiches d’accès ; il n’existe pas de création de compte en libre-service.</li>\n<li>Chaque compte n’ouvre que les préfectures qui lui sont attribuées.</li>\n<li>La démonstration est libre d’accès et ne contient que des données fictives ; toute ressemblance avec une personne réelle serait fortuite.</li>\n</ul>\n\n<h2 id=\"engagements\">4. Engagements de l’utilisateur</h2>\n<ul>\n<li>Garder secret son mot de passe, le remplacer à la première connexion et ne jamais le prêter.</li>\n<li>Se déconnecter en quittant un poste partagé.</li>\n<li>N’utiliser les données des élèves que pour les évaluations du collège ; ne pas les copier ailleurs ni les diffuser.</li>\n<li>Respecter l’anonymat : la table de correspondance reste sous pli scellé jusqu’à la levée, et seule une personne habilitée lève l’anonymat.</li>\n<li>Saisir les notes avec soin et vérifier les éditions avant signature.</li>\n<li>Signaler sans délai au super administrateur une perte de fiche d’accès, un comportement anormal ou une donnée erronée.</li>\n</ul>\n<p>Toute tentative de contourner les droits d’accès est consignée au journal d’audit et peut entraîner la désactivation du compte.</p>\n\n<h2 id=\"disponibilite\">5. Disponibilité</h2>\n<p>Le site est publié sur des services d’hébergement gratuits (GitHub Pages et, si le collège l’active, Google Firebase). Le service peut s’interrompre pour maintenance ou pour une cause extérieure. L’application installée continue de fonctionner hors connexion ; le secrétariat télécharge une sauvegarde après chaque séance de saisie.</p>\n\n<h2 id=\"responsabilite\">6. Responsabilités</h2>\n<p>Les notes, absences et corrections sont enregistrées sous la responsabilité de l’agent connecté, dont le nom figure au journal. Les relevés, procès-verbaux et synthèses ne deviennent officiels qu’après visa des responsables désignés sur chaque document.</p>\n\n<h2 id=\"propriete\">7. Propriété intellectuelle</h2>\n<p>Le code de l’application appartient à AI721. Le logo du collège appartient au Collège François-Xavier Vogt. L’application utilise des bibliothèques libres, chacune sous sa licence : jsPDF et jsPDF-AutoTable (MIT), JsBarcode (MIT), SheetJS Community Edition (Apache 2.0), SDK JavaScript de Firebase (Apache 2.0), polices Public Sans, Bricolage Grotesque et JetBrains Mono (SIL Open Font License 1.1).</p>\n\n<h2 id=\"donnees\">8. Données personnelles</h2>\n<p>Le traitement des données des élèves, des enseignants et des comptes est décrit dans la <a href=\"confidentialite.html\" data-legal=\"confidentialite\">politique de confidentialité</a>.</p>\n\n<h2 id=\"evolution\">9. Évolution des conditions</h2>\n<p>Ces conditions peuvent changer avec les versions de l’application. La version en vigueur est celle publiée sur cette page, datée en tête.</p>\n\n<h2 id=\"droit\">10. Droit applicable</h2>\n<p>Ces conditions relèvent du droit camerounais. Une difficulté d’utilisation se règle d’abord avec le super administrateur, puis auprès de la direction du collège.</p>\n", "confidentialite": "<p class=\"lead\">AI721_ASTRA_LUZ_2.0 sert au secrétariat des évaluations du second cycle du Collège François-Xavier Vogt de Yaoundé. Cette page dit quelles données l’application traite, où elles sont conservées, qui les voit et comment exercer ses droits. Version du 27 novembre 2026.</p>\n\n<h2 id=\"responsable\">1. Responsable du traitement</h2>\n<p>Le Collège François-Xavier Vogt, établissement du Secrétariat à l’Éducation de l’Archidiocèse de Yaoundé, décide de l’usage des données. Son interlocuteur pour l’application est ABBÉ NKODO MANGA, Principal et Préfet du second cycle. L’application est éditée par AI721 ; l’éditeur ne reçoit aucune donnée du collège.</p>\n\n<h2 id=\"donnees\">2. Données traitées</h2>\n<ul>\n<li>Élèves : matricule, nom, prénoms, sexe, date de naissance, classe, statut, notes, absences aux épreuves, rang et appréciation.</li>\n<li>Enseignants : civilité, nom, prénoms, téléphone, matières enseignées.</li>\n<li>Comptes : nom du titulaire, identifiant ou adresse e-mail, rôle, préfectures accessibles, empreinte du mot de passe, dates de connexion.</li>\n<li>Journal d’audit : date, auteur, nature et détail de chaque action sensible.</li>\n</ul>\n<p>La démonstration n’utilise que des données inventées. Le site ne contient ni publicité, ni outil de mesure d’audience, ni réseau social intégré.</p>\n\n<h2 id=\"finalites\">3. Pourquoi ces données</h2>\n<p>Organiser les épreuves des six situations de l’année, anonymiser les copies par code-barres, saisir les notes, lever l’anonymat, éditer relevés, statistiques et synthèses par classe, et protéger l’accès à ces informations. Ces traitements relèvent de la mission d’enseignement et d’évaluation du collège.</p>\n<p>Ils se font dans le cadre de la loi n° 2024/017 du 23 décembre 2024 portant protection des données à caractère personnel au Cameroun, entrée en vigueur le 23 juin 2026.</p>\n\n<h2 id=\"stockage\">4. Où les données sont conservées</h2>\n<ul>\n<li>Base locale : dans le navigateur du poste utilisé (stockage IndexedDB). Rien ne part vers un serveur.</li>\n<li>Base en ligne, si le collège l’active : Google Firebase (Cloud Firestore et Firebase Authentication), dans le projet du collège, à l’emplacement choisi lors de sa création.</li>\n<li>Version claude.ai : base partagée de l’application, ouverte aux seules personnes invitées par son propriétaire.</li>\n</ul>\n<p>Le site lui-même est servi par GitHub Pages (GitHub, Inc.). GitHub transmet les fichiers de l’application et ne reçoit aucune donnée d’élève ; comme tout hébergeur, il peut enregistrer l’adresse IP des visiteurs pour la sécurité de son service.</p>\n\n<h2 id=\"destinataires\">5. Qui voit quoi</h2>\n<p>Le super administrateur voit les trois préfectures. Chaque préfet adjoint, agent du secrétariat ou lecteur ne voit que la préfecture attribuée à son compte. Pendant la saisie, aucun nom n’est affiché : les noms reviennent à la levée d’anonymat, faite par un compte habilité. Aucune donnée n’est vendue ni cédée à des tiers.</p>\n\n<h2 id=\"conservation\">6. Durée de conservation</h2>\n<p>Épreuves et notes restent dans l’application pendant l’année scolaire. La fonction « Préparer une nouvelle année » les efface en gardant classes, matières, enseignants et salles. Les sauvegardes téléchargées sont archivées par le collège selon ses propres règles. Le compte d’un agent qui quitte ses fonctions est désactivé ; ses actions restent au journal.</p>\n\n<h2 id=\"securite\">7. Sécurité</h2>\n<ul>\n<li>Accès par compte nominatif ; sans compte, seule la démonstration s’ouvre.</li>\n<li>Mots de passe conservés sous forme d’empreinte PBKDF2-SHA-256, jamais en clair ; en base en ligne, gérés par Firebase Authentication.</li>\n<li>Session verrouillée après 30 minutes d’inactivité ; connexion bloquée après cinq erreurs ; mot de passe redemandé avant une levée d’anonymat, une restauration ou un effacement.</li>\n<li>Échanges chiffrés (HTTPS) et politique de sécurité du contenu qui interdit le chargement de scripts extérieurs.</li>\n<li>Règles de sécurité de la base en ligne : un compte ne lit ni n’écrit hors de sa préfecture.</li>\n</ul>\n\n<h2 id=\"cookies\">8. Cookies et stockage dans le navigateur</h2>\n<p>L’application ne dépose aucun cookie. Elle garde dans le navigateur ce qui est nécessaire à son fonctionnement :</p>\n<ul>\n<li>la session de l’onglet ouvert, effacée à la fermeture de l’onglet ou à la déconnexion ;</li>\n<li>les données de la base locale et celles de la démonstration ;</li>\n<li>le compteur d’essais de connexion manqués, la configuration de la base en ligne et le choix fait dans le bandeau d’information ;</li>\n<li>en base en ligne, le jeton de connexion de Firebase Authentication.</li>\n</ul>\n<p>Un seul stockage est facultatif : la mémorisation de la dernière préfecture et de la dernière situation consultées. Il n’est utilisé qu’avec votre accord, donné dans le bandeau d’information et modifiable à tout moment par le lien « Cookies et stockage » en bas de l’application.</p>\n\n<h2 id=\"droits\">9. Vos droits</h2>\n<p>Élèves, parents ou tuteurs des élèves mineurs, enseignants et agents peuvent demander l’accès aux données qui les concernent et la rectification d’une donnée inexacte. La demande s’adresse par écrit au Principal et Préfet du second cycle, au Collège François-Xavier Vogt. Une réclamation peut aussi être portée devant l’Autorité de protection des données à caractère personnel créée par la loi du 23 décembre 2024.</p>\n\n<h2 id=\"modifications\">10. Modifications</h2>\n<p>Cette politique suit les versions de l’application. Toute modification est datée en tête de page.</p>\n"};
+const LEGAL = {"conditions": "<p class=\"lead\">Ces conditions s’appliquent à toute personne qui ouvre AI721_ASTRA_LUZ_2.0, avec ou sans compte. Se connecter vaut acceptation. Version du 28 novembre 2026.</p>\n\n<h2 id=\"objet\">1. Objet</h2>\n<p>AI721_ASTRA_LUZ_2.0 organise les évaluations du second cycle du Collège François-Xavier Vogt : planning des six situations, répartition des élèves en salles, anonymat des copies par code-barres, saisie des notes, levée d’anonymat, relevés, statistiques et synthèse des notes par classe.</p>\n\n<h2 id=\"acteurs\">2. Éditeur et exploitant</h2>\n<p>L’application est éditée par AI721 (« Per ardua, ad astra »). Le Collège François-Xavier Vogt l’exploite sous l’autorité d’ABBÉ NKODO MANGA, Principal et Préfet du second cycle, qui en est le super administrateur ou désigne la personne qui l’est.</p>\n\n<h2 id=\"acces\">3. Accès</h2>\n<ul>\n<li>Les interfaces des préfectures de Seconde, de Première et de Terminale et la vue de coordination exigent un compte nominatif.</li>\n<li>Seul le super administrateur crée les comptes et remet les fiches d’accès ; il n’existe pas de création de compte en libre-service.</li>\n<li>Chaque compte n’ouvre que les préfectures qui lui sont attribuées.</li>\n<li>La démonstration est libre d’accès et ne contient que des données fictives ; toute ressemblance avec une personne réelle serait fortuite.</li>\n</ul>\n\n<h2 id=\"engagements\">4. Engagements de l’utilisateur</h2>\n<ul>\n<li>Garder secret son mot de passe, le remplacer à la première connexion et ne jamais le prêter.</li>\n<li>Se déconnecter en quittant un poste partagé.</li>\n<li>N’utiliser les données des élèves que pour les évaluations du collège ; ne pas les copier ailleurs ni les diffuser.</li>\n<li>Respecter l’anonymat : la table de correspondance reste sous pli scellé jusqu’à la levée, et seule une personne habilitée lève l’anonymat.</li>\n<li>Saisir les notes avec soin et vérifier les éditions avant signature.</li>\n<li>Signaler sans délai au super administrateur une perte de fiche d’accès, un comportement anormal ou une donnée erronée.</li>\n</ul>\n<p>Toute tentative de contourner les droits d’accès est consignée au journal d’audit et peut entraîner la désactivation du compte.</p>\n\n<h2 id=\"disponibilite\">5. Disponibilité</h2>\n<p>Le site est publié sur des services d’hébergement gratuits (GitHub Pages et, si le collège l’active, Google Firebase). Le service peut s’interrompre pour maintenance ou pour une cause extérieure. L’application installée continue de fonctionner hors connexion ; le secrétariat télécharge une sauvegarde après chaque séance de saisie.</p>\n\n<h2 id=\"responsabilite\">6. Responsabilités</h2>\n<p>Les notes, absences et corrections sont enregistrées sous la responsabilité de l’agent connecté, dont le nom figure au journal. Les relevés, procès-verbaux et synthèses ne deviennent officiels qu’après visa des responsables désignés sur chaque document.</p>\n\n<h2 id=\"propriete\">7. Propriété intellectuelle</h2>\n<p>Le code de l’application appartient à AI721. Le logo du collège appartient au Collège François-Xavier Vogt. L’application utilise des bibliothèques libres, chacune sous sa licence : jsPDF et jsPDF-AutoTable (MIT), JsBarcode (MIT), fflate (MIT), SDK JavaScript de Firebase (Apache 2.0), polices Public Sans, Bricolage Grotesque et JetBrains Mono (SIL Open Font License 1.1).</p>\n\n<h2 id=\"donnees\">8. Données personnelles</h2>\n<p>Le traitement des données des élèves, des enseignants et des comptes est décrit dans la <a href=\"confidentialite.html\" data-legal=\"confidentialite\">politique de confidentialité</a>.</p>\n\n<h2 id=\"evolution\">9. Évolution des conditions</h2>\n<p>Ces conditions peuvent changer avec les versions de l’application. La version en vigueur est celle publiée sur cette page, datée en tête.</p>\n\n<h2 id=\"droit\">10. Droit applicable</h2>\n<p>Ces conditions relèvent du droit camerounais. Une difficulté d’utilisation se règle d’abord avec le super administrateur, puis auprès de la direction du collège.</p>\n", "confidentialite": "<p class=\"lead\">AI721_ASTRA_LUZ_2.0 sert au secrétariat des évaluations du second cycle du Collège François-Xavier Vogt de Yaoundé. Cette page dit quelles données l’application traite, où elles sont conservées, qui les voit et comment exercer ses droits. Version du 28 novembre 2026.</p>\n\n<h2 id=\"responsable\">1. Responsable du traitement</h2>\n<p>Le Collège François-Xavier Vogt, établissement du Secrétariat à l’Éducation de l’Archidiocèse de Yaoundé, décide de l’usage des données. Son interlocuteur pour l’application est ABBÉ NKODO MANGA, Principal et Préfet du second cycle. L’application est éditée par AI721 ; l’éditeur ne reçoit aucune donnée du collège.</p>\n\n<h2 id=\"donnees\">2. Données traitées</h2>\n<ul>\n<li>Élèves : matricule, nom, prénoms, sexe, date de naissance, classe, statut, notes, absences aux épreuves, rang et appréciation.</li>\n<li>Enseignants : civilité, nom, prénoms, téléphone, matières enseignées.</li>\n<li>Comptes : nom du titulaire, identifiant ou adresse e-mail, rôle, préfectures accessibles, empreinte du mot de passe, dates de connexion.</li>\n<li>Journal d’audit : date, auteur, nature et détail de chaque action sensible.</li>\n</ul>\n<p>La démonstration n’utilise que des données inventées. Le site ne contient ni publicité, ni réseau social intégré. La mesure d’audience, facultative et anonyme, est décrite au point 8.</p>\n\n<h2 id=\"finalites\">3. Pourquoi ces données</h2>\n<p>Organiser les épreuves des six situations de l’année, anonymiser les copies par code-barres, saisir les notes, lever l’anonymat, éditer relevés, statistiques et synthèses par classe, et protéger l’accès à ces informations. Ces traitements relèvent de la mission d’enseignement et d’évaluation du collège.</p>\n<p>Ils se font dans le cadre de la loi n° 2024/017 du 23 décembre 2024 portant protection des données à caractère personnel au Cameroun, entrée en vigueur le 23 juin 2026.</p>\n\n<h2 id=\"stockage\">4. Où les données sont conservées</h2>\n<ul>\n<li>Base locale : dans le navigateur du poste utilisé (stockage IndexedDB). Rien ne part vers un serveur.</li>\n<li>Base en ligne, si le collège l’active : Google Firebase (Cloud Firestore et Firebase Authentication), dans le projet du collège, à l’emplacement choisi lors de sa création.</li>\n<li>Version claude.ai : base partagée de l’application, ouverte aux seules personnes invitées par son propriétaire.</li>\n</ul>\n<p>Le site lui-même est servi par GitHub Pages (GitHub, Inc.). GitHub transmet les fichiers de l’application et ne reçoit aucune donnée d’élève ; comme tout hébergeur, il peut enregistrer l’adresse IP des visiteurs pour la sécurité de son service.</p>\n\n<h2 id=\"destinataires\">5. Qui voit quoi</h2>\n<p>Le super administrateur voit les trois préfectures. Chaque préfet adjoint, agent du secrétariat ou lecteur ne voit que la préfecture attribuée à son compte. Pendant la saisie, aucun nom n’est affiché : les noms reviennent à la levée d’anonymat, faite par un compte habilité. Aucune donnée n’est vendue ni cédée à des tiers.</p>\n\n<h2 id=\"conservation\">6. Durée de conservation</h2>\n<p>Épreuves et notes restent dans l’application pendant l’année scolaire. La fonction « Préparer une nouvelle année » les efface en gardant classes, matières, enseignants et salles. Les sauvegardes téléchargées sont archivées par le collège selon ses propres règles. Le compte d’un agent qui quitte ses fonctions est désactivé ; ses actions restent au journal.</p>\n\n<h2 id=\"securite\">7. Sécurité</h2>\n<ul>\n<li>Accès par compte nominatif ; sans compte, seule la démonstration s’ouvre.</li>\n<li>Mots de passe conservés sous forme d’empreinte PBKDF2-SHA-256, jamais en clair ; en base en ligne, gérés par Firebase Authentication.</li>\n<li>Session verrouillée après 30 minutes d’inactivité ; connexion bloquée après cinq erreurs ; mot de passe redemandé avant une levée d’anonymat, une restauration ou un effacement.</li>\n<li>Échanges chiffrés (HTTPS) et politique de sécurité du contenu qui interdit le chargement de scripts extérieurs.</li>\n<li>Règles de sécurité de la base en ligne : un compte ne lit ni n’écrit hors de sa préfecture.</li>\n</ul>\n\n<h2 id=\"cookies\">8. Cookies et stockage dans le navigateur</h2>\n<p>L’application ne dépose aucun cookie. Elle garde dans le navigateur ce qui est nécessaire à son fonctionnement :</p>\n<ul>\n<li>la session de l’onglet ouvert, effacée à la fermeture de l’onglet ou à la déconnexion ;</li>\n<li>les données de la base locale et celles de la démonstration ;</li>\n<li>le compteur d’essais de connexion manqués, la configuration de la base en ligne et le choix fait dans le bandeau d’information ;</li>\n<li>en base en ligne, le jeton de connexion de Firebase Authentication.</li>\n</ul>\n<p>Deux usages sont facultatifs et n’ont lieu qu’avec votre accord, donné dans le bandeau d’information et modifiable à tout moment par le lien « Cookies et stockage » en bas de l’application :</p>\n<ul>\n<li>la mémorisation de la dernière préfecture et de la dernière situation consultées ;</li>\n<li>la mesure d’audience anonyme : l’application additionne, jour par jour, le nombre de sessions et d’écrans consultés par préfecture et par rôle, dans la base du collège, sans nom ni identifiant de personne. Seul le super administrateur consulte ces chiffres.</li>\n</ul>\n<p>Si le collège active GoatCounter, un service de mesure d’audience sans cookie, le nom de l’écran consulté et le titre de la page lui sont aussi transmis, toujours avec votre accord ; aucune donnée d’élève ne quitte l’application.</p>\n\n<h2 id=\"droits\">9. Vos droits</h2>\n<p>Élèves, parents ou tuteurs des élèves mineurs, enseignants et agents peuvent demander l’accès aux données qui les concernent et la rectification d’une donnée inexacte. La demande s’adresse par écrit au Principal et Préfet du second cycle, au Collège François-Xavier Vogt. Une réclamation peut aussi être portée devant l’Autorité de protection des données à caractère personnel créée par la loi du 23 décembre 2024.</p>\n\n<h2 id=\"modifications\">10. Modifications</h2>\n<p>Cette politique suit les versions de l’application. Toute modification est datée en tête de page.</p>\n"};
 'use strict';
 /* =====================================================================
    AI721_ASTRA_LUZ_2.0 — noyau : constantes, utilitaires, stockage, état
    ===================================================================== */
-const APP = { name: 'AI721_ASTRA_LUZ_2.0', short: 'ASTRA LUZ', version: '2.2.0', build: '2026-11', editor: 'AI721', motto: 'Per ardua, ad astra.', site: 'https://andje30.github.io/ai721-exam-management/' };
+const APP = { name: 'AI721_ASTRA_LUZ_2.0', short: 'ASTRA LUZ', version: '2.3.0', build: '2026-11', editor: 'AI721', motto: 'Per ardua, ad astra.', site: 'https://andje30.github.io/ai721-exam-management/' };
 
 const LEVELS = [
   { id: '2nde', code: 1, nom: 'Seconde', pref: 'Préfecture de Seconde', roman: '2nde' },
@@ -107,9 +107,24 @@ const capName = s => String(s || '').trim().toLowerCase().replace(/(^|[\s\-'’]
 const fullName = st => `${upperName(st.nom)} ${capName(st.prenom)}`.trim();
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* Sécurité des données : chevrons neutralisés, caractères de contrôle retirés, longueur bornée.
+   Appliqué à chaque écriture, à chaque lecture de la base et à chaque import. */
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const RAW_KEYS = new Set(['logo', 'hash', 'salt', 'rhash', 'rsalt', 'sig']);
+const safeText = (s, max = 4000) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/</g, '‹').replace(/>/g, '›').slice(0, max);
+function sanitizeDeep(v, key = '', depth = 0) {
+  if (depth > 12) return null;
+  if (typeof v === 'string') return RAW_KEYS.has(key) ? (key === 'logo' && !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v) ? '' : v) : safeText(v);
+  if (Array.isArray(v)) return v.map(x => sanitizeDeep(x, '', depth + 1));
+  if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) { if (UNSAFE_KEYS.has(k)) continue; o[safeText(k, 200)] = sanitizeDeep(x, k, depth + 1); } return o; }
+  return v;
+}
+/* Comparaison d'empreintes en temps constant */
+function ctEq(a, b) { a = String(a || ''); b = String(b || ''); let d = a.length ^ b.length; for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0); return d === 0 && a.length > 0; }
 function deepMerge(a, b) {
   const out = (a && typeof a === 'object' && !Array.isArray(a)) ? { ...a } : {};
   for (const [k, v] of Object.entries(b || {})) {
+    if (UNSAFE_KEYS.has(k)) continue;
     if (v && typeof v === 'object' && !Array.isArray(v) && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k])) out[k] = deepMerge(out[k], v);
     else out[k] = v;
   }
@@ -160,8 +175,8 @@ class LocalStore {
     try { const tx = this.idb.transaction('kv', 'readwrite'); const st = tx.objectStore('kv'); val === undefined ? st.delete(path) : st.put(val, path); } catch (e) { }
   }
   async get(path) { const v = this.mem.get(path); return v === undefined ? null : clone(v); }
-  async set(path, data) { this.mem.set(path, clone(data)); this._persist(path, clone(data)); }
-  async update(path, partial) { const cur = this.mem.get(path) || {}; const v = deepMerge(cur, partial); this.mem.set(path, v); this._persist(path, clone(v)); }
+  async set(path, data) { data = sanitizeDeep(clone(data)); this.mem.set(path, data); this._persist(path, clone(data)); }
+  async update(path, partial) { const cur = this.mem.get(path) || {}; const v = deepMerge(cur, sanitizeDeep(clone(partial))); this.mem.set(path, v); this._persist(path, clone(v)); }
   async delete(path) { this.mem.delete(path); this._persist(path, undefined); }
   async list(col) { const out = []; const pre = col + '/'; for (const [k, v] of this.mem) { if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) out.push({ id: k.slice(pre.length), data: clone(v) }); } return out; }
   subscribe() { return () => { }; }
@@ -172,8 +187,9 @@ class SharedStore {
   constructor(db) { this.db = db; this.kind = 'shared'; this.exists = new Set(); }
   async _retry(fn) { try { return await fn(); } catch (e) { if (e && e.code === 'unavailable') { await sleep(400 + Math.random() * 600); return fn(); } throw e; } }
   async get(path) { const s = await this._retry(() => this.db.doc(path).get()); if (s.exists) { this.exists.add(path); return clone(s.data()); } return null; }
-  async set(path, data) { await this._retry(() => this.db.doc(path).set(clone(data))); this.exists.add(path); }
+  async set(path, data) { await this._retry(() => this.db.doc(path).set(sanitizeDeep(clone(data)))); this.exists.add(path); }
   async update(path, partial) {
+    partial = sanitizeDeep(clone(partial));
     if (!this.exists.has(path)) { const cur = await this.get(path); if (!cur) return this.set(path, deepMerge({}, partial)); }
     try { await this._retry(() => this.db.doc(path).update(clone(partial))); }
     catch (e) { if (e && e.code === 'invalid_argument') { const cur = await this.get(path); await this.set(path, deepMerge(cur || {}, partial)); } else throw e; }
@@ -231,15 +247,15 @@ async function loadAll() {
     st.get('cfg/settings'), st.get('cfg/subjects'), st.get('cfg/teachers'), st.get('cfg/rooms'), st.get('cfg/security'), st.list('classes'), st.list('evals')
   ]);
   S.initialized = !!settings;
-  S.settings = deepMerge(clone(DEFAULT_SETTINGS), settings || {});
+  S.settings = deepMerge(clone(DEFAULT_SETTINGS), sanitizeDeep(settings || {}));
   if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO;
   if (migrateSettings(S.settings) && settings) S.migrated = true;
-  S.subjects = (subjects && subjects.list) || (settings ? [] : clone(DEFAULT_SUBJECTS));
-  S.teachers = (teachers && teachers.list) || [];
-  S.rooms = (rooms && rooms.list) || [];
+  S.subjects = sanitizeDeep((subjects && subjects.list) || (settings ? [] : clone(DEFAULT_SUBJECTS)));
+  S.teachers = sanitizeDeep((teachers && teachers.list) || []);
+  S.rooms = sanitizeDeep((rooms && rooms.list) || []);
   S.security = security || {};
-  S.classes = {}; classes.forEach(c => S.classes[c.id] = c.data);
-  S.evals = {}; evals.forEach(e => S.evals[e.id] = e.data);
+  S.classes = {}; classes.forEach(c => { if (!UNSAFE_KEYS.has(c.id)) S.classes[c.id] = sanitizeDeep(c.data); });
+  S.evals = {}; evals.forEach(e => { if (!UNSAFE_KEYS.has(e.id)) S.evals[e.id] = sanitizeDeep(e.data); });
 }
 function buildDefaultClasses() {
   const out = {};
@@ -1007,6 +1023,9 @@ function openModal({ title, body, wide = false, actions = [], onOpen }) {
   const ft = $('footer', m);
   actions.forEach(a => { const b = document.createElement('button'); b.className = 'btn ' + (a.cls || ''); b.innerHTML = a.label; b.onclick = async () => { if (a.onClick) { const r = await a.onClick(close, m); if (r === false) return; } else close(); }; ft.appendChild(b); });
   document.body.appendChild(back);
+  /* Longueurs bornées par défaut : aucun champ ne reçoit un texte démesuré */
+  $$('input.in:not([type=number]):not([type=date]):not([type=time]):not([type=file]):not([maxlength])', m).forEach(i => { i.maxLength = 120; });
+  $$('textarea:not([maxlength])', m).forEach(t => { t.maxLength = 2000; });
   if (onOpen) onOpen(m, close);
   const f = $('input:not([type=hidden]):not([type=checkbox]),select,textarea', $('.body', m)); if (f) setTimeout(() => f.focus(), 30);
   return { close, el: m };
@@ -1026,6 +1045,31 @@ async function requireCoord(reason, kind = 'lift', lv, strong = false) {
   if (strong) return confirmIdentity(reason);
   return true;
 }
+
+/* Validation des formulaires : message sous le champ, aria-invalid, focus sur le premier champ fautif.
+   Règle : { id, label, req, max, min, int, num, pattern, patMsg, check(v) -> message ou '' } */
+function checkForm(root, rules) {
+  let first = null;
+  $$('.ferr', root).forEach(x => x.remove()); $$('[aria-invalid]', root).forEach(x => x.removeAttribute('aria-invalid'));
+  for (const r of rules) {
+    const inp = $(r.id, root); if (!inp) continue;
+    const v = String(inp.value ?? '').trim(); let msg = '';
+    if (r.req && !v) msg = `${r.label} : champ obligatoire.`;
+    else if (v && r.max && v.length > r.max) msg = `${r.label} : ${r.max} caractères au plus.`;
+    else if (v && r.pattern && !r.pattern.test(v)) msg = r.patMsg || `${r.label} : format non valide.`;
+    else if (v && (r.num || r.int)) { const n = Number(v.replace(',', '.')); if (!isFinite(n) || (r.int && !Number.isInteger(n))) msg = `${r.label} : nombre${r.int ? ' entier' : ''} attendu.`; else if ((r.min !== undefined && n < r.min) || (r.vmax !== undefined && n > r.vmax)) msg = `${r.label} : entre ${String(r.min).replace('.', ',')} et ${String(r.vmax).replace('.', ',')}.`; }
+    if (!msg && r.check) msg = r.check(v) || '';
+    if (msg) {
+      const id = 'err-' + inp.id; inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', id);
+      const e = document.createElement('small'); e.className = 'ferr'; e.id = id; e.setAttribute('role', 'alert'); e.textContent = msg;
+      (inp.closest('label') || inp.parentNode).appendChild(e); first = first || inp;
+    }
+  }
+  if (first) { first.focus(); return false; }
+  return true;
+}
+const NAME_RE = /^[\p{L}][\p{L}\p{M} '’.\-]*$/u;
+const yearSpan = () => { const m = String(S.settings.annee || '').match(/^(\d{4})-(\d{4})$/); return m ? [`${m[1]}-08-01`, `${m[2]}-08-31`] : ['2000-01-01', '2100-12-31']; };
 
 /* Codes-barres à l'écran */
 function bcSvg(code, opt = {}) {
@@ -1053,7 +1097,7 @@ function barChartSvg(data, { max = null, ref = null, h = 180, fmt = v => fmtNote
   return `<div class="chart">${s}</svg></div>`;
 }
 const kpi = (v, l, s = '') => `<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span>${s ? `<span class="s">${s}</span>` : ''}</div>`;
-const progressBar = (pct, cls = '') => `<div class="bar ${cls}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
+const progressBar = (pct, cls = '', label = 'Progression') => `<div class="bar ${cls}" role="progressbar" aria-label="${esc(label)}" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
 const optList = (arr, sel) => arr.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(l)}</option>`).join('');
 const levelOpts = sel => optList(LEVELS.map(l => [l.id, l.nom]), sel);
 const subjOpts = (sel, list) => optList((list || S.subjects).map(s => [s.code, `${s.abbr} · ${s.nom}`]), sel);
@@ -1061,24 +1105,172 @@ const teacherOpts = sel => '<option value="">— non attribué —</option>' + o
 const tsLabel = (t, s) => `Trimestre ${t} · Situation ${s}`;
 function sitOpts(sel) { let o = ''; for (let s = 1; s <= 6; s++) o += `<option value="${s}" ${+sel === s ? 'selected' : ''}>Situation ${s} (T${trimOfSit(s)})</option>`; return o; }
 
-/* Lecture de fichiers Excel / CSV */
-async function readSheet(file) {
-  await ensureXlsx();
-  return new Promise((res, rej) => {
-    if (!window.XLSX) return rej(new Error('Le module Excel n’est pas chargé.'));
-    const fr = new FileReader();
-    fr.onload = () => { try { const wb = window.XLSX.read(fr.result, { type: 'array', cellDates: true }); const sh = wb.Sheets[wb.SheetNames[0]]; const rows = window.XLSX.utils.sheet_to_json(sh, { defval: '', raw: false }); res({ rows, sheets: wb.SheetNames, wb }); } catch (e) { rej(new Error('Fichier illisible : ' + e.message)); } };
-    fr.onerror = () => rej(new Error('Lecture du fichier impossible.'));
-    fr.readAsArrayBuffer(file);
+/* =====================================================================
+   Tableurs : lecture (XLSX, ODS, CSV) et écriture XLSX, sans SheetJS
+   Bibliothèque de compression : fflate (MIT). Protections : taille de
+   fichier, bombe de décompression, pollution de prototype, XML inerte.
+   ===================================================================== */
+const SHEET_MAX_FILE = 10 * 1024 * 1024;       // 10 Mo au plus par fichier importé
+const SHEET_MAX_UNZIP = 60 * 1024 * 1024;      // 60 Mo décompressés au plus
+const SHEET_MAX_ROWS = 20000, SHEET_MAX_COLS = 200;
+const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+async function ensureZip() { if (!window.fflate) await loadScript(LIBS.zip); if (!window.fflate) throw new Error('Le module de compression n’est pas chargé.'); }
+const ensureXlsx = ensureZip;
+
+function xmlDoc(txt) {
+  const d = new DOMParser().parseFromString(txt, 'application/xml');
+  if (d.getElementsByTagName('parsererror').length) throw new Error('Fichier tableur endommagé (XML illisible).');
+  return d;
+}
+const byTag = (node, local) => [...node.getElementsByTagNameNS('*', local)];
+const colIndex = ref => { let n = 0; for (const ch of String(ref).replace(/\d+/g, '')) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; };
+const colName = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+/* Date et heure Excel (système 1900) vers texte ISO */
+function excelSerialToISO(v, withTime) {
+  const ms = Math.round((v - 25569) * 86400000); const d = new Date(ms);
+  const iso = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1, 2)}-${pad(d.getUTCDate(), 2)}`;
+  return withTime ? `${iso} ${pad(d.getUTCHours(), 2)}:${pad(d.getUTCMinutes(), 2)}` : iso;
+}
+const fractionToTime = f => { const m = Math.round((f % 1) * 1440); return `${pad(Math.floor(m / 60) % 24, 2)}:${pad(m % 60, 2)}`; };
+const isDateFormat = code => { const c = String(code).replace(/"[^"]*"|\[[^\]]*\]|\\./g, ''); return /[dy]/i.test(c) || (/m/i.test(c) && /[hs]/i.test(c)); };
+const isTimeOnly = code => { const c = String(code).replace(/"[^"]*"|\[[^\]]*\]|\\./g, ''); return /[hs]/i.test(c) && !/[dy]/i.test(c); };
+const numText = n => Number.isInteger(n) ? String(n) : String(Math.round(n * 1e9) / 1e9);
+
+function unzipSafe(buf, wanted) {
+  let total = 0;
+  return window.fflate.unzipSync(new Uint8Array(buf), { filter: f => {
+    if (!wanted(f.name)) return false;
+    total += f.originalSize || 0;
+    if (f.originalSize > SHEET_MAX_UNZIP || total > SHEET_MAX_UNZIP) throw new Error('Fichier refusé : contenu décompressé trop volumineux.');
+    return true;
+  } });
+}
+const utf8 = u => new TextDecoder('utf-8').decode(u);
+
+function readXlsx(buf) {
+  const z = unzipSafe(buf, n => /^(xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|styles\.xml|worksheets\/[^/]+\.xml)|\[Content_Types\]\.xml)$/.test(n));
+  if (!z['xl/workbook.xml']) throw new Error('Ce fichier n’est pas un classeur Excel (.xlsx).');
+  const wb = xmlDoc(utf8(z['xl/workbook.xml']));
+  const first = byTag(wb, 'sheet')[0]; if (!first) throw new Error('Classeur sans feuille.');
+  const rid = first.getAttribute('r:id') || first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  let path = 'xl/worksheets/sheet1.xml';
+  if (z['xl/_rels/workbook.xml.rels'] && rid) { const rel = byTag(xmlDoc(utf8(z['xl/_rels/workbook.xml.rels'])), 'Relationship').find(r => r.getAttribute('Id') === rid); if (rel) { const t = rel.getAttribute('Target').replace(/^\/?(xl\/)?/, ''); path = 'xl/' + t; } }
+  const shared = z['xl/sharedStrings.xml'] ? byTag(xmlDoc(utf8(z['xl/sharedStrings.xml'])), 'si').map(si => byTag(si, 't').filter(t => !t.closest || !t.parentNode || t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+  const dateStyle = [], timeStyle = [];
+  if (z['xl/styles.xml']) {
+    const st = xmlDoc(utf8(z['xl/styles.xml'])); const custom = {};
+    byTag(st, 'numFmt').forEach(n => custom[n.getAttribute('numFmtId')] = n.getAttribute('formatCode'));
+    const xfs = byTag(st, 'cellXfs')[0]; (xfs ? [...xfs.children].filter(e => e.localName === 'xf') : []).forEach((xf, i) => {
+      const id = +xf.getAttribute('numFmtId'); const code = custom[id];
+      const builtinDate = (id >= 14 && id <= 17) || id === 22 || (id >= 27 && id <= 36) || (id >= 50 && id <= 58);
+      const builtinTime = (id >= 18 && id <= 21) || (id >= 45 && id <= 47);
+      dateStyle[i] = builtinDate || (code ? isDateFormat(code) && !isTimeOnly(code) : false); timeStyle[i] = builtinTime || (code ? isTimeOnly(code) : false);
+    });
+  }
+  if (!z[path]) throw new Error('Feuille introuvable dans le classeur.');
+  const sh = xmlDoc(utf8(z[path])); const grid = [];
+  byTag(sh, 'row').slice(0, SHEET_MAX_ROWS).forEach(row => {
+    const r = +row.getAttribute('r') - 1; const out = grid[r >= 0 ? r : grid.length] = [];
+    byTag(row, 'c').forEach((c, k) => {
+      const ci = c.getAttribute('r') ? colIndex(c.getAttribute('r')) : k; if (ci >= SHEET_MAX_COLS) return;
+      const t = c.getAttribute('t'), s = +(c.getAttribute('s') || 0), v = byTag(c, 'v')[0]?.textContent ?? '';
+      let val = '';
+      if (t === 's') val = shared[+v] ?? '';
+      else if (t === 'inlineStr') val = byTag(c, 't').map(x => x.textContent).join('');
+      else if (t === 'str' || t === 'e') val = v;
+      else if (t === 'b') val = v === '1' ? 'VRAI' : 'FAUX';
+      else if (v !== '') { const n = +v; val = timeStyle[s] ? fractionToTime(n) : dateStyle[s] ? excelSerialToISO(n, n % 1 > 1e-6) : numText(n); }
+      out[ci] = val;
+    });
   });
+  return grid;
+}
+function readOds(buf) {
+  const z = unzipSafe(buf, n => n === 'content.xml');
+  if (!z['content.xml']) throw new Error('Ce fichier n’est pas un classeur OpenDocument (.ods).');
+  const d = xmlDoc(utf8(z['content.xml'])); const table = byTag(d, 'table')[0]; if (!table) throw new Error('Classeur sans feuille.');
+  const grid = [];
+  for (const row of byTag(table, 'table-row')) {
+    const rep = Math.min(+(row.getAttribute('table:number-rows-repeated') || 1), 50);
+    const cells = []; let col = 0;
+    for (const c of [...row.children].filter(e => e.localName === 'table-cell' || e.localName === 'covered-table-cell')) {
+      const crep = Math.min(+(c.getAttribute('table:number-columns-repeated') || 1), SHEET_MAX_COLS);
+      const type = c.getAttribute('office:value-type');
+      let val = byTag(c, 'p').map(p => p.textContent).join('\n');
+      if (type === 'date') val = (c.getAttribute('office:date-value') || '').replace('T', ' ').slice(0, 16).replace(/ 00:00$/, '');
+      else if (type === 'time') { const m = (c.getAttribute('office:time-value') || '').match(/PT(\d+)H(\d+)M/); if (m) val = `${pad(+m[1] % 24, 2)}:${pad(m[2], 2)}`; }
+      else if (type === 'float' || type === 'percentage' || type === 'currency') val = numText(+c.getAttribute('office:value'));
+      for (let i = 0; i < crep && col < SHEET_MAX_COLS; i++) cells[col++] = val;
+    }
+    for (let i = 0; i < rep && grid.length < SHEET_MAX_ROWS; i++) grid.push(cells.slice());
+  }
+  return grid;
+}
+function readCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const firstLine = text.split(/\r?\n/, 1)[0] || '';
+  const sep = [';', '\t', ','].sort((a, b) => firstLine.split(b).length - firstLine.split(a).length)[0];
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; continue; }
+    if (ch === '"') q = true;
+    else if (ch === sep) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; if (rows.length >= SHEET_MAX_ROWS) break; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+/* Première feuille en tableau d'objets indexés par l'en-tête (cellules vides : '') */
+function gridToRows(grid) {
+  const g = grid.filter(r => r && r.some(v => String(v ?? '').trim() !== ''));
+  if (!g.length) return [];
+  /* Colonnes utiles seulement : en-tête renseigné ou au moins une valeur (les ODS répètent des centaines de colonnes vides) */
+  const width = Math.max(...g.map(r => r.length));
+  const used = []; for (let i = 0; i < width; i++) if (g.some(r => String(r[i] ?? '').trim() !== '')) used.push(i);
+  const head = used.map(i => { const k = safeText(String(g[0][i] ?? '').trim(), 80) || colName(i); return BAD_KEYS.has(k) ? '_' + k : k; });
+  return g.slice(1).map(r => { const o = Object.create(null); used.forEach((ci, j) => { o[head[j]] = safeText(String(r[ci] ?? '').trim(), 500); }); return o; });
+}
+async function readSheet(file) {
+  if (!file) throw new Error('Aucun fichier.');
+  if (file.size > SHEET_MAX_FILE) throw new Error('Fichier trop volumineux : 10 Mo au plus.');
+  const ext = (file.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
+  if (ext === 'xls') throw new Error('Format .xls (Excel 97-2003) non pris en charge : enregistrez le fichier en .xlsx, .ods ou .csv.');
+  const buf = await file.arrayBuffer();
+  let grid;
+  if (ext === 'csv' || ext === 'txt') grid = readCsv(new TextDecoder('utf-8').decode(buf));
+  else { await ensureZip(); grid = ext === 'ods' ? readOds(buf) : readXlsx(buf); }
+  return { rows: gridToRows(grid), sheets: ['Feuille 1'] };
 }
 const pickCol = (row, names) => { const keys = Object.keys(row); for (const n of names) { const k = keys.find(k => norm(k).replace(/[^a-z0-9]/g, '') === n); if (k !== undefined) return String(row[k] ?? '').trim(); } return ''; };
+
+/* ---------- Écriture XLSX (OOXML minimal, chaînes en ligne : aucune formule n'est jamais créée) ---------- */
+const xesc = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function sheetXml(rows, cols) {
+  const cw = cols && cols.length ? `<cols>${cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.max(3, +w || 10)}" customWidth="1"/>`).join('')}</cols>` : '';
+  const body = rows.map((r, ri) => `<row r="${ri + 1}">${(r || []).map((v, ci) => {
+    if (v === null || v === undefined || v === '') return '';
+    const ref = colName(ci) + (ri + 1);
+    if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+  }).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cw}<sheetData>${body}</sheetData></worksheet>`;
+}
 async function xlsxSave(filename, sheets) {
-  try { await ensureXlsx(); } catch (e) { }
-  if (!window.XLSX) { toast('Le module Excel n’est pas chargé.', 'bad'); return; }
-  const wb = window.XLSX.utils.book_new();
-  sheets.forEach(({ name, rows, cols }) => { const ws = window.XLSX.utils.aoa_to_sheet(rows); if (cols) ws['!cols'] = cols.map(w => ({ wch: w })); window.XLSX.utils.book_append_sheet(wb, ws, String(name).slice(0, 31).replace(/[\\/?*\[\]:]/g, '-')); });
-  const out = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  try { await ensureZip(); } catch (e) { toast(e.message, 'bad'); return; }
+  const enc = s => new TextEncoder().encode(s); const used = new Set();
+  const names = sheets.map(({ name }, i) => { let n = String(name || 'Feuille ' + (i + 1)).replace(/[\\/?*\[\]:]/g, '-').slice(0, 31).trim() || 'Feuille ' + (i + 1); let k = n, j = 2; while (used.has(k.toLowerCase())) k = n.slice(0, 28) + ' ' + j++; used.add(k.toLowerCase()); return k; });
+  const files = {
+    '[Content_Types].xml': enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${names.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`),
+    '_rels/.rels': enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`),
+    'docProps/core.xml': enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xesc(filename)}</dc:title><dc:creator>AI721_ASTRA_LUZ_2.0</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>`),
+    'xl/workbook.xml': enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${xesc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`),
+    'xl/_rels/workbook.xml.rels': enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${names.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+    'xl/styles.xml': enc(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`)
+  };
+  sheets.forEach(({ rows, cols }, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = enc(sheetXml(rows || [], cols)); });
+  const out = window.fflate.zipSync(files, { level: 6 });
   return saveBlob(filename, new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
 }
 
@@ -1090,7 +1282,7 @@ const NAV = [
   { grp: 'Référentiels', items: [['eleves', 'Élèves et classes', 'users'], ['matieres', 'Matières et enseignants', 'book'], ['salles', 'Salles de composition', 'door']] },
   { grp: 'Épreuves', items: [['epreuves', 'Préparation et codes-barres', 'barcode'], ['saisie', 'Saisie anonyme des notes', 'scan'], ['resultats', 'Désanonymat et résultats', 'unlock']] },
   { grp: 'Analyse et éditions', items: [['statistiques', 'Statistiques', 'chart'], ['synthese', 'Synthèse des notes par classe', 'table'], ['editions', 'Centre d’impression', 'print']] },
-  { grp: 'Système', items: [['journal', 'Journal d’audit', 'log'], ['utilisateurs', 'Comptes et accès', 'shield'], ['parametres', 'Paramètres et sauvegarde', 'gear']] }
+  { grp: 'Système', items: [['journal', 'Journal d’audit', 'log'], ['utilisateurs', 'Comptes et accès', 'shield'], ['audience', 'Mesure d’audience', 'chart'], ['parametres', 'Paramètres et sauvegarde', 'gear']] }
 ];
 const VIEW_IDS = NAV.flatMap(g => g.items.map(i => i[0]));
 const V = {}; // fonctions de rendu des vues
@@ -1118,16 +1310,18 @@ function route() {
 function render() {
   if (starAnim) { cancelAnimationFrame(starAnim); starAnim = null; }
   const app = $('#app');
-  setTitle();
+  setTitle(); trackView(S.ui.view);
   if (S.ui.view === 'accueil') { app.innerHTML = renderHome(); bindHome(); return; }
   if (!$('.shell', app)) { app.innerHTML = renderShellHTML(); }
   renderSide(); renderTop();
   const host = $('#view'); const el = document.createElement('div'); el.className = 'stack'; el.style.gap = '16px';
   host.replaceChildren(el);
-  try { (V[S.ui.view] || V.tableau)(el); } catch (e) { console.error(e); el.innerHTML = `<div class="callout bad">Erreur d’affichage : ${esc(e.message)}</div>`; }
+  try { (V[S.ui.view] || V.tableau)(el); markScrollables(el); } catch (e) { console.error(e); el.innerHTML = `<div class="callout bad">Erreur d’affichage : ${esc(e.message)}</div>`; }
   $('.side')?.classList.remove('open'); $('.scrim')?.remove();
   window.scrollTo(0, 0);
 }
+/* Zones défilantes (tableaux larges) atteignables au clavier et annoncées */
+function markScrollables(root) { const run = () => $$('.tw, .chart, .panel > div', root).forEach(d => { if (d.scrollWidth > d.clientWidth + 2 && !d.hasAttribute('tabindex')) { d.tabIndex = 0; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Zone défilante'); } }); requestAnimationFrame(run); setTimeout(run, 500); }
 const rerender = debounce(() => { if (S.ui.view !== 'accueil' && !S.ui.busyForm) { const y = window.scrollY; render(); window.scrollTo(0, y); } }, 250);
 
 /* ---------- Accueil ---------- */
@@ -1412,7 +1606,14 @@ function studentForm(c, s) {
     actions: [...(isNew ? [] : [{ label: `${ic('trash')}Supprimer`, cls: 'danger', onClick: async close => { if (!(await requireCoord('Supprimer un élève.', 'manage', c.level))) return false; c.students = c.students.filter(x => x.id !== s.id); await saveClass(c); audit('Élèves', `Suppression de ${fullName(s)} (${c.nom})`); close(); render(); } }]),
       { label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => {
         const v = id => $(id, m).value.trim();
-        if (!v('#f-nom')) { toast('Le nom est obligatoire.', 'bad'); return false; }
+        if (!checkForm(m, [
+          { id: '#f-mat', label: 'Matricule', max: 20, pattern: /^[A-Za-z0-9][A-Za-z0-9\/.\- ]*$/, patMsg: 'Matricule : lettres, chiffres, tiret, barre ou point.' },
+          { id: '#f-nom', label: 'Nom', req: true, max: 60, pattern: NAME_RE, patMsg: 'Nom : lettres, espaces, apostrophes et tirets seulement.' },
+          { id: '#f-pre', label: 'Prénoms', max: 80, pattern: NAME_RE, patMsg: 'Prénoms : lettres, espaces, apostrophes et tirets seulement.' },
+          { id: '#f-dn', label: 'Date de naissance', check: d => { if (!d) return ''; const y = +d.slice(0, 4), now = new Date().getFullYear(); return (!/^\d{4}-\d{2}-\d{2}$/.test(d) || y < now - 30 || y > now - 8) ? `Date de naissance : année entre ${now - 30} et ${now - 8}.` : ''; } }
+        ])) return false;
+        const dupMat = v('#f-mat') && Object.values(S.classes).some(k => (k.students || []).some(x => x.id !== s.id && x.mat && x.mat.toLowerCase() === v('#f-mat').toLowerCase()));
+        if (dupMat) { checkForm(m, [{ id: '#f-mat', label: 'Matricule', check: () => 'Matricule déjà attribué à un autre élève.' }]); return false; }
         Object.assign(s, { mat: v('#f-mat'), nom: upperName(v('#f-nom')), prenom: capName(v('#f-pre')), sexe: v('#f-sx'), dn: v('#f-dn'), statut: v('#f-st') });
         const dest = S.classes[v('#f-cl')];
         if (dest.id !== c.id) { c.students = (c.students || []).filter(x => x.id !== s.id); dest.students = [...(dest.students || []), s]; await saveClass(c); await saveClass(dest); audit('Élèves', `${fullName(s)} transféré de ${c.nom} vers ${dest.nom}`); }
@@ -1422,8 +1623,8 @@ function studentForm(c, s) {
 function importStudents(c) {
   let parsed = null;
   const md = openModal({ title: 'Importer des listes d’élèves', wide: true, body: `
-    <p class="small muted">Formats acceptés : .xlsx, .xls, .csv. Colonnes reconnues : Matricule, Nom, Prénoms, Sexe, Date de naissance, Classe, Statut. Sans colonne « Classe », tout va dans <b>${esc(c.nom)}</b>. Une colonne unique « Noms et prénoms » est aussi acceptée.</p>
-    <input type="file" class="in" id="imp-file" accept=".xlsx,.xls,.csv,.ods">
+    <p class="small muted">Formats acceptés : .xlsx, .ods, .csv. Colonnes reconnues : Matricule, Nom, Prénoms, Sexe, Date de naissance, Classe, Statut. Sans colonne « Classe », tout va dans <b>${esc(c.nom)}</b>. Une colonne unique « Noms et prénoms » est aussi acceptée.</p>
+    <input type="file" class="in" id="imp-file" accept=".xlsx,.ods,.csv">
     <div class="row"><label class="check"><input type="radio" name="imp-mode" value="add" checked> Ajouter aux listes existantes</label><label class="check"><input type="radio" name="imp-mode" value="replace"> Remplacer les listes des classes concernées</label></div>
     <div id="imp-prev"></div>`,
     actions: [{ label: 'Annuler' }, { label: `${ic('upload')}Importer`, cls: 'primary', onClick: async (close, m) => {
@@ -1496,23 +1697,23 @@ function tabEnseignants(body) {
   const form = t => { const isNew = !t; t = t || { id: uid('p'), civ: 'M.', nom: '', prenom: '', tel: '' };
     openModal({ title: isNew ? 'Nouvel enseignant' : teacherName(t.id), body: `<div class="fgrid"><label class="f">Civilité<select class="in" id="t-civ">${optList([['M.', 'M.'], ['Mme', 'Mme'], ['Mlle', 'Mlle'], ['Abbé', 'Abbé'], ['Sr', 'Sœur'], ['Fr', 'Frère'], ['Dr', 'Dr']], t.civ)}</select></label><label class="f">Nom<input class="in" id="t-nom" value="${esc(t.nom)}"></label><label class="f">Prénoms<input class="in" id="t-pre" value="${esc(t.prenom)}"></label><label class="f">Téléphone<input class="in" id="t-tel" value="${esc(t.tel || '')}"></label></div>`,
       actions: [...(isNew ? [] : [{ label: 'Supprimer', cls: 'danger', onClick: async close => { if (load[t.id]?.length && !(await confirmBox('Enseignant attribué', `${esc(teacherName(t.id))} est attribué à ${load[t.id].length} classe(s). Les attributions seront vidées.`, 'Supprimer', true))) return false; S.teachers = S.teachers.filter(x => x.id !== t.id); for (const c of Object.values(S.classes)) { let ch = false; c.subjects.forEach(s => { if (s.prof === t.id) { s.prof = ''; ch = true; } }); if (c.titulaire === t.id) { c.titulaire = ''; ch = true; } if (ch) await saveClass(c); } await saveTeachers(); close(); render(); } }]),
-        { label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => { t.civ = $('#t-civ', m).value; t.nom = upperName($('#t-nom', m).value); t.prenom = capName($('#t-pre', m).value); t.tel = $('#t-tel', m).value.trim(); if (!t.nom) { toast('Nom obligatoire.', 'bad'); return false; } if (isNew) S.teachers.push(t); await saveTeachers(); audit('Enseignants', (isNew ? 'Ajout ' : 'Modification ') + teacherName(t.id)); close(); render(); } }] }); };
+        { label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => { if (!checkForm(m, [{ id: '#t-nom', label: 'Nom', req: true, max: 60, pattern: NAME_RE, patMsg: 'Nom : lettres, espaces, apostrophes et tirets seulement.' }, { id: '#t-pre', label: 'Prénoms', max: 80, pattern: NAME_RE, patMsg: 'Prénoms : lettres, espaces, apostrophes et tirets seulement.' }, { id: '#t-tel', label: 'Téléphone', max: 20, pattern: /^\+?[0-9][0-9 .\-]{5,18}$/, patMsg: 'Téléphone : chiffres, espaces et indicatif + (exemple : 6 77 12 34 56).' }])) return false; t.civ = $('#t-civ', m).value; t.nom = upperName($('#t-nom', m).value); t.prenom = capName($('#t-pre', m).value); t.tel = $('#t-tel', m).value.trim(); if (!t.nom) { toast('Nom obligatoire.', 'bad'); return false; } if (isNew) S.teachers.push(t); await saveTeachers(); audit('Enseignants', (isNew ? 'Ajout ' : 'Modification ') + teacherName(t.id)); close(); render(); } }] }); };
   $('[data-act=add]', body).onclick = () => form(null);
   $$('[data-ed]', body).forEach(b => b.onclick = () => form(teacherById(b.dataset.ed)));
   $('[data-act=tpl]', body).onclick = () => xlsxSave('modele-enseignants.xlsx', [{ name: 'Enseignants', rows: [['Civilité', 'Nom', 'Prénoms', 'Téléphone'], ['M.', 'NOM', 'Prénom', '6XXXXXXXX']], cols: [10, 22, 24, 14] }]);
-  $('[data-act=imp]', body).onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.xls,.csv,.ods'; inp.onchange = async () => { try { const { rows } = await readSheet(inp.files[0]); let n = 0; rows.forEach(r => { const nom = upperName(pickCol(r, ['nom', 'noms'])); if (!nom) return; const prenom = capName(pickCol(r, ['prenom', 'prenoms'])); if (S.teachers.some(t => t.nom === nom && norm(t.prenom) === norm(prenom))) return; S.teachers.push({ id: uid('p'), civ: pickCol(r, ['civilite', 'civ', 'titre']) || 'M.', nom, prenom, tel: pickCol(r, ['telephone', 'tel', 'contact']) }); n++; }); await saveTeachers(); audit('Enseignants', `Import de ${n} enseignant(s)`); toast(`${n} enseignant(s) ajouté(s).`, 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } }; inp.click(); };
+  $('[data-act=imp]', body).onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.ods,.csv'; inp.onchange = async () => { try { const { rows } = await readSheet(inp.files[0]); let n = 0; rows.forEach(r => { const nom = upperName(pickCol(r, ['nom', 'noms'])); if (!nom) return; const prenom = capName(pickCol(r, ['prenom', 'prenoms'])); if (S.teachers.some(t => t.nom === nom && norm(t.prenom) === norm(prenom))) return; S.teachers.push({ id: uid('p'), civ: pickCol(r, ['civilite', 'civ', 'titre']) || 'M.', nom, prenom, tel: pickCol(r, ['telephone', 'tel', 'contact']) }); n++; }); await saveTeachers(); audit('Enseignants', `Import de ${n} enseignant(s)`); toast(`${n} enseignant(s) ajouté(s).`, 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } }; inp.click(); };
 }
 function tabCatalogue(body) {
   const used = new Set(Object.values(S.classes).flatMap(c => c.subjects.map(s => s.m)));
   body.innerHTML = `<div class="callout">Le code à deux chiffres entre dans chaque code-barres. Ne le modifiez pas en cours d’année pour une matière déjà évaluée.</div>
   <div class="panel"><header><h3>${S.subjects.length} matières</h3><button class="btn sm" data-act="add">${ic('plus')}Ajouter</button><button class="btn sm primary" data-act="save">${ic('check')}Enregistrer</button></header>
-  <div class="tw"><table class="t"><thead><tr><th>Code</th><th>Abréviation</th><th>Intitulé</th><th>Utilisation</th><th></th></tr></thead><tbody>${S.subjects.map((s, i) => `<tr data-i="${i}"><td><input class="in mono sc" value="${esc(s.code)}" maxlength="2" style="width:60px"></td><td><input class="in sa" value="${esc(s.abbr)}" style="width:110px"></td><td><input class="in sn" value="${esc(s.nom)}"></td><td class="small">${used.has(s.code) ? '<span class="pill ok plain">au programme</span>' : '<span class="muted">non utilisée</span>'}</td><td class="r">${used.has(s.code) ? '' : `<button class="btn sm ghost" data-del="${i}" aria-label="Supprimer">${ic('trash')}</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
+  <div class="tw"><table class="t"><thead><tr><th>Code</th><th>Abréviation</th><th>Intitulé</th><th>Utilisation</th><th></th></tr></thead><tbody>${S.subjects.map((s, i) => `<tr data-i="${i}"><td><input class="in mono sc" value="${esc(s.code)}" maxlength="2" style="width:60px"></td><td><input class="in sa" value="${esc(s.abbr)}" maxlength="10" style="width:110px" aria-label="Abréviation"></td><td><input class="in sn" value="${esc(s.nom)}" maxlength="80" aria-label="Intitulé"></td><td class="small">${used.has(s.code) ? '<span class="pill ok plain">au programme</span>' : '<span class="muted">non utilisée</span>'}</td><td class="r">${used.has(s.code) ? '' : `<button class="btn sm ghost" data-del="${i}" aria-label="Supprimer">${ic('trash')}</button>`}</td></tr>`).join('')}</tbody></table></div></div>`;
   $('[data-act=add]', body).onclick = () => { const codes = S.subjects.map(s => +s.code); let n = 1; while (codes.includes(n)) n++; S.subjects.push({ code: pad(n, 2), abbr: 'NOUV', nom: 'Nouvelle matière' }); render(); };
   $$('[data-del]', body).forEach(b => b.onclick = async () => { S.subjects.splice(+b.dataset.del, 1); await saveSubjects(); render(); });
   $('[data-act=save]', body).onclick = async () => {
     const next = $$('tr[data-i]', body).map(tr => ({ code: pad(($('.sc', tr).value || '').replace(/\D/g, ''), 2), abbr: $('.sa', tr).value.trim().toUpperCase(), nom: $('.sn', tr).value.trim() }));
     const dup = next.map(s => s.code).filter((c, i, a) => a.indexOf(c) !== i);
-    if (dup.length || next.some(s => s.code === '00' || !s.abbr)) { toast('Codes en double, nuls ou abréviation vide : corrigez avant d’enregistrer.', 'bad'); return; }
+    if (dup.length || next.some(s => s.code === '00' || !s.abbr || !s.nom)) { toast('Codes en double ou nuls, abréviation ou intitulé vide : corrigez avant d’enregistrer.', 'bad'); return; }
     S.subjects = next.sort((a, b) => a.code.localeCompare(b.code)); await saveSubjects(); audit('Catalogue', 'Catalogue des matières modifié'); toast('Catalogue enregistré.', 'ok'); render(); };
 }
 
@@ -1527,10 +1728,10 @@ V.salles = el => {
     <div class="panel"><header><h3>Occupation à venir</h3></header>${upcoming.length ? `<div class="timeline">${upcoming.map(e => `<div class="it"><span class="d">${fmtDate(e.date, 'dm')}<br>${e.start}–${e.end}</span><span><b>${esc(subjByCode(e.subj).abbr)}</b> ${levelById(e.level).roman} · <span class="small">${e.placement.rooms.map(r => esc(r.nom)).join(', ')}</span></span></div>`).join('')}</div>` : '<p class="muted small">Aucune salle réservée.</p>'}</div></div>`;
   const form = r => { const isNew = !r; r = r || { id: uid('r'), nom: '', capacite: 40, batiment: '' };
     openModal({ title: isNew ? 'Nouvelle salle' : r.nom, body: `<div class="fgrid"><label class="f">Nom<input class="in" id="r-n" value="${esc(r.nom)}" placeholder="Salle B4"></label><label class="f">Capacité (places assises)<input class="in num" type="number" min="1" id="r-c" value="${r.capacite}"></label><label class="f">Bâtiment<input class="in" id="r-b" value="${esc(r.batiment || '')}"></label></div>`,
-      actions: [...(isNew ? [] : [{ label: 'Supprimer', cls: 'danger', onClick: async close => { S.rooms = S.rooms.filter(x => x.id !== r.id); await saveRooms(); close(); render(); } }]), { label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => { r.nom = $('#r-n', m).value.trim(); r.capacite = +$('#r-c', m).value || 0; r.batiment = $('#r-b', m).value.trim(); if (!r.nom || !r.capacite) { toast('Nom et capacité obligatoires.', 'bad'); return false; } if (isNew) S.rooms.push(r); S.rooms.sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true })); await saveRooms(); audit('Salles', (isNew ? 'Ajout ' : 'Modification ') + r.nom); close(); render(); } }] }); };
+      actions: [...(isNew ? [] : [{ label: 'Supprimer', cls: 'danger', onClick: async close => { S.rooms = S.rooms.filter(x => x.id !== r.id); await saveRooms(); close(); render(); } }]), { label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: async (close, m) => { if (!checkForm(m, [{ id: '#r-n', label: 'Nom de la salle', req: true, max: 40 }, { id: '#r-c', label: 'Capacité', req: true, int: true, min: 1, vmax: 300 }, { id: '#r-b', label: 'Bâtiment', max: 40 }])) return false; if (S.rooms.some(x => x.id !== r.id && norm(x.nom) === norm($('#r-n', m).value))) { checkForm(m, [{ id: '#r-n', label: 'Nom', check: () => 'Une salle porte déjà ce nom.' }]); return false; } r.nom = $('#r-n', m).value.trim(); r.capacite = +$('#r-c', m).value || 0; r.batiment = $('#r-b', m).value.trim(); if (!r.nom || !r.capacite) { toast('Nom et capacité obligatoires.', 'bad'); return false; } if (isNew) S.rooms.push(r); S.rooms.sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true })); await saveRooms(); audit('Salles', (isNew ? 'Ajout ' : 'Modification ') + r.nom); close(); render(); } }] }); };
   $('[data-act=add]', el).onclick = () => form(null);
   $$('[data-ed]', el).forEach(b => b.onclick = () => form(roomById(b.dataset.ed)));
-  $('[data-act=imp]', el).onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.xls,.csv,.ods'; inp.onchange = async () => { try { const { rows } = await readSheet(inp.files[0]); let n = 0; rows.forEach(x => { const nom = pickCol(x, ['salle', 'nom']); const cap = +pickCol(x, ['capacite', 'places']); if (!nom || !cap || S.rooms.some(r => norm(r.nom) === norm(nom))) return; S.rooms.push({ id: uid('r'), nom, capacite: cap, batiment: pickCol(x, ['batiment', 'bloc']) }); n++; }); await saveRooms(); toast(`${n} salle(s) ajoutée(s).`, 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } }; inp.click(); };
+  $('[data-act=imp]', el).onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.ods,.csv'; inp.onchange = async () => { try { const { rows } = await readSheet(inp.files[0]); let n = 0; rows.forEach(x => { const nom = pickCol(x, ['salle', 'nom']); const cap = +pickCol(x, ['capacite', 'places']); if (!nom || !cap || S.rooms.some(r => norm(r.nom) === norm(nom))) return; S.rooms.push({ id: uid('r'), nom, capacite: cap, batiment: pickCol(x, ['batiment', 'bloc']) }); n++; }); await saveRooms(); toast(`${n} salle(s) ajoutée(s).`, 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } }; inp.click(); };
 };
 
 /* =====================================================================
@@ -1600,6 +1801,13 @@ function openEvalForm(e, preset = {}) {
       const date = $('#e-date', m).value, start = $('#e-start', m).value, end = $('#e-end', m).value;
       if (!subj || !classes.length || !date || !start || !end) { toast('Matière, classes, date et créneau sont obligatoires.', 'bad'); return false; }
       if (minutes(end) <= minutes(start)) { toast('L’heure de fin doit suivre l’heure de début.', 'bad'); return false; }
+      const [y0, y1] = yearSpan();
+      if (!checkForm(m, [
+        { id: '#e-date', label: 'Date', req: true, check: d => (d < y0 || d > y1) ? `Date : dans l’année scolaire ${S.settings.annee}.` : '' },
+        { id: '#e-end', label: 'Fin', check: () => minutes(end) - minutes(start) > 300 ? 'Durée : cinq heures au plus.' : (minutes(start) < 360 || minutes(end) > 1140 ? 'Créneau : entre 6 h et 19 h.' : '') },
+        { id: '#e-dl', label: 'Échéance de saisie', check: d => d && d < date ? 'Échéance : le jour de l’épreuve ou après.' : '' },
+        { id: '#e-cons', label: 'Consignes', max: 2000 }
+      ])) return false;
       const probe = { id: e?.id || '_new', date, start, end, classes };
       const clash = Object.values(S.evals).filter(o => o.id !== probe.id && overlap(o, probe) && o.classes.some(c => classes.includes(c)));
       if (clash.length) { toast(`Conflit : ${clash.map(o => evalShort(o) + ' (' + o.start + ')').join(', ')} occupe déjà une de ces classes.`, 'bad'); return false; }
@@ -1656,7 +1864,7 @@ function situationWizard(sit) {
   $('#w-lv', m).onchange = build; $('[data-fill]', m).onclick = fill; build();
 }
 function importPlanning() {
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.xls,.csv,.ods';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.ods,.csv';
   inp.onchange = async () => { try {
     const { rows } = await readSheet(inp.files[0]); let n = 0; const errs = [];
     for (const [i, r] of rows.entries()) {
@@ -2009,6 +2217,20 @@ function exportSitXlsx(lvIds, evs, sit) {
   xlsxSave(`notes-situation-${sit}.xlsx`, sheets);
 }
 
+/* Contrôle de structure d'une sauvegarde avant restauration */
+function validateBackup(d) {
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  if (!isObj(d) || !isObj(d.settings) || !isObj(d.classes)) return 'fichier non reconnu.';
+  if (d.app && d.app !== APP.name) return 'fichier d’une autre application.';
+  const cls = Object.values(d.classes); if (cls.length > 300) return 'trop de classes.';
+  for (const c of cls) { if (!isObj(c) || typeof c.id !== 'string' || !levelById(c.level) || !Array.isArray(c.students || []) || (c.students || []).length > 3000) return 'classe mal formée.'; }
+  const evs = Object.values(d.evals || {}); if (!isObj(d.evals || {}) || evs.length > 5000) return 'épreuves mal formées.';
+  for (const e of evs) { if (!isObj(e) || typeof e.id !== 'string' || !levelById(e.level) || !Array.isArray(e.classes)) return 'épreuve mal formée.'; }
+  for (const k of ['subjects', 'teachers', 'rooms', 'accounts']) if (d[k] !== undefined && !Array.isArray(d[k])) return `liste « ${k} » mal formée.`;
+  if (Array.isArray(d.accounts) && d.accounts.some(a => !isObj(a) || typeof a.login !== 'string' || !['prefet', 'secretariat', 'lecture', 'coordination', 'desactive'].includes(a.role))) return 'comptes mal formés.';
+  return '';
+}
+
 /* ---------- Journal d'audit ---------- */
 V.journal = el => {
   el.innerHTML = pageHead('Journal d’audit', 'Chaque action sensible est horodatée : imports, répartitions, notes modifiées, levées d’anonymat, éditions.', `<button class="btn" data-act="csv">${ic('download')}Exporter (Excel)</button>`) + '<div id="jl" class="panel"><div class="row"><span class="spin"></span>Chargement…</div></div>';
@@ -2066,14 +2288,23 @@ V.parametres = el => {
     const a = b.dataset.act;
     if (a === 'accounts') return go('utilisateurs');
     if (a === 'nologo') { S.settings.logo = ''; await saveSettings(); render(); }
-    if (a === 'save') { const v = id => $(id, el).value; Object.assign(S.settings, { etab: v('#p-etab'), sigle: v('#p-sigle'), ville: v('#p-ville'), annee: v('#p-annee'), tutelle: v('#p-tut'), coordo: v('#p-coord'), coordoTitre: v('#p-coordt'), enteteFR: v('#p-fr'), enteteEN: v('#p-en'), pdfStyle: v('#p-style'), departement: v('#p-dep'), sitCourante: +v('#p-sit'), trimCourant: trimOfSit(+v('#p-sit')), seuilReussite: +v('#p-seuil') || 10, seuilProbleme: Math.min(95, Math.max(5, +v('#p-pb') || 50)), delaiSaisie: +v('#p-delai') || 7, tailleLot: +v('#p-lot') || 25, ecartDouble: +v('#p-ecart') || 3 }); S.settings.prefets = {}; $$('[data-pref]', el).forEach(i => S.settings.prefets[i.dataset.pref] = i.value.trim()); await saveSettings(); audit('Paramètres', 'Paramètres modifiés'); toast('Paramètres enregistrés.', 'ok'); render(); }
+    if (a === 'save') { const v = id => $(id, el).value;
+      if (!checkForm(el, [
+        { id: '#p-etab', label: 'Nom de l’établissement', req: true, max: 120 }, { id: '#p-sigle', label: 'Sigle', max: 20 },
+        { id: '#p-annee', label: 'Année scolaire', req: true, pattern: /^\d{4}-\d{4}$/, patMsg: 'Année scolaire : format 2026-2027.', check: x => { const [a1, a2] = x.split('-').map(Number); return a2 !== a1 + 1 ? 'Année scolaire : deux années consécutives.' : ''; } },
+        { id: '#p-coord', label: 'Coordonnateur', req: true, max: 80 }, { id: '#p-coordt', label: 'Fonction', max: 80 },
+        { id: '#p-seuil', label: 'Seuil de réussite', req: true, num: true, min: 0, vmax: 20 }, { id: '#p-pb', label: 'Seuil des matières à problème', req: true, num: true, min: 5, vmax: 95 },
+        { id: '#p-delai', label: 'Délai de saisie', req: true, int: true, min: 1, vmax: 60 }, { id: '#p-lot', label: 'Copies par bordereau', req: true, int: true, min: 5, vmax: 100 },
+        { id: '#p-ecart', label: 'Écart d’arbitrage', req: true, num: true, min: 0.5, vmax: 10 }
+      ])) return toast('Corrigez les champs signalés.', 'bad');
+      Object.assign(S.settings, { etab: v('#p-etab'), sigle: v('#p-sigle'), ville: v('#p-ville'), annee: v('#p-annee'), tutelle: v('#p-tut'), coordo: v('#p-coord'), coordoTitre: v('#p-coordt'), enteteFR: v('#p-fr'), enteteEN: v('#p-en'), pdfStyle: v('#p-style'), departement: v('#p-dep'), sitCourante: +v('#p-sit'), trimCourant: trimOfSit(+v('#p-sit')), seuilReussite: +v('#p-seuil') || 10, seuilProbleme: Math.min(95, Math.max(5, +v('#p-pb') || 50)), delaiSaisie: +v('#p-delai') || 7, tailleLot: +v('#p-lot') || 25, ecartDouble: +v('#p-ecart') || 3 }); S.settings.prefets = {}; $$('[data-pref]', el).forEach(i => S.settings.prefets[i.dataset.pref] = i.value.trim()); await saveSettings(); audit('Paramètres', 'Paramètres modifiés'); toast('Paramètres enregistrés.', 'ok'); render(); }
     if (a === 'pin') { const p1 = $('#p-pin', el).value, p2 = $('#p-pin2', el).value; if (!/^\d{4,8}$/.test(p1) || p1 !== p2) return toast('PIN de 4 à 8 chiffres, identique dans les deux champs.', 'bad'); if (S.security.pinHash && !(await requireCoord('Changer le PIN.'))) return; S.security.pinHash = await sha256('astraluz:' + p1); await S.store.set('cfg/security', S.security); audit('Sécurité', 'PIN de la coordination défini'); toast('PIN enregistré.', 'ok'); render(); }
     if (a === 'pinreset') { const allowed = S.mode === 'shared' ? !!(await S.caps.user?.isOwner?.()) : true; if (!allowed) return toast('Seul le propriétaire de l’application peut effacer le PIN.', 'bad'); if (!(await confirmBox('Effacer le PIN', 'Le PIN de la coordination sera supprimé. Définissez-en un nouveau aussitôt après.', 'Effacer le PIN', true))) return; S.security = {}; await S.store.set('cfg/security', {}); S.ui.role = 'secretariat'; S.ui.unlocked = false; audit('Sécurité', 'PIN effacé (PIN oublié)'); toast('PIN effacé.', 'ok'); render(); }
     if (a === 'backup') { const logs = await S.store.list('logs'); const acc = S.mode === 'cloud' ? null : await AUTH.store.get('cfg/accounts'); const dump = { app: APP.name, version: APP.version, at: new Date().toISOString(), mode: S.mode, settings: S.settings, subjects: S.subjects, teachers: S.teachers, rooms: S.rooms, classes: S.classes, evals: S.evals, logs, accounts: acc?.list || [] }; saveBlob(`sauvegarde-astraluz-${todayISO()}.json`, new Blob([JSON.stringify(dump)], { type: 'application/json' })); audit('Sauvegarde', 'Export complet de la base'); }
     if (a === 'newyear') { if (!(await requireCoord('Préparer une nouvelle année : effacement des épreuves et des notes.', 'admin', '', true))) return; if (!(await confirmBox('Nouvelle année', 'Toutes les épreuves et toutes les notes seront effacées. Avez-vous téléchargé la sauvegarde de l’année ?', 'Effacer épreuves et notes', true))) return; await withBusy('Nettoyage…', async () => { for (const id of Object.keys(S.evals)) await S.store.delete('evals/' + id); S.evals = {}; }); audit('Nouvelle année', 'Épreuves et notes effacées'); render(); }
     if (a === 'wipe') { if (!(await requireCoord('Tout effacer : la base sera vidée (les comptes sont conservés).', 'admin', '', true))) return; if (!(await confirmBox('Tout effacer', 'La base sera entièrement vidée. Cette opération est irréversible sans sauvegarde.', 'Tout effacer', true))) return; await withBusy('Effacement…', async () => { const paths = ['cfg/settings', 'cfg/subjects', 'cfg/teachers', 'cfg/rooms', 'cfg/security', ...Object.keys(S.classes).map(k => 'classes/' + k), ...Object.keys(S.evals).map(k => 'evals/' + k), ...(await S.store.list('logs')).map(d => 'logs/' + d.id)]; for (const p of paths) await S.store.delete(p); await loadAll(); }); S.ui.view = 'accueil'; location.hash = 'accueil'; render(); }
   });
-  $('#p-restore', el).onchange = async ev => { const f = ev.target.files[0]; if (!f) return; if (!(await requireCoord('Restaurer une sauvegarde à la place de la base actuelle.', 'admin', '', true))) return; try { const d = JSON.parse(await f.text()); if (!d.settings || !d.classes) throw new Error('Fichier de sauvegarde non reconnu.'); if (!(await confirmBox('Restaurer', `Remplacer la base actuelle par la sauvegarde du ${esc(fmtDT(Date.parse(d.at)))} (${Object.keys(d.classes).length} classes, ${Object.keys(d.evals || {}).length} épreuves) ?`, 'Restaurer', true))) return; await withBusy('Restauration…', async () => { for (const k of Object.keys(S.evals)) if (!(d.evals || {})[k]) await S.store.delete('evals/' + k); for (const k of Object.keys(S.classes)) if (!d.classes[k]) await S.store.delete('classes/' + k); await S.store.set('cfg/settings', d.settings); await S.store.set('cfg/subjects', { list: d.subjects || [] }); await S.store.set('cfg/teachers', { list: d.teachers || [] }); await S.store.set('cfg/rooms', { list: d.rooms || [] }); if (S.mode !== 'cloud' && Array.isArray(d.accounts) && d.accounts.length) { await accLoad(); const keep = AUTH.accounts.filter(x => x.role === 'coordination'); const add = d.accounts.filter(x => x.role !== 'coordination' && !keep.some(k => k.id === x.id || norm(k.login) === norm(x.login))); AUTH.accounts = [...keep, ...add]; await accSave(); } await S.store.setMany([...Object.values(d.classes).map(c => ['classes/' + c.id, c]), ...Object.values(d.evals || {}).map(e => ['evals/' + e.id, e])]); await loadAll(); }); audit('Restauration', `Sauvegarde du ${d.at}`); toast('Base restaurée.', 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } };
+  $('#p-restore', el).onchange = async ev => { const f = ev.target.files[0]; if (!f) return; if (!(await requireCoord('Restaurer une sauvegarde à la place de la base actuelle.', 'admin', '', true))) return; try { if (f.size > 40 * 1024 * 1024) throw new Error('Sauvegarde trop volumineuse (40 Mo au plus).'); const d = JSON.parse(await f.text()); const bad = validateBackup(d); if (bad) throw new Error('Sauvegarde refusée : ' + bad); if (!(await confirmBox('Restaurer', `Remplacer la base actuelle par la sauvegarde du ${esc(fmtDT(Date.parse(d.at)))} (${Object.keys(d.classes).length} classes, ${Object.keys(d.evals || {}).length} épreuves) ?`, 'Restaurer', true))) return; await withBusy('Restauration…', async () => { for (const k of Object.keys(S.evals)) if (!(d.evals || {})[k]) await S.store.delete('evals/' + k); for (const k of Object.keys(S.classes)) if (!d.classes[k]) await S.store.delete('classes/' + k); await S.store.set('cfg/settings', d.settings); await S.store.set('cfg/subjects', { list: d.subjects || [] }); await S.store.set('cfg/teachers', { list: d.teachers || [] }); await S.store.set('cfg/rooms', { list: d.rooms || [] }); if (S.mode !== 'cloud' && Array.isArray(d.accounts) && d.accounts.length) { await accLoad(); const keep = AUTH.accounts.filter(x => x.role === 'coordination'); const add = d.accounts.filter(x => x.role !== 'coordination' && !keep.some(k => k.id === x.id || norm(k.login) === norm(x.login))); AUTH.accounts = [...keep, ...add]; await accSave(); } await S.store.setMany([...Object.values(d.classes).map(c => ['classes/' + c.id, c]), ...Object.values(d.evals || {}).map(e => ['evals/' + e.id, e])]); await loadAll(); }); audit('Restauration', `Sauvegarde du ${d.at}`); toast('Base restaurée.', 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } };
 };
 
 /* =====================================================================
@@ -2085,7 +2316,7 @@ const ROLES = {
   lecture: 'Lecture seule', attente: 'En attente', desactive: 'Compte désactivé'
 };
 const LIBS = {
-  jspdf: 'vendor/jspdf.umd.min.js', autotable: 'vendor/jspdf.plugin.autotable.min.js', xlsx: 'vendor/xlsx.full.min.js',
+  jspdf: 'vendor/jspdf.umd.min.js', autotable: 'vendor/jspdf.plugin.autotable.min.js', zip: 'vendor/fflate.min.js',
   fbapp: 'vendor/firebase-app-compat.js', fbauth: 'vendor/firebase-auth-compat.js', fbstore: 'vendor/firebase-firestore-compat.js'
 };
 const _loaded = {};
@@ -2095,7 +2326,6 @@ function loadScript(src) {
   return _loaded[src];
 }
 async function ensurePdfLibs() { if (!window.jspdf) await loadScript(LIBS.jspdf); if (!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable)) await loadScript(LIBS.autotable); }
-async function ensureXlsx() { if (!window.XLSX) await loadScript(LIBS.xlsx); }
 
 /* Firestore refuse les tableaux imbriqués : [[a,b],[c,d]] devient [{__a:[a,b]},{__a:[c,d]}] */
 function fbEncode(v) {
@@ -2105,7 +2335,7 @@ function fbEncode(v) {
 }
 function fbDecode(v) {
   if (Array.isArray(v)) return v.map(fbDecode);
-  if (v && typeof v === 'object') { const ks = Object.keys(v); if (ks.length === 1 && ks[0] === '__a' && Array.isArray(v.__a)) return fbDecode(v.__a); const o = {}; for (const [k, x] of Object.entries(v)) o[k] = fbDecode(x); return o; }
+  if (v && typeof v === 'object') { const ks = Object.keys(v); if (ks.length === 1 && ks[0] === '__a' && Array.isArray(v.__a)) return fbDecode(v.__a); const o = {}; for (const [k, x] of Object.entries(v)) { if (!UNSAFE_KEYS.has(k)) o[k] = fbDecode(x); } return o; }
   return v;
 }
 function fbErr(e) {
@@ -2133,13 +2363,13 @@ class CloudStore {
     return true;
   }
   async get(path) { try { const s = await this.db.doc(path).get(); return s.exists ? fbDecode(s.data()) : null; } catch (e) { return null; } }
-  async set(path, data) { return this._w(this.db.doc(path).set(fbEncode(clone(data)))); }
-  async update(path, partial) { return this._w(this.db.doc(path).set(fbEncode(clone(partial)), { merge: true })); }
+  async set(path, data) { return this._w(this.db.doc(path).set(fbEncode(sanitizeDeep(clone(data))))); }
+  async update(path, partial) { return this._w(this.db.doc(path).set(fbEncode(sanitizeDeep(clone(partial))), { merge: true })); }
   async delete(path) { return this._w(this.db.doc(path).delete()); }
   /* Écritures groupées : lots de 40 documents au plus, 8 Mo au plus par lot */
   async setMany(entries) {
     let b = this.db.batch(), n = 0, size = 0; const commits = [];
-    for (const [p, d] of entries) { const enc = fbEncode(clone(d)); const sz = JSON.stringify(enc).length; if (n && (n >= 40 || size + sz > 8e6)) { commits.push(b.commit()); b = this.db.batch(); n = 0; size = 0; } b.set(this.db.doc(p), enc); n++; size += sz; }
+    for (const [p, d] of entries) { const enc = fbEncode(sanitizeDeep(clone(d))); const sz = JSON.stringify(enc).length; if (n && (n >= 40 || size + sz > 8e6)) { commits.push(b.commit()); b = this.db.batch(); n = 0; size = 0; } b.set(this.db.doc(p), enc); n++; size += sz; }
     if (n) commits.push(b.commit());
     return this._w(Promise.all(commits), 180000);
   }
@@ -2267,7 +2497,7 @@ const canSeeLevel = lv => allowedLevels().includes(lv);
 const canWrite = () => isAdmin() || ['prefet', 'secretariat'].includes(AUTH.acct?.role);
 const canLiftLevel = lv => isAdmin() || (AUTH.acct?.role === 'prefet' && !!AUTH.acct.canLift && (!lv || canSeeLevel(lv)));
 const canManageLevel = lv => isAdmin() || (AUTH.acct?.role === 'prefet' && (!lv || canSeeLevel(lv)));
-const ADMIN_VIEWS = ['journal', 'utilisateurs', 'parametres'];
+const ADMIN_VIEWS = ['journal', 'utilisateurs', 'audience', 'parametres'];
 const viewAllowed = v => !ADMIN_VIEWS.includes(v) || isAdmin();
 const acctLevelsLabel = a => (a.role === 'coordination' ? 'Tout le second cycle' : (a.levels || []).map(l => levelById(l)?.nom).filter(Boolean).join(', ') || 'aucune');
 
@@ -2277,10 +2507,10 @@ class GuardStore {
   _deny(msg) { toast(msg, 'bad'); return false; }
   _ok(path, data) {
     if (isAdmin()) return true;
-    if (path.startsWith('logs/')) return true;
+    if (path.startsWith('logs/') || path.startsWith('stats/')) return true;
     const a = AUTH.acct || {};
     if (!['prefet', 'secretariat'].includes(a.role)) return this._deny('Compte en lecture seule : aucune modification possible.');
-    if (['cfg/settings', 'cfg/security', 'cfg/accounts', 'cfg/owner'].includes(path)) return this._deny('Modification réservée au super administrateur.');
+    if (['cfg/settings', 'cfg/security', 'cfg/accounts', 'cfg/owner', 'cfg/subjects'].includes(path)) return this._deny('Modification réservée au super administrateur.');
     const [col, id] = path.split('/');
     if (col === 'classes' || col === 'evals') {
       const cur = (col === 'classes' ? S.classes : S.evals)[id];
@@ -2300,7 +2530,7 @@ class GuardStore {
 }
 
 /* ---------- Comptes en base locale ou partagée ---------- */
-async function accLoad() { try { const d = await AUTH.store.get('cfg/accounts'); AUTH.accounts = (d && d.list) || []; } catch (e) { AUTH.accounts = AUTH.accounts || []; } return AUTH.accounts; }
+async function accLoad() { try { const d = await AUTH.store.get('cfg/accounts'); AUTH.accounts = sanitizeDeep((d && d.list) || []).filter(a => a && typeof a.id === 'string' && typeof a.login === 'string'); } catch (e) { AUTH.accounts = AUTH.accounts || []; } return AUTH.accounts; }
 function accAll() {
   const l = clone(AUTH.accounts || []);
   if (!l.some(a => a.role === 'coordination' && a.active !== false)) l.unshift(isDemo() ? { ...clone(BOOT_ADMIN), name: 'Super administrateur (démonstration)', salt: '', hash: '' } : clone(BOOT_ADMIN));
@@ -2351,7 +2581,10 @@ async function accResetPw(id) {
 
 /* ---------- Session (onglet courant) et verrouillage automatique ---------- */
 const SESS_KEY = 'astraluz:sess';
-function sessSave() { try { sessionStorage.setItem(SESS_KEY, JSON.stringify({ id: AUTH.acct.id, k: AUTH.mode, t: Date.now() })); } catch (e) { } }
+/* Session signée : l'empreinte du compte entre dans la signature, une session forgée à la main est rejetée */
+async function sessSig(id, k, t, n) { const a = (AUTH.accounts || []).find(x => x.id === id) || (id === BOOT_ADMIN.id ? BOOT_ADMIN : null); return sha256(['astraluz-sess', id, k, t, n, a ? a.hash : ''].join('|')); }
+async function sessSave() { try { const id = AUTH.acct.id, k = AUTH.mode, t = Date.now(), n = randHex(12); sessionStorage.setItem(SESS_KEY, JSON.stringify({ id, k, t, n, sig: await sessSig(id, k, t, n) })); } catch (e) { } }
+async function sessValid(ss) { try { return !!ss && !!ss.sig && ctEq(ss.sig, await sessSig(ss.id, ss.k, ss.t, ss.n)); } catch (e) { return false; } }
 function sessGet() { try { return JSON.parse(sessionStorage.getItem(SESS_KEY) || 'null'); } catch (e) { return null; } }
 function sessClear() { try { sessionStorage.removeItem(SESS_KEY); } catch (e) { } }
 let lastAct = Date.now();
@@ -2364,7 +2597,7 @@ setInterval(() => {
 function logout(msg) {
   sessClear(); if (msg) lsSet('gatemsg', msg);
   if (AUTH.acct && !isDemo()) audit('Déconnexion', AUTH.acct.name || '');
-  AUTH.acct = null;
+  flushAudience(); AUTH.acct = null;
   setTimeout(async () => { if (S.mode === 'cloud' && CLOUD.auth) { try { await CLOUD.auth.signOut(); } catch (e) { } } location.hash = ''; location.reload(); }, 150);
 }
 /* Limitation des essais : 5 échecs puis attente croissante */
@@ -2390,6 +2623,7 @@ function renderGate(msg) {
         ${msg ? `<div class="callout warn small">${esc(msg)}</div>` : ''}
         <label class="f">${cloud ? 'Adresse e-mail' : 'Identifiant'}<input class="in" id="lg-id" ${cloud ? 'type="email"' : ''} autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="${cloud ? 'prenom.nom@exemple.cm' : 'superadmin, prefet.2nde…'}"></label>
         <label class="f">Mot de passe<span class="pw-wrap"><input class="in" id="lg-pw" type="password" autocomplete="current-password" required><button type="button" class="btn ghost sm" id="lg-eye" aria-label="Afficher le mot de passe">${ic('eye')}</button></span></label>
+        <div class="hp" aria-hidden="true"><label>Site web<input id="lg-web" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="small" id="lg-err" role="alert" style="color:var(--bad);min-height:1.2em"></p>
         <button class="btn primary" id="lg-go" type="submit" style="justify-content:center">${ic('unlock')}Se connecter</button>
         <div class="row between small"><button type="button" class="btn ghost sm" id="lg-forgot">Mot de passe oublié</button>${cloud ? '<button type="button" class="btn ghost sm" id="lg-first" hidden>Première mise en service</button>' : ''}</div>
@@ -2398,18 +2632,21 @@ function renderGate(msg) {
       <div class="panel stack gate-card">
         <div><div class="eyebrow">Accès libre</div><h2>Démonstration</h2></div>
         <p class="small">Environ 1 500 élèves fictifs répartis dans les 29 classes, des épreuves planifiées, composées et désanonymisées. Rien n’est écrit dans la base réelle.</p>
-        <button class="btn gold" type="button" id="lg-demo" style="justify-content:center">${ic('star')}Explorer avec des données fictives</button>
+        <button class="btn" type="button" id="lg-demo" style="justify-content:center">${ic('star')}Explorer avec des données fictives</button>
         <div class="gate-locks">${LEVELS.map(l => `<button type="button" class="gate-lock" data-lk="${l.id}">${ic('lock')}<span><b>${l.pref}</b><small>${esc(classesOfDefault(l.id))}</small></span></button>`).join('')}<button type="button" class="gate-lock" data-lk="all">${ic('lock')}<span><b>Coordination du second cycle</b><small>Super administrateur</small></span></button></div>
       </div>
     </div>${gateFoot()}</div>`;
-  drawSky(); setTitle();
+  drawSky(); setTitle(); trackView('acces');
   const err = m => { $('#lg-err').textContent = m || ''; };
   $('#lg-eye').onclick = () => { const i = $('#lg-pw'); i.type = i.type === 'password' ? 'text' : 'password'; };
   $$('[data-lk]').forEach(b => b.onclick = () => { err(b.dataset.lk === 'all' ? 'Connectez-vous avec le compte du super administrateur.' : `Connectez-vous avec le compte du préfet adjoint de ${levelById(b.dataset.lk).nom}.`); $('#lg-id').focus(); });
   $('#lg-demo').onclick = () => switchMode('demo');
   $('#lg-forgot').onclick = () => forgotDialog();
+  const shownAt = Date.now();
   $('#lg-form').onsubmit = async ev => {
     ev.preventDefault(); err('');
+    /* Anti-robot : champ piège invisible et envoi trop rapide */
+    if ($('#lg-web').value || Date.now() - shownAt < 700) { lgFail(); await sleep(900); return err('Identifiant ou mot de passe incorrect.'); }
     const w = lgWait(); if (w) return err(`Trop d’essais. Patientez ${Math.ceil(w / 60)} minute(s).`);
     const login = $('#lg-id').value.trim(), pw = $('#lg-pw').value; const btn = $('#lg-go'); btn.disabled = true;
     try {
@@ -2417,7 +2654,7 @@ function renderGate(msg) {
       await accLoad();
       const a = accAll().find(x => norm(x.login) === norm(login));
       const h = await pbkdf2(pw, a?.salt || '00000000000000000000000000000000', a?.iter || PW_ITER);
-      if (!a || !a.hash || h !== a.hash) { lgFail(); btn.disabled = false; return err('Identifiant ou mot de passe incorrect.'); }
+      if (!a || !a.hash || !ctEq(h, a.hash)) { lgFail(); btn.disabled = false; return err('Identifiant ou mot de passe incorrect.'); }
       if (a.active === false) { btn.disabled = false; return err('Ce compte est désactivé. Adressez-vous au super administrateur.'); }
       lgOk(); await enterSession(a);
     } catch (e) { lgFail(); err(S.mode === 'cloud' ? fbErr(e) : (e.message || String(e))); btn.disabled = false; }
@@ -2429,7 +2666,7 @@ const classesOfDefault = lv => (DEFAULT_CLASSES.filter(d => d[0] === lv).flatMap
 function forgotDialog() {
   if (S.mode === 'cloud') {
     openModal({ title: 'Mot de passe oublié', body: `<p class="small">Saisissez l’adresse e-mail de votre compte : un lien de réinitialisation vous sera envoyé.</p><label class="f">Adresse e-mail<input class="in" id="fg-mail" type="email"></label>`,
-      actions: [{ label: 'Annuler' }, { label: 'Envoyer le lien', cls: 'primary', onClick: async () => { try { await CLOUD.auth.sendPasswordResetEmail($('#fg-mail').value.trim()); toast('Lien envoyé. Pensez aux courriers indésirables.', 'ok'); } catch (e) { toast(fbErr(e), 'bad'); return false; } } }] });
+      actions: [{ label: 'Annuler' }, { label: 'Envoyer le lien', cls: 'primary', onClick: async () => { const last = lsGet('resetAt', 0); if (Date.now() - last < 60000) { toast('Un lien vient d’être demandé : patientez une minute.', 'bad'); return false; } if (!/^\S+@\S+\.\S+$/.test($('#fg-mail').value.trim())) { toast('Adresse e-mail invalide.', 'bad'); return false; } lsSet('resetAt', Date.now()); try { await CLOUD.auth.sendPasswordResetEmail($('#fg-mail').value.trim()); toast('Lien envoyé. Pensez aux courriers indésirables.', 'ok'); } catch (e) { toast(fbErr(e), 'bad'); return false; } } }] });
     return;
   }
   openModal({ title: 'Mot de passe oublié', body: `<div class="callout info small">Préfet adjoint ou secrétariat : demandez au super administrateur de réinitialiser votre mot de passe. Il vous remettra une nouvelle fiche d’accès.</div>
@@ -2441,7 +2678,7 @@ function forgotDialog() {
       if (lgWait()) return e('Trop d’essais. Patientez quelques minutes.');
       await accLoad(); const a = accAll().find(x => norm(x.login) === norm($('#fg-id', m).value));
       const code = $('#fg-code', m).value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-');
-      if (!a || a.role !== 'coordination' || !a.rhash || await pbkdf2(code, a.rsalt, 50000) !== a.rhash) { lgFail(); return e('Identifiant ou code de secours incorrect.'); }
+      if (!a || a.role !== 'coordination' || !a.rhash || !ctEq(await pbkdf2(code, a.rsalt, 50000), a.rhash)) { lgFail(); return e('Identifiant ou code de secours incorrect.'); }
       const p1 = $('#fg-p1', m).value; if (p1 !== $('#fg-p2', m).value) return e('Les deux mots de passe diffèrent.');
       const pb = pwProblem(p1, a.login); if (pb) return e(pb);
       await setPassword(a, p1); a.mustChange = false; const rc = genRecovery(); a.rsalt = randHex(16); a.rhash = await pbkdf2(rc, a.rsalt, 50000);
@@ -2486,7 +2723,7 @@ async function openRealData() {
   if (!S.ui.sit) S.ui.sit = S.settings.sitCourante || 1;
   if (isAdmin() && S.migrated && canWrite()) { await saveSettings(); audit('Mise à jour 2.2', `${S.settings.coordoTitre} : ${S.settings.coordo}`); S.migrated = false; }
   if (S.mode !== 'cloud') { await accLoad(); const st = AUTH.accounts.find(x => x.id === a.id); if (st) { st.lastLogin = Date.now(); accSave().catch(() => { }); } }
-  audit('Connexion', `${a.name || a.login} (${ROLES[a.role] || a.role})`);
+  audit('Connexion', `${a.name || a.login} (${ROLES[a.role] || a.role})`); trackSession();
   const h = (location.hash || '').replace('#', '');
   if (!h || h === 'accueil') { S.ui.view = isAdmin() ? 'accueil' : 'tableau'; if (!isAdmin()) location.hash = 'tableau'; }
   route();
@@ -2517,7 +2754,7 @@ function forcePwChange(a) {
           await CLOUD.user.updatePassword(p1); await CLOUD.db.doc('users/' + CLOUD.user.uid).set({ mustChange: false, pwAt: Date.now() }, { merge: true });
           a.mustChange = false; if (CLOUD.profile) CLOUD.profile.mustChange = false; res(true); return;
         }
-        if (await pbkdf2(p1, a.salt, a.iter || PW_ITER) === a.hash) return e('Choisissez un mot de passe différent du mot de passe provisoire.');
+        if (ctEq(await pbkdf2(p1, a.salt, a.iter || PW_ITER), a.hash)) return e('Choisissez un mot de passe différent du mot de passe provisoire.');
         await accLoad(); const cur = accAll().find(x => x.id === a.id) || a;
         await setPassword(cur, p1); cur.mustChange = false;
         let rc = null; if (cur.role === 'coordination' && !cur.rhash) { rc = genRecovery(); cur.rsalt = randHex(16); cur.rhash = await pbkdf2(rc, cur.rsalt, 50000); }
@@ -2554,7 +2791,7 @@ function confirmIdentity(reason) {
         const pw = $('#ci-pw', m).value; let ok = false;
         try {
           if (S.mode === 'cloud') { const cred = window.firebase.auth.EmailAuthProvider.credential(CLOUD.user.email, pw); await CLOUD.user.reauthenticateWithCredential(cred); ok = true; }
-          else { await accLoad(); const a = accAll().find(x => x.id === AUTH.acct.id); ok = !!a && await pbkdf2(pw, a.salt, a.iter || PW_ITER) === a.hash; }
+          else { await accLoad(); const a = accAll().find(x => x.id === AUTH.acct.id); ok = !!a && ctEq(await pbkdf2(pw, a.salt, a.iter || PW_ITER), a.hash); }
         } catch (e) { ok = false; }
         if (!ok) { $('#ci-err', m).textContent = 'Mot de passe incorrect.'; return false; }
         fin(true); c();
@@ -2580,7 +2817,7 @@ function changePwDialog() {
       const pb = pwProblem(p1, a.login); if (pb) return e(pb);
       try {
         if (S.mode === 'cloud') { await CLOUD.user.reauthenticateWithCredential(window.firebase.auth.EmailAuthProvider.credential(CLOUD.user.email, p0)); await CLOUD.user.updatePassword(p1); }
-        else { await accLoad(); const cur = accAll().find(x => x.id === a.id); if (!cur || await pbkdf2(p0, cur.salt, cur.iter || PW_ITER) !== cur.hash) return e('Mot de passe actuel incorrect.'); await setPassword(cur, p1); cur.mustChange = false; accPut(cur); await accSave(); AUTH.acct = cur; }
+        else { await accLoad(); const cur = accAll().find(x => x.id === a.id); if (!cur || !ctEq(await pbkdf2(p0, cur.salt, cur.iter || PW_ITER), cur.hash)) return e('Mot de passe actuel incorrect.'); await setPassword(cur, p1); cur.mustChange = false; accPut(cur); await accSave(); AUTH.acct = cur; }
         audit('Sécurité', `${a.name} : mot de passe modifié`); toast('Mot de passe modifié.', 'ok'); close();
       } catch (x) { return e(S.mode === 'cloud' ? fbErr(x) : x.message); }
     } }] });
@@ -2927,16 +3164,16 @@ function prefSet(k, v) {
   if (consentState()?.prefs) lsSet(k, v);
   else { try { localStorage.removeItem('astraluz:' + k); } catch (e) { } }
 }
-function setConsent(prefs) {
-  lsSet('consent', { v: 1, prefs: !!prefs, at: new Date().toISOString() });
+function setConsent(prefs, audience = prefs) {
+  lsSet('consent', { v: 2, prefs: !!prefs, audience: !!audience, at: new Date().toISOString() });
   if (!prefs) PREF_KEYS.forEach(k => { try { localStorage.removeItem('astraluz:' + k); } catch (e) { } });
   else { if (S.ui.level) lsSet('level', S.ui.level); if (S.ui.sit) lsSet('sit', S.ui.sit); }
   $('.consent')?.remove(); document.documentElement.classList.remove('has-consent');
 }
 function showConsentBanner() {
-  if (consentState() || $('.consent')) return;
+  if ((+consentState()?.v || 0) >= 2 || $('.consent')) return; /* nouvel usage (mesure d'audience) : accord redemandé */
   const b = document.createElement('section'); b.className = 'consent'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Cookies et stockage');
-  b.innerHTML = `<div class="consent-in"><p><b>Cookies et stockage.</b> Cette application ne dépose aucun cookie et n’utilise ni publicité ni mesure d’audience. Elle garde dans votre navigateur ce qui est nécessaire à son fonctionnement (session, base locale, sécurité). Avec votre accord, elle retient aussi la dernière préfecture et la dernière situation consultées. <a href="confidentialite.html#cookies" data-legal="confidentialite">En savoir plus</a></p>
+  b.innerHTML = `<div class="consent-in"><p><b>Cookies et stockage.</b> Cette application ne dépose aucun cookie et n’affiche aucune publicité. Elle garde dans votre navigateur ce qui est nécessaire à son fonctionnement (session, base locale, sécurité). Avec votre accord, elle retient aussi la dernière préfecture et la dernière situation consultées, et compte de façon anonyme les écrans consultés. <a href="confidentialite.html#cookies" data-legal="confidentialite">En savoir plus</a></p>
     <div class="row"><button class="btn sm" data-cs="0">Refuser le facultatif</button><button class="btn sm primary" data-cs="1">Accepter</button></div></div>`;
   document.body.appendChild(b);
   /* Réserve la hauteur du bandeau sous la page : les liens du bas restent accessibles */
@@ -2946,11 +3183,12 @@ function showConsentBanner() {
 }
 function consentDialog() {
   const c = consentState();
-  openModal({ title: 'Cookies et stockage', body: `<p class="small">Aucun cookie, aucune publicité, aucune mesure d’audience.</p>
+  openModal({ title: 'Cookies et stockage', body: `<p class="small">Aucun cookie, aucune publicité. La mesure d’audience est facultative et anonyme.</p>
     <div class="copy-card" style="grid-template-columns:1fr"><div><span>Nécessaire (toujours actif)</span><b style="font-family:inherit;font-size:13.5px;font-weight:500">Session de l’onglet, base locale et démonstration, compteur d’essais de connexion, configuration de la base en ligne, choix fait dans ce bandeau ; en base en ligne, jeton de connexion Firebase.</b></div></div>
     <label class="check"><input type="checkbox" id="cs-prefs" ${c?.prefs ? 'checked' : ''}> Mémoriser la dernière préfecture et la dernière situation consultées (facultatif)</label>
+    <label class="check"><input type="checkbox" id="cs-aud" ${c?.audience ? 'checked' : ''}> Mesure d’audience anonyme : compter les écrans consultés, sans nom ni identifiant (facultatif)</label>
     <p class="tiny muted">${c ? `Choix enregistré le ${esc(fmtDT(Date.parse(c.at)))}.` : 'Aucun choix enregistré.'} Détail dans la <a href="confidentialite.html#cookies" data-legal="confidentialite">politique de confidentialité</a>.</p>`,
-    actions: [{ label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: (close, m) => { setConsent($('#cs-prefs', m).checked); close(); toast('Choix enregistré.', 'ok'); } }] });
+    actions: [{ label: 'Annuler' }, { label: 'Enregistrer', cls: 'primary', onClick: (close, m) => { setConsent($('#cs-prefs', m).checked, $('#cs-aud', m).checked); close(); toast('Choix enregistré.', 'ok'); } }] });
 }
 /* Sur le site hébergé, les pages légales sont de vraies pages ; ailleurs (claude.ai, hors ligne), elles s'ouvrent dans une fenêtre */
 const legalAsPages = () => !!window.ASTRA_WEB && /^https?:$/.test(location.protocol);
@@ -2978,6 +3216,71 @@ function setTitle() {
   const where = S.ui.view === 'accueil' ? 'Accueil' : (item ? item[1] : 'Tableau de bord');
   document.title = `${where}${S.ui.view !== 'accueil' && scopeLabel() ? ' · ' + scopeLabel() : ''} · ${base}`;
 }
+
+/* =====================================================================
+   Mesure d'audience, avec accord : compteurs internes agrégés par jour
+   (aucun identifiant de personne) et, si le collège l'active,
+   GoatCounter (service sans cookie) appelé par notre propre code.
+   ===================================================================== */
+const AUD = { views: {}, levels: {}, roles: {}, sessions: 0, dirty: false, last: '', timer: null };
+const audienceOn = () => !!consentState()?.audience;
+const goatCode = () => { const c = window.ASTRA_ANALYTICS && window.ASTRA_ANALYTICS.goatcounter; return typeof c === 'string' && /^[a-z0-9-]{2,40}$/.test(c) ? c : null; };
+/* Page vue : appelée à chaque changement d'écran et à l'affichage de la page d'accès */
+function trackView(view) {
+  if (!audienceOn() || view === AUD.last) return; AUD.last = view;
+  const gc = goatCode();
+  if (gc && window.ASTRA_WEB) {
+    const p = '/' + (view || 'accueil');
+    try { fetch(`https://${gc}.goatcounter.com/count?p=${encodeURIComponent(p)}&t=${encodeURIComponent(document.title.slice(0, 120))}&rnd=${Math.random().toString(36).slice(2)}`, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(() => { }); } catch (e) { }
+  }
+  if (!AUTH.acct || isDemo() || view === 'acces') return;
+  AUD.views[view] = (AUD.views[view] || 0) + 1;
+  if (S.ui.level) AUD.levels[S.ui.level] = (AUD.levels[S.ui.level] || 0) + 1;
+  AUD.dirty = true; if (!AUD.timer) AUD.timer = setTimeout(flushAudience, 120000);
+}
+function trackSession() {
+  if (!audienceOn() || !AUTH.acct || isDemo()) return;
+  AUD.sessions++; AUD.roles[AUTH.acct.role] = (AUD.roles[AUTH.acct.role] || 0) + 1; AUD.dirty = true;
+  if (!AUD.timer) AUD.timer = setTimeout(flushAudience, 120000);
+}
+/* Écriture groupée : un document par jour, compteurs additionnés (au plus une écriture toutes les deux minutes) */
+async function flushAudience() {
+  clearTimeout(AUD.timer); AUD.timer = null;
+  if (!AUD.dirty || !S.store || isDemo()) return;
+  const day = todayISO().replace(/-/g, ''); const add = (a, b) => { const o = { ...(a || {}) }; for (const [k, v] of Object.entries(b)) o[k] = (+o[k] || 0) + v; return o; };
+  const snap = { views: AUD.views, levels: AUD.levels, roles: AUD.roles, sessions: AUD.sessions };
+  AUD.views = {}; AUD.levels = {}; AUD.roles = {}; AUD.sessions = 0; AUD.dirty = false;
+  try {
+    const cur = (await S.store.get('stats/' + day)) || {};
+    await S.store.set('stats/' + day, { day: todayISO(), views: add(cur.views, snap.views), levels: add(cur.levels, snap.levels), roles: add(cur.roles, snap.roles), sessions: (+cur.sessions || 0) + snap.sessions, at: Date.now() });
+  } catch (e) { }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAudience(); });
+
+/* ---------- Écran : mesure d'audience (super administrateur) ---------- */
+V.audience = el => {
+  const gc = goatCode();
+  el.innerHTML = pageHead('Mesure d’audience', 'Comptage anonyme des écrans consultés et des sessions, avec l’accord de chaque utilisateur donné dans le bandeau « Cookies et stockage ». Aucun nom, aucun identifiant de personne n’est enregistré.') +
+    `<div id="au-body"><div class="panel"><span class="spin"></span></div></div>`;
+  (async () => {
+    await flushAudience();
+    const days = []; for (let i = 29; i >= 0; i--) days.push(addDays(todayISO(), -i));
+    let docs = []; try { docs = (await S.store.list('stats')).map(d => d.data).filter(d => d && d.day >= days[0]); } catch (e) { }
+    const by = Object.fromEntries(docs.map(d => [d.day, d]));
+    const sum = k => { const o = {}; docs.forEach(d => Object.entries(d[k] || {}).forEach(([x, v]) => o[x] = (o[x] || 0) + (+v || 0))); return o; };
+    const views = sum('views'), levels = sum('levels'), roles = sum('roles');
+    const totViews = Object.values(views).reduce((a, b) => a + b, 0), totSess = docs.reduce((a, d) => a + (+d.sessions || 0), 0);
+    const label = id => (NAV.flatMap(g => g.items).find(i => i[0] === id) || [id, id === 'accueil' ? 'Accueil' : id])[1];
+    const top = Object.entries(views).sort((a, b) => b[1] - a[1]);
+    const box = $('#au-body', el); if (!box) return;
+    box.innerHTML = `<div class="grid g4">${kpi(totSess, 'Sessions', '30 derniers jours')}${kpi(totViews, 'Écrans consultés', '30 derniers jours')}${kpi(top[0] ? esc(label(top[0][0])) : '—', 'Écran le plus consulté', top[0] ? top[0][1] + ' fois' : '')}${kpi(audienceOn() ? 'oui' : 'non', 'Comptage sur ce poste', audienceOn() ? 'accord donné' : 'accord non donné')}</div>
+      <div class="panel"><header><h3>Sessions par jour</h3></header>${barChartSvg(days.slice(-14).map(d => ({ l: fmtDate(d, 'short').slice(0, 5), v: +(by[d]?.sessions || 0) })), { h: 170, fmt: v => String(v) })}</div>
+      <div class="grid g2"><div class="tw"><table class="t"><thead><tr><th>Écran</th><th class="r">Consultations</th></tr></thead><tbody>${top.map(([k, v]) => `<tr><td>${esc(label(k))}</td><td class="r num">${v}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">Aucune donnée pour l’instant.</td></tr>'}</tbody></table></div>
+      <div class="tw"><table class="t"><thead><tr><th>Préfecture ou rôle</th><th class="r">Volume</th></tr></thead><tbody>${LEVELS.map(l => `<tr><td>${l.pref}</td><td class="r num">${levels[l.id] || 0}</td></tr>`).join('')}${Object.entries(roles).map(([r, v]) => `<tr><td>Sessions · ${esc(ROLES[r] || r)}</td><td class="r num">${v}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="panel"><header><h3>Mesure du site public (GoatCounter)</h3><span class="pill ${gc ? 'ok' : 'neutral'}">${gc ? 'activée : ' + esc(gc) : 'non activée'}</span></header>
+        <p class="small">GoatCounter compte les visites sans cookie et sans identifiant personnel. Seul le nom de l’écran consulté lui est transmis, et seulement avec l’accord du visiteur. Pour l’activer : créer un compte gratuit sur goatcounter.com (code du site, par exemple <span class="mono">cfxvogt</span>), puis inscrire ce code dans le fichier <span class="mono">config.js</span> du site : <span class="mono">window.ASTRA_ANALYTICS = { goatcounter: "cfxvogt" };</span></p></div>`;
+  })();
+};
 
 /* =====================================================================
    Démarrage : choix du stockage, page d'accès, synchronisation
@@ -3012,7 +3315,7 @@ async function boot() {
   try { const st = await AUTH.store.get('cfg/settings'); if (st) { S.settings = deepMerge(clone(DEFAULT_SETTINGS), st); migrateSettings(S.settings); if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO; } } catch (e) { }
   await accLoad();
   const ss = sessGet();
-  if (ss && ss.k === AUTH.mode && Date.now() - ss.t < IDLE_MS) { const a = accAll().find(x => x.id === ss.id && x.active !== false && !x.mustChange && x.hash); if (a) { AUTH.acct = a; await openRealData(); return; } }
+  if (ss && ss.k === AUTH.mode && Date.now() - ss.t < IDLE_MS && await sessValid(ss)) { const a = accAll().find(x => x.id === ss.id && x.active !== false && !x.mustChange && x.hash); if (a) { AUTH.acct = a; await openRealData(); return; } }
   const msg = lsGet('gatemsg', ''); lsSet('gatemsg', '');
   renderGate(msg);
 }
@@ -3033,9 +3336,9 @@ function registerSW() {
 }
 function subscribeShared() {
   const st = S.store;
-  st.subscribe('classes', docs => { if (S.store !== st) return; S.classes = {}; docs.forEach(d => S.classes[d.id] = clone(d.data)); rerender(); });
-  st.subscribe('evals', docs => { if (S.store !== st) return; const next = {}; docs.forEach(d => next[d.id] = clone(d.data)); S.evals = next; rerender(); });
-  st.subscribe('cfg', docs => { if (S.store !== st) return; docs.forEach(d => { const v = clone(d.data); if (d.id === 'settings') { S.settings = deepMerge(clone(DEFAULT_SETTINGS), v); migrateSettings(S.settings); if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO; } if (d.id === 'subjects') S.subjects = v.list || []; if (d.id === 'teachers') S.teachers = v.list || []; if (d.id === 'rooms') S.rooms = v.list || []; if (d.id === 'security') S.security = v; if (d.id === 'accounts' && S.mode !== 'cloud') { AUTH.accounts = v.list || []; const me = AUTH.accounts.find(x => x.id === AUTH.acct?.id); if (AUTH.acct && !isDemo() && me && me.active === false) logout('Votre compte a été désactivé par le super administrateur.'); } }); if (docs.some(d => d.id === 'settings')) S.initialized = true; rerender(); });
+  st.subscribe('classes', docs => { if (S.store !== st) return; S.classes = {}; docs.forEach(d => { if (!UNSAFE_KEYS.has(d.id)) S.classes[d.id] = sanitizeDeep(d.data); }); rerender(); });
+  st.subscribe('evals', docs => { if (S.store !== st) return; const next = {}; docs.forEach(d => { if (!UNSAFE_KEYS.has(d.id)) next[d.id] = sanitizeDeep(d.data); }); S.evals = next; rerender(); });
+  st.subscribe('cfg', docs => { if (S.store !== st) return; docs.forEach(d => { const v = sanitizeDeep(d.data); if (d.id === 'settings') { S.settings = deepMerge(clone(DEFAULT_SETTINGS), v); migrateSettings(S.settings); if (!S.settings.logo) S.settings.logo = DEFAULT_LOGO; } if (d.id === 'subjects') S.subjects = v.list || []; if (d.id === 'teachers') S.teachers = v.list || []; if (d.id === 'rooms') S.rooms = v.list || []; if (d.id === 'security') S.security = v; if (d.id === 'accounts' && S.mode !== 'cloud') { AUTH.accounts = v.list || []; const me = AUTH.accounts.find(x => x.id === AUTH.acct?.id); if (AUTH.acct && !isDemo() && me && me.active === false) logout('Votre compte a été désactivé par le super administrateur.'); } }); if (docs.some(d => d.id === 'settings')) S.initialized = true; rerender(); });
 }
 /* Ne pas redessiner sous les doigts de l'utilisateur pendant une saisie */
 document.addEventListener('focusin', ev => { S.ui.busyForm = !!ev.target.closest('.scan-zone, .modal, #sv-body, form, #mt-body'); });

@@ -4,3 +4,5 @@
    window.ASTRA_FIREBASE_CONFIG = { apiKey: "…", authDomain: "…", projectId: "…", storageBucket: "…", messagingSenderId: "…", appId: "…" };
    Tant que la valeur est null, l'application fonctionne en base locale (données dans le navigateur du poste). */
 window.ASTRA_FIREBASE_CONFIG = null;
+/* Mesure d'audience du site public, sans cookie (facultative) : code GoatCounter du collège, par exemple "cfxvogt". */
+window.ASTRA_ANALYTICS = { goatcounter: null };

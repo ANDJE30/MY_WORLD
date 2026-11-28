@@ -1,5 +1,5 @@
 rules_version = '2';
-// AI721_ASTRA_LUZ_2.0 (version 2.1) : règles de sécurité de la base Firestore
+// AI721_ASTRA_LUZ_2.0 (version 2.3) : règles de sécurité de la base Firestore
 // Rôles : coordination (super administrateur), prefet (préfet adjoint), secretariat, lecture, desactive
 // Un compte autre que le super administrateur ne lit et n'écrit que les classes et épreuves de ses préfectures (champ levels).
 service cloud.firestore {
@@ -18,15 +18,18 @@ service cloud.firestore {
     function liftsLevel(lv) { return isCoord() || (role() == 'prefet' && prof().get('canLift', false) == true && lv in lvls()); }
     function noOwner() { return !exists(/databases/$(db)/documents/cfg/owner); }
     function same(f) { return request.resource.data.get(f, null) == resource.data.get(f, null); }
+    function validLevel(lv) { return lv in ['2nde', '1ere', 'tle']; }
+    function onlyKeys(ks) { return request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly(ks); }
 
     // Comptes : créés par le super administrateur ; le tout premier compte d'une base vide devient super administrateur
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isCoord());
-      allow create: if isCoord() || (signedIn() && request.auth.uid == uid
-        && request.resource.data.role == 'coordination' && noOwner());
+      allow create: if (isCoord() && request.resource.data.role in ['prefet', 'secretariat', 'lecture', 'desactive', 'coordination']
+          && request.resource.data.get('levels', []) is list && request.resource.data.get('levels', []).size() <= 3)
+        || (signedIn() && request.auth.uid == uid && request.resource.data.role == 'coordination' && noOwner());
       // Chacun met à jour sa dernière connexion ou son indicateur de mot de passe, jamais son rôle ni ses préfectures
-      allow update: if isCoord() || (signedIn() && request.auth.uid == uid
-        && same('role') && same('levels') && same('canLift'));
+      allow update: if (isCoord() && request.resource.data.get('levels', []) is list && request.resource.data.get('levels', []).size() <= 3)
+        || (signedIn() && request.auth.uid == uid && onlyKeys(['lastSeen', 'email', 'mustChange', 'pwAt']));
       allow delete: if isCoord();
     }
 
@@ -42,19 +45,20 @@ service cloud.firestore {
     match /cfg/{doc} {
       allow get: if doc != 'owner' && doc != 'accounts' && canRead();
       allow list: if isCoord();
-      allow write: if doc != 'owner' && (doc in ['settings', 'security', 'accounts'] ? isCoord() : canWrite());
+      allow write: if doc != 'owner' && (doc in ['settings', 'security', 'accounts', 'subjects'] ? isCoord() : canWrite());
     }
     match /classes/{id} {
       allow read: if readsLevel(resource.data.level);
-      allow create: if writesLevel(request.resource.data.level);
-      allow update: if writesLevel(resource.data.level) && writesLevel(request.resource.data.level);
+      allow create: if validLevel(request.resource.data.level) && writesLevel(request.resource.data.level);
+      allow update: if writesLevel(resource.data.level) && request.resource.data.level == resource.data.level;
       allow delete: if isCoord();
     }
     // Épreuves : levée d'anonymat, notes après levée et clôture réservées au super administrateur
     // et aux préfets adjoints habilités, chacun dans sa préfecture
     match /evals/{id} {
       allow read: if readsLevel(resource.data.level);
-      allow create: if writesLevel(request.resource.data.level);
+      allow create: if validLevel(request.resource.data.level) && (isCoord()
+        || (writesLevel(request.resource.data.level) && request.resource.data.get('anon', {}).get('lifted', false) == false));
       allow delete: if isCoord() || (role() == 'prefet' && resource.data.level in lvls())
         || (writesLevel(resource.data.level) && resource.data.get('marks', {}).size() == 0);
       allow update: if request.resource.data.level == resource.data.level && (isCoord()
@@ -68,7 +72,13 @@ service cloud.firestore {
     // Journal d'audit : ajout par tout rôle d'écriture, lecture et effacement par le super administrateur
     match /logs/{day} {
       allow read: if isCoord();
-      allow create, update: if canWrite();
+      allow create, update: if canWrite() && request.resource.data.keys().hasOnly(['day', 'entries']);
+      allow delete: if isCoord();
+    }
+    // Mesure d'audience interne : compteurs agrégés par jour, sans identifiant de personne
+    match /stats/{day} {
+      allow read: if isCoord();
+      allow create, update: if canRead() && request.resource.data.keys().hasOnly(['day', 'views', 'levels', 'roles', 'sessions', 'at']);
       allow delete: if isCoord();
     }
   }
